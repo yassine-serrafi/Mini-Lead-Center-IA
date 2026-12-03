@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Lead Center · Espace équipe</title>
+    <link rel="icon" href="workspace-mark.svg">
+    <link rel="stylesheet" href="vuepro.css">
+    <link rel="stylesheet" href="workspace.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#workspace-content">Aller au contenu</a>
+    <div class="layout">
+        <button type="button" class="nav-scrim" id="nav-scrim" tabindex="-1" aria-label="Fermer la navigation" hidden></button>
+        <aside class="sidebar" id="workspace-sidebar" aria-label="Espace équipe">
+            <div class="workspace-brand">
+                <a class="brand-link" href="#overview">
+                    <img class="workspace-logo" src="workspace-mark.svg" alt="" width="40" height="40">
+                    <span class="brand-text"><strong id="brand-name">Mini Lead Center</strong><small>Espace équipe</small></span>
+                </a>
+                <button type="button" class="btn icon-button mobile-nav-close" id="nav-close" aria-label="Fermer la navigation"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div>
+            <nav class="nav" id="workspace-nav" aria-label="Navigation principale">
+                <div class="nav-label">Pilotage</div>
+                <a class="nav-item" href="#overview" data-page="overview"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Vue d’ensemble</a>
+                <a class="nav-item" href="#prospects" data-page="prospects"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Prospects <span class="badge-count" id="nav-prospects" title="Prospects à contacter" hidden>0</span></a>
+                <a class="nav-item" href="#leads" data-page="leads"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Pipeline <span class="badge-count" id="nav-leads" title="Commandes passées, à confirmer par l'équipe" hidden>0</span></a>
+                <a class="nav-item" href="#requests" data-page="requests"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Demandes <span class="badge-count soft" id="nav-requests" title="Demandes du jour" hidden>0</span></a>
+                <a class="nav-item" href="#cases" data-page="cases"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Cas support <span class="badge-count" id="nav-cases" title="Cas ouverts" hidden>0</span></a>
+                <a class="nav-item" href="#waitlist" data-page="waitlist"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Liste d'attente <span class="badge-count soft" id="nav-waitlist" hidden>0</span></a>
+                <div class="nav-label">Canaux</div>
+                <details class="nav-group" data-group="WhatsApp">
+                    <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.5-.7l-5.3 1.5 1.5-5.1a8.5 8.5 0 1 1 15.8-4.2Z"/><path d="M8 12h8M8 9h5"/></svg><span>WhatsApp</span><span class="chevron" aria-hidden="true"></span></summary>
+                    <div class="nav-children">
+                        <a class="nav-item" href="#envoi" data-page="envoi"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Envoi WhatsApp</a>
+                        <a class="nav-item" href="./" target="leadcenter-console">Console WhatsApp</a>
+                    </div>
+                </details>
+                <details class="nav-group" data-group="Téléphonie et SMS">
+                    <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z"/></svg><span>Téléphonie et SMS</span><span class="chevron" aria-hidden="true"></span></summary>
+                    <div class="nav-children">
+                        <a class="nav-item" href="#tel-dashboard" data-page="tel-dashboard"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Tableau de bord <span class="badge-count" id="nav-tel-active" title="Appels en cours" hidden>0</span></a>
+                        <a class="nav-item" href="#tel-inbound" data-page="tel-inbound"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 2 16 8 22 8"/><line x1="23" y1="1" x2="16" y2="8"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Appels entrants</a>
+                        <a class="nav-item" href="#voicemail" data-page="voicemail"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg> Messagerie vocale <span class="badge-count" id="nav-vm-unread" title="Messages non écoutés" hidden>0</span></a>
+                        <a class="nav-item" href="#tel-outbound" data-page="tel-outbound"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 7 23 1 17 1"/><line x1="16" y1="8" x2="23" y2="1"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Appels sortants</a>
+                        <a class="nav-item" href="#tel-dial" data-page="tel-dial"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.05 5A5 5 0 0 1 19 8.95"/><path d="M15.05 1A9 9 0 0 1 23 8.94"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Passer un appel</a>
+                        <a class="nav-item" href="#sms" data-page="sms"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Envoyer un SMS</a>
+                        <a class="nav-item" href="#sms-inbox" data-page="sms-inbox"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> SMS reçus <span class="badge-count" id="nav-sms-unread" title="SMS non lus" hidden>0</span></a>
+                        <a class="nav-item" href="#tel-lists" data-page="tel-lists"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Listes de contacts</a>
+                        <a class="nav-item" href="#tel-campaigns" data-page="tel-campaigns"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Campagnes</a>
+                        <a class="nav-item" href="#tel-history" data-page="tel-history"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><polyline points="12 7 12 12 15 15"/></svg> Historique des appels</a>
+                        <a class="nav-item" href="#tel-config" data-page="tel-config"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Config. téléphonique</a>
+                        <a class="nav-item" href="#tel-voice" data-page="tel-voice"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Config. vocale &amp; IA</a>
+                        <a class="nav-item" href="#tel-test" data-page="tel-test"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Tests vocaux</a>
+                        <a class="nav-item" href="#tel-diag" data-page="tel-diag"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Diagnostic</a>
+                        <a class="nav-item" href="#tel-costs" data-page="tel-costs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 9.2c-.7-.9-1.9-1.4-3-1.4-2.4 0-4.3 1.9-4.3 4.2s1.9 4.2 4.3 4.2c1.1 0 2.3-.5 3-1.4"/><line x1="6.5" y1="10" x2="13.5" y2="10"/><line x1="6.5" y1="14" x2="12.5" y2="14"/></svg> Coûts &amp; conso</a>
+                        <a class="nav-item" href="#tel-reports" data-page="tel-reports"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Rapports</a>
+                    </div>
+                </details>
+                <details class="nav-group" data-group="E-mailing IA">
+                    <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>E-mailing IA</span><span class="chevron" aria-hidden="true"></span></summary>
+                    <div class="nav-children">
+                        <a class="nav-item" href="#em-dashboard" data-page="em-dashboard"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Tableau de bord</a>
+                        <a class="nav-item" href="#em-inbox" data-page="em-inbox"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Boîte de réception</a>
+                        <a class="nav-item" href="#em-sent" data-page="em-sent"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Envoyés</a>
+                        <a class="nav-item" href="#em-conversations" data-page="em-conversations"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Conversations <span class="badge-count" id="nav-em-pending" title="Réponses à valider" hidden>0</span></a>
+                        <a class="nav-item" href="#em-compose" data-page="em-compose"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Composer</a>
+                        <a class="nav-item" href="#em-lists" data-page="em-lists"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Listes de contacts</a>
+                        <a class="nav-item" href="#em-campaigns" data-page="em-campaigns"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Campagnes</a>
+                        <a class="nav-item" href="#em-followups" data-page="em-followups"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> Relances</a>
+                        <a class="nav-item" href="#em-templates" data-page="em-templates"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Modèles</a>
+                        <a class="nav-item" href="#em-accounts" data-page="em-accounts"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg> Comptes</a>
+                        <a class="nav-item" href="#em-config" data-page="em-config"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Config. e-mailing</a>
+                        <a class="nav-item" href="#em-history" data-page="em-history"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><polyline points="12 7 12 12 15 15"/></svg> Historique</a>
+                        <a class="nav-item" href="#em-costs" data-page="em-costs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 9.2c-.7-.9-1.9-1.4-3-1.4-2.4 0-4.3 1.9-4.3 4.2s1.9 4.2 4.3 4.2c1.1 0 2.3-.5 3-1.4"/><line x1="6.5" y1="10" x2="13.5" y2="10"/><line x1="6.5" y1="14" x2="12.5" y2="14"/></svg> Coûts &amp; conso</a>
+                        <a class="nav-item" href="#em-reports" data-page="em-reports"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Rapports</a>
+                        <a class="nav-item" href="#em-diag" data-page="em-diag"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Diagnostic</a>
+                    </div>
+                </details>
+                <div class="nav-label">Administration</div>
+                <details class="nav-group" data-group="Assistant IA">
+                    <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3ZM20 15v5m-2.5-2.5h5M4 3v4M2 5h4"/></svg><span>Assistant IA</span><span class="chevron" aria-hidden="true"></span></summary>
+                    <div class="nav-children">
+                        <a class="nav-item" href="#simulateur" data-page="simulateur"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.2 19a2 2 0 0 0 1.8 3h12a2 2 0 0 0 1.8-3L14 9.5V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="7" y1="16" x2="17" y2="16"/></svg> Simulateur</a>
+                        <a class="nav-item" href="#knowledge" data-page="knowledge"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Base de connaissances <span class="dirty-dot" id="nav-kb-dirty" title="Modifications non enregistrées" hidden></span></a>
+                        <a class="nav-item" href="#persona" data-page="persona"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> Personnalité &amp; ton <span class="dirty-dot" id="nav-persona-dirty" title="Modifications non enregistrées" hidden></span><span class="dirty-dot" id="nav-examples-dirty" title="Exemples non enregistrés" hidden></span></a>
+                        <a class="nav-item" href="#config" data-page="config"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Configuration <span class="dirty-dot" id="nav-config-dirty" title="Modifications non enregistrées" hidden></span></a>
+                    </div>
+                </details>
+                <details class="nav-group" data-group="Système">
+                    <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/></svg><span>Système</span><span class="chevron" aria-hidden="true"></span></summary>
+                    <div class="nav-children">
+                        <a class="nav-item" href="#controls" data-page="controls"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Centre de contrôle</a>
+                        <a class="nav-item" href="#advanced" data-page="advanced"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Réglages avancés</a>
+                        <a class="nav-item" href="#integrations" data-page="integrations"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Telegram &amp; Coûts</a>
+                    </div>
+                </details>
+            </nav>
+            <div class="workspace-footer">
+                <a class="nav-item" href="documentation.html" target="_blank" rel="noopener"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h6c2 0 4 0 8-1v15c-4 1-6 1-8 1H6a2 2 0 0 0 0 4h14M8 8h7m-7 4h6"/></svg> Documentation</a>
+                <div class="sidebar-foot" role="status"><span class="dot" id="wa-dot"></span><span id="wa-status">Connexion…</span></div>
+            </div>
+        </aside>
+        <div class="main" id="workspace-main">
+            <header class="topbar">
+                <div class="topbar-context">
+                    <button type="button" class="btn icon-button menu-toggle" id="menu-toggle" aria-label="Ouvrir la navigation" aria-controls="workspace-sidebar" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                    <a class="topbar-brand" href="#overview" aria-label="Mini Lead Center"><img src="workspace-mark.svg" alt="" width="34" height="34"></a>
+                    <span class="topbar-root">Espace équipe</span><span class="topbar-divider" aria-hidden="true">/</span>
+                    <span class="topbar-section" id="topbar-section">Pilotage</span>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn workspace-search" id="search-open" aria-label="Rechercher une page" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Rechercher une page</span><kbd>Ctrl K</kbd></button>
+                    <a class="btn workspace-console" href="./" target="leadcenter-console" aria-label="Ouvrir la console WhatsApp" title="Console WhatsApp"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.5-.7l-5.3 1.5 1.5-5.1a8.5 8.5 0 1 1 15.8-4.2Z"/><path d="M8 12h8M8 9h5"/></svg><span>Console WhatsApp</span></a>
+                    <button type="button" class="btn icon-button workspace-logout" data-logout aria-label="Fermer la session" title="Fermer la session"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m4-4 4-4-4-4m-5 4h9"/></svg></button>
+                </div>
+            </header>
+
+            <!-- Bandeaux d'état (mode local, incident, kill switch) -->
+            <div class="banners" id="banners"></div>
+
+            <main class="content" id="workspace-content" tabindex="-1">
+                <div class="page-heading">
+                    <div><h1 id="page-title" tabindex="-1">Vue d’ensemble</h1><p id="page-sub">Suivez vos contacts, votre pipeline et les demandes en cours.</p></div>
+                    <span class="assistant-pill" title="Assistant IA"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3ZM20 15v5m-2.5-2.5h5M4 3v4M2 5h4"/></svg> <b id="agent-name-pill">Thomas</b></span>
+                </div>
+
+                <!-- ============ VUE GÉNÉRALE ============ -->
+                <section class="page" id="page-overview">
+                    <div class="alert-banner danger" id="safety-alert" hidden></div>
+
+                    <div class="overview-hero">
+                        <div class="hero-content">
+                            <h2>Votre centre<br> de pilotage.</h2>
+                            <p>Retrouvez vos prospects et suivez les échanges de <span id="brand-agent">Thomas</span>.</p>
+                            <div class="hero-actions">
+                                <a class="btn hero-primary" href="#prospects"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg> Voir les prospects</a>
+                                <a class="btn hero-secondary" href="#leads">Ouvrir le pipeline</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-heading"><h2>En chiffres</h2><span>Aujourd’hui</span></div>
+                    <div class="grid metric-grid">
+                        <div class="stat">
+                            <div class="metric-head"><span class="icon-badge violet"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg></span><span class="lbl">Nouveaux contacts</span></div>
+                            <div class="val" id="s-new">—</div>
+                            <div class="sub" id="s-new-sub">—</div>
+                        </div>
+                        <div class="stat">
+                            <div class="metric-head"><span class="icon-badge mint"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="lbl">Contacts actifs</span></div>
+                            <div class="val" id="s-active">—</div>
+                            <div class="sub" id="s-active-sub">—</div>
+                        </div>
+                        <div class="stat">
+                            <div class="metric-head"><span class="icon-badge sky"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.5-.7l-5.3 1.5 1.5-5.1a8.5 8.5 0 1 1 15.8-4.2Z"/><path d="M8 12h8M8 9h5"/></svg></span><span class="lbl">Messages du jour</span></div>
+                            <div class="val" id="s-msgs">—</div>
+                            <div class="sub" id="s-msgs-sub">—</div>
+                        </div>
+                        <a class="stat stat-link" href="#cases" id="stat-cases">
+                            <div class="metric-head"><span class="icon-badge amber"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="m5.6 5.6 4.3 4.3m4.2 4.2 4.3 4.3m0-12.8-4.3 4.3m-4.2 4.2-4.3 4.3"/></svg></span><span class="lbl">Cas support ouverts</span></div>
+                            <div class="val" id="s-cases">—</div>
+                            <div class="sub" id="s-cases-sub">—</div>
+                        </a>
+                    </div>
+                    <div class="overview-work grid">
+                        <div class="card card-pad activity-card">
+                            <div class="card-head"><div><h2>Activité</h2><div class="muted">Évolution des sept derniers jours</div></div></div>
+                            <div class="seg chart-controls" id="chart-controls" role="group" aria-label="Indicateur d’activité">
+                                <button type="button" data-metric="messages" aria-pressed="true">Messages</button>
+                                <button type="button" data-metric="newContacts" aria-pressed="false">Contacts</button>
+                                <button type="button" data-metric="leads" aria-pressed="false">Leads</button>
+                                <button type="button" data-metric="requests" aria-pressed="false">Demandes</button>
+                            </div>
+                            <div id="chart-7d"><p class="empty-line">Chargement de l’activité…</p></div>
+                        </div>
+                        <div class="card card-pad channel-card">
+                            <div class="card-head"><div><h2>Canaux de contact</h2><div class="muted">Accédez à vos espaces de travail</div></div></div>
+                            <div class="channel-list">
+                                <a href="#tel-dashboard" class="channel-link"><span class="icon-badge violet"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z"/></svg></span><span><strong>Téléphonie IA</strong><small>Appels, campagnes et historique</small></span><span class="channel-chevron" aria-hidden="true"></span></a>
+                                <a href="#sms-inbox" class="channel-link"><span class="icon-badge mint"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.5-.7l-5.3 1.5 1.5-5.1a8.5 8.5 0 1 1 15.8-4.2Z"/><path d="M8 12h8M8 9h5"/></svg></span><span><strong>Boîte SMS</strong><small>Messages reçus et conversations</small></span><span class="channel-chevron" aria-hidden="true"></span></a>
+                                <a href="#em-dashboard" class="channel-link"><span class="icon-badge sky"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><strong>E-mailing IA</strong><small>Réception, rédaction et campagnes</small></span><span class="channel-chevron" aria-hidden="true"></span></a>
+                                <a href="./" target="leadcenter-console" class="channel-link"><span class="icon-badge amber"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.5-.7l-5.3 1.5 1.5-5.1a8.5 8.5 0 1 1 15.8-4.2Z"/><path d="M8 12h8M8 9h5"/></svg></span><span><strong>Console WhatsApp</strong><small>Conversations et réponses manuelles</small></span><span class="channel-chevron" aria-hidden="true"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="workspace-status">
+                        <summary>État du système</summary>
+                        <div class="strip" id="status-strip"></div>
+                    </details>
+
+                    <div class="grid grid-3 mt">
+                        <div class="card card-pad">
+                            <div class="card-head"><h2>Rôles des contacts</h2><span class="muted" id="roles-total"></span></div>
+                            <div class="hbars" id="roles-bars"></div>
+                        </div>
+                        <div class="card card-pad">
+                            <div class="card-head"><h2>Entonnoir des leads</h2><a class="link" href="#leads">Voir →</a></div>
+                            <div class="hbars" id="funnel-bars"></div>
+                            <div class="mini-head">Objections fréquentes</div>
+                            <div id="objections" class="chip-list"></div>
+                        </div>
+                        <div class="card card-pad">
+                            <div class="card-head"><h2>Demandes clients</h2><a class="link" href="#requests">Voir →</a></div>
+                            <div class="zone-tiles" id="zone-tiles"></div>
+                            <div class="mini-head">Produits les plus demandés</div>
+                            <div id="top-services" class="rank-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt">
+                        <div class="card card-pad">
+                            <div class="card-head"><h2>Cas ouverts par catégorie</h2><a class="link" href="#cases">Voir →</a></div>
+                            <div id="cases-cats" class="rank-list"></div>
+                        </div>
+                        <div class="card card-pad">
+                            <div class="card-head"><h2>Villes demandées hors zone</h2><a class="link" href="#waitlist">Voir →</a></div>
+                            <div id="top-cities" class="rank-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt">
+                        <div class="card card-pad">
+                            <div class="card-head">
+                                <h2>Activité de Thomas</h2>
+                                <button class="btn sm ghost" id="feed-clear" title="Vider le journal">🧹 Effacer</button>
+                            </div>
+                            <div class="feed" id="feed"></div>
+                            <div class="empty small" id="feed-empty">Aucune activité pour le moment.</div>
+                        </div>
+                        <div class="card card-pad">
+                            <div class="card-head">
+                                <h2>Analyse des conversations</h2>
+                                <button class="btn sm ghost" id="analysis-refresh">↻ Actualiser</button>
+                            </div>
+                            <div id="analysis-list" class="analysis-list"></div>
+                            <div class="muted small-meta" id="analysis-meta"></div>
+                        </div>
+                    </div>
+
+                    <div class="card card-pad mt">
+                        <div class="card-head">
+                            <div>
+                                <h2>Rapport IA</h2>
+                                <div class="muted">Constats tirés des conversations récentes (objections mal traitées, manques de la base…). Génération à la demande : consomme des jetons OpenAI.</div>
+                            </div>
+                            <button class="btn primary sm" id="ai-report-btn">✨ Générer le rapport</button>
+                        </div>
+                        <div id="ai-report" class="ai-report"></div>
+                    </div>
+                </section>
+
+                <!-- ============ LEADS ============ -->
+                <section class="page" id="page-leads">
+                    <div class="note">
+                        Thomas fait avancer les leads des publicités jusqu'à <b>« Commande passée »</b>.
+                        Les étapes <b>« Commande confirmée »</b> et <b>« Client gagné »</b> sont posées uniquement par l'équipe (ici, ou par Telegram avec <code>/valide</code> et <code>/enligne</code>).
+                    </div>
+                    <div class="toolbar">
+                        <input class="input grow" id="leads-search" aria-label="Rechercher un lead" type="search" placeholder="Rechercher : prénom, téléphone, ville, produit…">
+                        <div class="seg" id="leads-view">
+                            <button data-view="board" class="active">Colonnes</button>
+                            <button data-view="table">Tableau</button>
+                        </div>
+                        <span class="muted" id="leads-count"></span>
+                    </div>
+                    <div class="kanban" id="leads-board"></div>
+                    <div class="card" id="leads-table-card" hidden>
+                        <div class="tbl-wrap">
+                            <table class="tbl">
+                                <thead><tr><th>Lead</th><th>Étape</th><th>Ville</th><th>Produits</th><th>Statut</th><th>Téléphone</th><th>Source</th><th>Objections</th><th>Mis à jour</th></tr></thead>
+                                <tbody id="leads-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="empty" id="leads-empty" hidden><div class="big">🧰</div>Aucun lead pour le moment.<br>Ils apparaissent dès qu'un prospect laisse ses coordonnées sur une publicité et échange avec Thomas.</div>
+                </section>
+
+                <!-- ============ DEMANDES CLIENTS ============ -->
+                <section class="page" id="page-requests">
+                    <div class="toolbar">
+                        <select class="input" id="req-zone" aria-label="Filtrer par zone"><option value="">Toutes les zones</option></select>
+                        <select class="input" id="req-service" aria-label="Filtrer par produit"><option value="">Tous les produits</option></select>
+                        <input class="input grow" id="req-search" aria-label="Rechercher une demande" type="search" placeholder="Ville, téléphone, prénom…">
+                        <span class="muted" id="req-count"></span>
+                    </div>
+                    <div class="card">
+                        <div class="tbl-wrap">
+                            <table class="tbl">
+                                <thead><tr><th>Date</th><th>Contact</th><th>Produit</th><th>Ville</th><th>Zone</th><th>Urgence</th><th>Orienté vers</th><th></th></tr></thead>
+                                <tbody id="req-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="empty" id="req-empty" hidden><div class="big">🏠</div>Aucune demande.</div>
+                    </div>
+                </section>
+
+                <!-- ============ CAS SUPPORT ============ -->
+                <section class="page" id="page-cases">
+                    <div class="note" id="cases-note"></div>
+                    <div class="toolbar">
+                        <select class="input" id="case-status" aria-label="Filtrer par statut">
+                            <option value="ouvert">Ouverts</option>
+                            <option value="clos">Clos</option>
+                            <option value="">Tous</option>
+                        </select>
+                        <select class="input" id="case-cat" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select>
+                        <select class="input" id="case-grav" aria-label="Filtrer par gravité">
+                            <option value="">Toutes les gravités</option>
+                            <option value="haute">Haute</option>
+                            <option value="normale">Normale</option>
+                            <option value="faible">Faible</option>
+                        </select>
+                        <span class="muted" id="case-count"></span>
+                    </div>
+                    <div class="card">
+                        <div class="tbl-wrap">
+                            <table class="tbl">
+                                <thead><tr><th>Date</th><th>Contact</th><th>Catégorie</th><th>Résumé</th><th>Gravité</th><th>Statut</th><th></th></tr></thead>
+                                <tbody id="case-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="empty" id="case-empty" hidden><div class="big">🛠️</div>Aucun cas pour ce filtre.</div>
+                    </div>
+                </section>
+
+                <!-- ============ LISTE D'ATTENTE ============ -->
+                <section class="page" id="page-waitlist">
+                    <div class="city-grid" id="wl-cities"></div>
+                    <div class="toolbar mt">
+                        <select class="input" id="wl-city" aria-label="Filtrer par ville"><option value="">Toutes les villes</option></select>
+                        <select class="input" id="wl-role" aria-label="Filtrer par rôle">
+                            <option value="">Tous les profils</option>
+                            <option value="client">Clients</option>
+                            <option value="prestataire">Professionnels</option>
+                        </select>
+                        <span class="muted" id="wl-count"></span>
+                    </div>
+                    <div class="card">
+                        <div class="tbl-wrap">
+                            <table class="tbl">
+                                <thead><tr><th>Date</th><th>Ville</th><th>Rôle</th><th>Produit</th><th>Contact</th><th></th></tr></thead>
+                                <tbody id="wl-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="empty" id="wl-empty" hidden><div class="big">🗺️</div>Personne en liste d'attente.</div>
+                    </div>
+                </section>
+
+                <!-- ============ PROSPECTS (Google Sheets) ============ -->
+                <section class="page" id="page-prospects">
+                    <div class="note" id="pr-setup" hidden>Aucune feuille connectée pour le moment. <a class="link" href="#integrations">Connecter Google Sheets</a> pour recevoir vos prospects ici et sur Telegram.</div>
+                    <div class="toolbar">
+                        <span class="pill" id="pr-state"><span class="pdot"></span>—</span>
+                        <span class="muted grow" id="pr-state-text"></span>
+                        <button class="btn sm" id="pr-sync">🔄 Synchroniser</button>
+                        <a class="btn sm ghost" href="#integrations">⚙️ Configurer</a>
+                    </div>
+
+                    <div class="kpi-grid" id="pr-kpis"></div>
+
+                    <div class="grid grid-2 mt">
+                        <div class="card card-pad">
+                            <div class="card-head"><h2>Évolution sur 30 jours</h2><span class="muted" id="pr-evo-total"></span></div>
+                            <div class="evo" id="pr-evo"></div>
+                            <div class="evo-labels" id="pr-evo-labels"></div>
+                        </div>
+                        <div class="card card-pad">
+                            <div class="card-head"><h2>Clients et professionnels</h2></div>
+                            <div class="hbars" id="pr-profiles"></div>
+                            <div class="hint" id="pr-undated"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-4 mt">
+                        <div class="card card-pad"><div class="card-head"><h2>Villes</h2></div><div class="rank-list" id="pr-by-city"></div></div>
+                        <div class="card card-pad"><div class="card-head"><h2>Produits demandés</h2></div><div class="rank-list" id="pr-by-job"></div></div>
+                        <div class="card card-pad"><div class="card-head"><h2>Sources</h2></div><div class="rank-list" id="pr-by-source"></div></div>
+                        <div class="card card-pad"><div class="card-head"><h2>Campagnes</h2></div><div class="rank-list" id="pr-by-campaign"></div></div>
+                    </div>
+
+                    <div class="toolbar mt">
+                        <input class="input grow" id="pr-search" type="search" placeholder="Nom, numéro, e-mail, ville, produit, identifiant…" aria-label="Rechercher un prospect">
+                        <select class="input" id="pr-f-status" aria-label="Filtrer par statut"></select>
+                        <select class="input" id="pr-f-profile" aria-label="Filtrer par profil"></select>
+                        <select class="input" id="pr-f-city" aria-label="Filtrer par ville"></select>
+                        <select class="input" id="pr-f-campaign" aria-label="Filtrer par campagne"></select>
+                        <span class="muted" id="pr-count"></span>
+                    </div>
+                    <div class="card">
+                        <div class="tbl-wrap">
+                            <table class="tbl" id="pr-table">
+                                <thead><tr>
+                                    <th><button type="button" class="th-sort" data-sort="num">Identifiant</button></th>
+                                    <th><button type="button" class="th-sort" data-sort="name">Nom</button></th>
+                                    <th><button type="button" class="th-sort" data-sort="profile">Profil</button></th>
+                                    <th><button type="button" class="th-sort" data-sort="job">Produit / besoin</button></th>
+                                    <th><button type="button" class="th-sort" data-sort="city">Ville</button></th>
+                                    <th>Contact</th>
+                                    <th><button type="button" class="th-sort" data-sort="campaign">Campagne</button></th>
+                                    <th><button type="button" class="th-sort" data-sort="receivedAt">Reçu</button></th>
+                                    <th><button type="button" class="th-sort" data-sort="status">Statut</button></th>
+                                </tr></thead>
+                                <tbody id="pr-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="empty" id="pr-empty" hidden><div class="big">📇</div><span id="pr-empty-text">Aucun prospect pour le moment.</span></div>
+                        <div class="pager" id="pr-pager">
+                            <button class="btn sm" id="pr-prev">◀ Précédent</button>
+                            <span class="muted" id="pr-page"></span>
+                            <button class="btn sm" id="pr-next">Suivant ▶</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ TÉLÉPHONIE IA — THOMAS (module natif) ============ -->
+                <section class="page" id="page-tel-dashboard"><div id="tel-dashboard-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-inbound"><div id="tel-inbound-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-outbound"><div id="tel-outbound-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-dial"><div id="tel-dial-root" class="tel-root"></div></section>
+                <section class="page" id="page-sms"><div id="sms-root" class="tel-root"></div></section>
+                <section class="page" id="page-sms-inbox"><div id="sms-inbox-root" class="tel-root"></div></section>
+                <section class="page" id="page-voicemail"><div id="voicemail-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-lists"><div id="tel-lists-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-campaigns"><div id="tel-campaigns-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-history"><div id="tel-history-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-config"><div id="tel-config-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-voice"><div id="tel-voice-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-test"><div id="tel-test-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-diag"><div id="tel-diag-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-costs"><div id="tel-costs-root" class="tel-root"></div></section>
+                <section class="page" id="page-tel-reports"><div id="tel-reports-root" class="tel-root"></div></section>
+
+                <!-- ============ E-MAILING IA — THOMAS (module natif) ============ -->
+                <section class="page" id="page-em-dashboard"><div id="em-dashboard-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-inbox"><div id="em-inbox-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-sent"><div id="em-sent-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-conversations"><div id="em-conversations-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-compose"><div id="em-compose-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-lists"><div id="em-lists-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-campaigns"><div id="em-campaigns-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-followups"><div id="em-followups-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-templates"><div id="em-templates-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-accounts"><div id="em-accounts-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-config"><div id="em-config-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-history"><div id="em-history-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-costs"><div id="em-costs-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-reports"><div id="em-reports-root" class="tel-root"></div></section>
+                <section class="page" id="page-em-diag"><div id="em-diag-root" class="tel-root"></div></section>
+
+                <!-- ============ BASE DE CONNAISSANCES ============ -->
+                <section class="page" id="page-knowledge">
+                    <div class="card card-pad">
+                        <div class="card-head wrap">
+                            <div>
+                                <h2>Base de connaissances (Markdown)</h2>
+                                <div class="muted">Seule source de vérité de Thomas : ce qui n'est pas écrit ici, il ne l'affirme pas. Les zones de livraison et les liens officiels se règlent dans « Configuration » (injectés automatiquement). Prise en compte immédiate, sans redémarrage.</div>
+                            </div>
+                            <div class="head-actions">
+                                <span class="pill warn" id="kb-dirty" hidden><span class="pdot"></span>Non enregistré</span>
+                                <button class="btn" id="kb-reload">↺ Recharger</button>
+                                <button class="btn primary" id="kb-save">💾 Enregistrer</button>
+                            </div>
+                        </div>
+                        <div class="meter-line">
+                            <div class="meter"><div class="meter-fill" id="kb-meter"></div></div>
+                            <span class="mono" id="kb-count">0 / 60 000 caractères</span>
+                            <span class="muted" id="kb-updated"></span>
+                        </div>
+                        <textarea class="editor tall" id="kb-editor" aria-label="Base de connaissances" placeholder="Chargement…"></textarea>
+                        <div class="hint">Astuce : <kbd>Ctrl</kbd> + <kbd>S</kbd> enregistre.</div>
+                    </div>
+                </section>
+
+                <!-- ============ PERSONNALITÉ ============ -->
+                <section class="page" id="page-persona">
+                    <div class="card card-pad">
+                        <div class="card-head wrap">
+                            <div>
+                                <h2>Personnalité de Thomas</h2>
+                                <div class="muted">Le ton, le style d'écriture et l'attitude de Thomas. Les règles de fonctionnement, la base de connaissances, les zones, les liens et la fiche du contact sont ajoutés automatiquement par-dessus.</div>
+                            </div>
+                            <div class="head-actions">
+                                <span class="pill warn" id="persona-dirty" hidden><span class="pdot"></span>Non enregistré</span>
+                                <button class="btn" id="persona-reload">↺ Recharger</button>
+                                <button class="btn primary" id="persona-save">💾 Enregistrer</button>
+                            </div>
+                        </div>
+                        <div class="meter-line"><span class="mono" id="persona-count">0 caractère</span></div>
+                        <textarea class="editor" id="persona-editor" aria-label="Personnalité de Thomas" placeholder="Chargement…"></textarea>
+                        <div class="hint">Astuce : <kbd>Ctrl</kbd> + <kbd>S</kbd> enregistre. Testez ensuite dans le <a class="link" href="#simulateur">simulateur</a>.</div>
+                    </div>
+
+                    <div class="card card-pad mt">
+                        <div class="card-head wrap">
+                            <div>
+                                <h2>Exemples de ton (conversations de référence)</h2>
+                                <div class="muted">Le levier le plus fort sur le ton : Thomas s'inspire de ces échanges (sans les recopier). Une ligne « Thomas : » = une bulle WhatsApp. Variables remplacées automatiquement : <code>{{lien_beta_pro}}</code>, <code>{{lien_express}}</code>, <code>{{villes}}</code>, <code>{{agent}}</code>.</div>
+                            </div>
+                            <div class="head-actions">
+                                <span class="pill warn" id="examples-dirty" hidden><span class="pdot"></span>Non enregistré</span>
+                                <button class="btn" id="examples-reload">↺ Recharger</button>
+                                <button class="btn primary" id="examples-save">💾 Enregistrer</button>
+                            </div>
+                        </div>
+                        <div class="meter-line"><div class="meter"><div class="meter-fill" id="examples-meter"></div></div><span class="mono" id="examples-count">0 / 20 000 caractères</span></div>
+                        <textarea class="editor tall" id="examples-editor" aria-label="Exemples de ton" placeholder="Chargement…"></textarea>
+                    </div>
+                </section>
+
+                <!-- ============ CONFIGURATION ============ -->
+                <section class="page" id="page-config">
+                    <div class="card card-pad narrow">
+                        <h2 class="h2">Identité</h2>
+                        <div class="form-grid">
+                            <div class="field"><label for="c-brandName">Nom de la marque</label><input id="c-brandName" type="text" maxlength="40" data-cfg></div>
+                            <div class="field"><label for="c-agentName">Nom de l'assistant</label><input id="c-agentName" type="text" maxlength="40" data-cfg><div class="hint">Le prénom sous lequel l'assistant se présente.</div></div>
+                        </div>
+
+                        <h2 class="h2 mt">Zones de livraison</h2>
+                        <div class="field">
+                            <label for="c-openCities">Villes livrées, séparées par des virgules</label>
+                            <input id="c-openCities" type="text" placeholder="Nice, Lyon, Toulouse" data-cfg>
+                            <div class="chip-list mt-sm" id="cities-preview"></div>
+                            <div class="hint">Thomas ne propose la livraison que dans ces villes. Ailleurs, il note la personne en liste d'attente.</div>
+                        </div>
+
+                        <h2 class="h2 mt">Catalogue</h2>
+                        <div class="field">
+                            <label for="c-servicesProOnly">Catalogue principal (produits), séparés par des virgules</label>
+                            <input id="c-servicesProOnly" type="text" placeholder="Bureau réglable, Chaise ergonomique…" data-cfg>
+                        </div>
+                        <div class="field">
+                            <label for="c-servicesOpen">Options et services associés (livraison, montage…), séparés par des virgules</label>
+                            <input id="c-servicesOpen" type="text" placeholder="Livraison, Montage, Extension de garantie…" data-cfg>
+                            <div class="hint">Thomas ne connaît que ces produits et services : c'est le catalogue qu'il peut présenter aux leads.</div>
+                        </div>
+
+                        <h2 class="h2 mt">Liens officiels</h2>
+                        <div class="form-grid">
+                            <div class="field"><label for="c-betaPro">Lien catalogue (présentation des produits)</label><input id="c-betaPro" type="url" placeholder="https://…" data-cfg></div>
+                            <div class="field"><label for="c-express">Lien de commande (boutique en ligne)</label><input id="c-express" type="url" placeholder="https://…" data-cfg></div>
+                        </div>
+
+                        <h2 class="h2 mt">Numéro WhatsApp de Thomas</h2>
+                        <div class="field">
+                            <label for="c-whatsappNumber">Numéro au format international</label>
+                            <input id="c-whatsappNumber" type="tel" placeholder="+33612345678" data-cfg>
+                            <div class="hint">Sert uniquement à générer les liens d'entrée ci-dessous.</div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn primary" id="config-save">💾 Enregistrer la configuration</button>
+                            <span class="pill warn" id="config-dirty" hidden><span class="pdot"></span>Non enregistré</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-pad narrow mt">
+                        <h2 class="h2">Liens d'entrée WhatsApp</h2>
+                        <p class="muted mb">À poser sur les publicités et le site. Chaque lien ouvre une conversation avec Thomas avec un message pré-rempli contenant une référence (réf PRO, EXPRESS…) : Thomas sait d'où vient la personne (indice rangé dans sa fiche).</p>
+                        <div id="entry-links"></div>
+                    </div>
+                </section>
+
+                <!-- ============ CENTRE DE CONTRÔLE ============ -->
+                <!-- ============ ENVOI WHATSAPP (premier message) ============ -->
+                <section class="page" id="page-envoi">
+                    <div class="card card-pad" id="wa-send-card">
+                        <h2 class="h2">✉️ Nouveau message</h2>
+                        <div class="wa-tpl-line">
+                            <div class="muted" id="wa-tpl-state">Chargement…</div>
+                            <div class="btn-row">
+                                <button class="btn sm ghost" type="button" id="wa-tpl-refresh">🔄 Revérifier</button>
+                                <a class="btn sm ghost" href="#controls">⚙️ Régler le modèle</a>
+                            </div>
+                        </div>
+                        <div id="wa-tpl-body" hidden>
+                            <div class="wa-preview" id="wa-tpl-preview"></div>
+                            <div class="grid grid-2" id="wa-tpl-vars"></div>
+                        </div>
+                        <div id="wa-tpl-form">
+                            <div class="field wa-number">
+                                <label for="wa-to">Numéro du prospect, avec l'indicatif</label>
+                                <input id="wa-to" type="tel" autocomplete="off" placeholder="+33 6 12 34 56 78">
+                            </div>
+                            <label class="wa-consent"><input type="checkbox" id="wa-consent"> Cette personne a accepté d'être contactée par Mini Lead Center sur WhatsApp</label>
+                            <div class="btn-row mt-sm">
+                                <button class="btn primary" id="wa-send" disabled>📨 Envoyer</button>
+                            </div>
+                            <div class="note warn mt-sm" id="wa-send-why">Le bouton « Envoyer » s'activera dès que le modèle sera enregistré et approuvé par Meta (voir la ligne ci-dessus).</div>
+                            <div class="hint">Un numéro à la fois. Chaque envoi est facturé par Meta. S'il y a une réponse, Thomas continue la conversation.</div>
+                        </div>
+                        <div id="wa-sent" role="status"></div>
+                    </div>
+
+                    <div class="card card-pad mt">
+                        <h2 class="h2">📋 Suivi des envois</h2>
+                        <div class="wa-info" id="wa-sends-counts"></div>
+                        <div class="tbl-wrap mt-sm">
+                            <table class="tbl">
+                                <thead><tr><th>Date</th><th>Numéro</th><th>Modèle</th><th>Statut</th><th>Conversation</th></tr></thead>
+                                <tbody id="wa-sends"><tr><td colspan="5" class="muted">Aucun envoi pour le moment.</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="hint">« Envoyé » : accepté par WhatsApp. « Remis » et « Lu » arrivent quand Meta les confirme.</div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-controls">
+                    <div class="grid grid-2">
+                        <div class="card card-pad wa-card" id="wa-card">
+                            <h2 class="h2">📱 Connexion WhatsApp</h2>
+                            <div class="conn-line">
+                                <span class="big-dot" id="conn-dot"></span>
+                                <div><b id="conn-label">—</b><div class="muted" id="conn-desc">Statut de la liaison WhatsApp</div></div>
+                            </div>
+                            <div class="field">
+                                <label for="wa-mode">Méthode de connexion</label>
+                                <select id="wa-mode">
+                                    <option value="api">API officielle de Meta (recommandée)</option>
+                                    <option value="qr">QR code, WhatsApp Web (non officielle, éteinte par défaut)</option>
+                                </select>
+                            </div>
+
+                            <div id="wa-qr-box" hidden>
+                                <div class="note warn">Méthode non officielle : WhatsApp peut restreindre ou bannir le numéro.</div>
+                                <div class="btn-row mt-sm">
+                                    <button class="btn" id="wa-relink">🔄 Déconnecter / nouveau QR</button>
+                                    <button class="btn ghost" id="wa-showqr">📷 Voir le QR</button>
+                                </div>
+                                <div class="hint" id="conn-hint">⚠️ La déconnexion supprime la session : il faudra re-scanner le QR avec le téléphone de Thomas.</div>
+                            </div>
+
+                            <div id="wa-api-box" hidden>
+                                <div id="wa-warnings" role="status"></div>
+                                <div class="grid grid-2">
+                                    <div class="field">
+                                        <label for="wa-phone-id">Phone Number ID</label>
+                                        <input id="wa-phone-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Identifiant (pas le numéro de téléphone)">
+                                    </div>
+                                    <div class="field">
+                                        <label for="wa-waba-id">WhatsApp Business Account ID</label>
+                                        <input id="wa-waba-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Identifiant du compte">
+                                    </div>
+                                    <div class="field">
+                                        <label for="wa-token">Token d'accès permanent</label>
+                                        <input id="wa-token" type="password" autocomplete="new-password">
+                                        <div class="hint" id="wa-token-hint"></div>
+                                    </div>
+                                    <div class="field">
+                                        <label for="wa-secret">Clé secrète de l'application (App Secret)</label>
+                                        <input id="wa-secret" type="password" autocomplete="new-password">
+                                        <div class="hint" id="wa-secret-hint"></div>
+                                    </div>
+                                </div>
+                                <h2 class="h2 mt-sm">Modèle du premier message</h2>
+                                <p class="muted">Il s'envoie depuis la page <a href="#envoi">Envoi WhatsApp</a>.</p>
+                                <div class="grid grid-2">
+                                    <div class="field">
+                                        <label for="wa-tpl-name">Nom du modèle (chez Meta)</label>
+                                        <input id="wa-tpl-name" type="text" autocomplete="off" spellcheck="false" placeholder="Vide : aucun modèle">
+                                        <div class="hint">Le nom exact, par exemple accueil_prospect.</div>
+                                    </div>
+                                    <div class="field">
+                                        <label for="wa-tpl-lang">Langue du modèle</label>
+                                        <input id="wa-tpl-lang" type="text" autocomplete="off" spellcheck="false" placeholder="Vide">
+                                        <div class="hint">Le code exact, par exemple fr.</div>
+                                    </div>
+                                </div>
+                                <div class="btn-row">
+                                    <button class="btn primary" id="wa-save">💾 Enregistrer</button>
+                                    <button class="btn" id="wa-test">🔍 Tester la connexion</button>
+                                    <button class="btn" id="wa-subscribe">📥 Activer la réception</button>
+                                    <button class="btn ghost" id="wa-register">📲 Enregistrer le numéro</button>
+                                </div>
+                                <div class="wa-info" id="wa-info"></div>
+
+                                <h2 class="h2 mt">À recopier chez Meta (WhatsApp → Configuration → Webhook)</h2>
+                                <div class="field">
+                                    <label for="wa-callback">URL de rappel (Callback URL)</label>
+                                    <div class="wa-copy"><input id="wa-callback" type="text" readonly><button class="btn sm" type="button" data-wa-copy="wa-callback">📋 Copier</button></div>
+                                </div>
+                                <div class="field">
+                                    <label for="wa-verify">Jeton de vérification (Verify token)</label>
+                                    <div class="wa-copy"><input id="wa-verify" type="text" readonly><button class="btn sm" type="button" data-wa-copy="wa-verify">📋 Copier</button></div>
+                                    <div class="hint">Après « Vérifier et enregistrer » chez Meta, abonnez le champ <b>messages</b>.</div>
+                                </div>
+                                <details class="gs-help">
+                                    <summary>Les étapes chez Meta, dans l'ordre</summary>
+                                    <ol>
+                                        <li>developers.facebook.com : créer une application avec le cas d'usage « WhatsApp » et la relier à votre portefeuille d'entreprise.</li>
+                                        <li>Ajouter le numéro dans WhatsApp Manager et le vérifier. Ce numéro ne doit plus être utilisé dans l'application WhatsApp ou WhatsApp Business.</li>
+                                        <li>Relever le <b>Phone Number ID</b> et le <b>WhatsApp Business Account ID</b> (page « Configuration de l'API »).</li>
+                                        <li>Paramètres de l'entreprise → Utilisateurs système : créer un utilisateur, lui attribuer l'application et le compte WhatsApp, générer un <b>token permanent</b> avec whatsapp_business_messaging, whatsapp_business_management et business_management.</li>
+                                        <li>Paramètres de l'application → Général : copier la <b>clé secrète</b>. Renseigner aussi l'URL de politique de confidentialité et passer l'application en mode <b>Live</b>.</li>
+                                        <li>Saisir les quatre valeurs ci-dessus, « Enregistrer », « Enregistrer le numéro » (code PIN à 6 chiffres), « Activer la réception ».</li>
+                                        <li>Configurer le webhook avec l'URL et le jeton ci-dessus, champ « messages ».</li>
+                                        <li>Ajouter un moyen de paiement : au-delà de 1 000 réponses par mois, Meta facture et n'envoie plus sans carte.</li>
+                                    </ol>
+                                </details>
+                            </div>
+                        </div>
+
+                        <div class="card card-pad">
+                            <h2 class="h2">Interrupteurs</h2>
+                            <div class="toggle-row">
+                                <div><div class="t-name">💀 Kill switch</div><div class="t-desc">Coupe totalement Thomas : il ne répond plus à personne.</div></div>
+                                <label class="switch danger"><input type="checkbox" aria-label="Kill switch" data-setting="aiStopped"><span class="slider"></span></label>
+                            </div>
+                            <div class="toggle-row">
+                                <div><div class="t-name">💤 Mode sommeil programmé</div><div class="t-desc">Thomas ne répond pas pendant la plage horaire ci-dessous.</div></div>
+                                <label class="switch"><input type="checkbox" aria-label="Mode sommeil programmé" data-setting="isSleeping"><span class="slider"></span></label>
+                            </div>
+                            <div class="sleep-row">
+                                <label>De <input class="input xs" id="sl-start" type="number" min="0" max="23"> h</label>
+                                <label>à <input class="input xs" id="sl-end" type="number" min="0" max="23"> h</label>
+                                <button class="btn sm" id="sleep-save">Enregistrer la plage</button>
+                            </div>
+                            <div class="toggle-row">
+                                <div><div class="t-name">📨 Remontées au support (Telegram)</div><div class="t-desc">Quand un humain doit agir, Thomas vous envoie un ticket. <span id="escalade-hint"></span></div></div>
+                                <label class="switch"><input type="checkbox" aria-label="Remontées au support" data-setting="escaladeEnabled"><span class="slider"></span></label>
+                            </div>
+                            <div class="toggle-row">
+                                <div><div class="t-name">⏰ Relances automatiques</div><div class="t-desc">Thomas revient de lui-même vers une personne qui ne répond plus (2 messages au maximum, entre 9 h et 20 h, jamais le dimanche).</div></div>
+                                <label class="switch"><input type="checkbox" aria-label="Relances automatiques" data-setting="relancesEnabled"><span class="slider"></span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-pad mt" id="incident-card">
+                        <div class="card-head">
+                            <h2>📢 Incident en cours</h2>
+                            <span class="pill" id="incident-state"><span class="pdot"></span>—</span>
+                        </div>
+                        <p class="muted mb">Annoncez un problème général (application indisponible, retard de validation…). Thomas en tient compte et l'explique aux personnes concernées. Un bandeau s'affiche dans le dashboard et la console tant que l'incident n'est pas terminé.</p>
+                        <div class="field">
+                            <textarea id="incident-input" aria-label="Description de l'incident" rows="2" maxlength="500" placeholder="Ex. : L'application rencontre des difficultés de connexion depuis ce matin, l'équipe technique est dessus."></textarea>
+                            <div class="hint"><span id="incident-count">0</span> / 500 caractères</div>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn primary" id="incident-save">📢 Annoncer / mettre à jour</button>
+                            <button class="btn" id="incident-end">✅ Terminer l'incident</button>
+                        </div>
+                    </div>
+
+                    <div class="card card-pad mt" id="relances-card">
+                        <div class="card-head">
+                            <h2>⏰ Relances prévues</h2>
+                            <span class="pill" id="relances-state"><span class="pdot"></span>—</span>
+                        </div>
+                        <p class="muted mb">Une relance est annulée dès que la personne ou l'équipe écrit, si la conversation est close ou si le problème est résolu. « Stop » arrête les relances pour de bon.</p>
+                        <div id="relances-list"></div>
+                        <div class="btn-row mt-sm">
+                            <button class="btn sm" id="relance-next" hidden>▶ Envoyer la prochaine maintenant (test local, rien ne part)</button>
+                        </div>
+                    </div>
+
+                    <!-- Simulateur -->
+                    <div class="card sim-card mt" id="sim-card">
+                        <div class="sim-head">
+                            <div>
+                                <h2>🧪 Simulateur de conversation</h2>
+                                <div class="muted">Écrivez comme une personne qui contacte Thomas sur WhatsApp. Conversation suivie sur plusieurs messages. <b>Rien n'est enregistré ni envoyé.</b></div>
+                            </div>
+                            <div class="btn-row">
+                                <button class="btn sm" id="sim-copy" title="Copier la conversation et les analyses">📋 Copier</button>
+                                <button class="btn sm" id="sim-reset">＋ Nouvelle conversation</button>
+                            </div>
+                        </div>
+                        <div class="sim-options">
+                            <label class="sim-phone">Numéro simulé
+                                <input class="input" id="sim-phone" type="tel" placeholder="facultatif, ex. +33600000001">
+                            </label>
+                            <span class="pill" id="sim-accounts" title="Accès aux comptes Mini Lead Center (Réglages avancés)">Comptes : —</span>
+                            <span class="pill" id="sim-model" title="Modèle utilisé (Réglages avancés)">Modèle : —</span>
+                        </div>
+                        <div class="sim-body">
+                            <div class="sim-chat">
+                                <div class="sim-thread" id="sim-thread"></div>
+                                <div class="sim-composer">
+                                    <textarea id="sim-input" rows="1" placeholder="Message de la personne…" aria-label="Message de la personne" title="Entrée pour envoyer, Maj+Entrée pour aller à la ligne"></textarea>
+                                    <button class="btn primary" id="sim-send">Envoyer</button>
+                                </div>
+                                <div class="sim-hint">Entrée pour envoyer, Maj + Entrée pour aller à la ligne. Chaque envoi consomme des jetons OpenAI.</div>
+                            </div>
+                            <aside class="sim-inspector" id="sim-inspector"></aside>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ RÉGLAGES AVANCÉS ============ -->
+                <section class="page" id="page-advanced">
+                    <div class="card card-pad narrow">
+                        <h2 class="h2">🤖 Modèle d'IA</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="a-aiModel">Modèle OpenAI</label>
+                                <input id="a-aiModel" type="text" list="model-list" spellcheck="false" data-adv="ai">
+                                <datalist id="model-list">
+                                    <option value="gpt-4o"></option>
+                                    <option value="gpt-4o-mini"></option>
+                                    <option value="gpt-4.1"></option>
+                                    <option value="gpt-4.1-mini"></option>
+                                    <option value="o4-mini"></option>
+                                    <option value="gpt-5"></option>
+                                    <option value="gpt-5-mini"></option>
+                                </datalist>
+                                <div class="hint">Champ libre. Les modèles à raisonnement (famille o : o3, o4-mini… et gpt-5) utilisent l'<b>effort de raisonnement</b> et ignorent la température. Les autres (gpt-4o, gpt-4.1…) utilisent la température.</div>
+                                <div class="model-kind" id="model-kind"></div>
+                            </div>
+                            <div class="field" id="field-effort">
+                                <label for="a-reasoningEffort">Effort de raisonnement</label>
+                                <select id="a-reasoningEffort" data-adv="ai">
+                                    <option value="low">Faible (rapide, économique)</option>
+                                    <option value="medium">Moyen</option>
+                                    <option value="high">Élevé (plus lent, plus coûteux)</option>
+                                </select>
+                                <div class="hint">Pris en compte uniquement par les modèles à raisonnement.</div>
+                            </div>
+                            <div class="field" id="field-temp">
+                                <label for="a-aiTemperature">Température : <b id="a-temp-val">0.5</b></label>
+                                <input id="a-aiTemperature" type="range" min="0" max="1.5" step="0.05" data-adv="ai">
+                                <div class="hint">Bas = précis et constant · Haut = plus varié. Ignorée par les modèles à raisonnement.</div>
+                            </div>
+                            <div class="field">
+                                <label for="a-aiMaxTokens">Longueur max de la réponse (jetons)</label>
+                                <input id="a-aiMaxTokens" type="number" min="300" max="8000" step="100" data-adv="ai">
+                                <div class="hint">300 à 8 000. Couvre l'analyse, la fiche, le mémo et le message.</div>
+                            </div>
+                            <div class="field">
+                                <label for="a-historyLimit">Historique envoyé au modèle (messages)</label>
+                                <input id="a-historyLimit" type="number" min="6" max="50" data-adv="ai">
+                                <div class="hint">6 à 50 derniers messages de la conversation.</div>
+                            </div>
+                        </div>
+                        <button class="btn primary" id="adv-ai-save">💾 Enregistrer</button>
+                    </div>
+
+                    <div class="card card-pad narrow mt">
+                        <h2 class="h2">⏱️ Timings &amp; cadence</h2>
+                        <div class="form-grid">
+                            <div class="field"><label for="a-collectorDelaySec">Regroupement des messages (s)</label><input id="a-collectorDelaySec" type="number" min="0" max="60" data-adv="timing"><div class="hint">Attente pour fusionner plusieurs messages envoyés à la suite (0 à 60).</div></div>
+                            <div class="field"><label for="a-maxWaitSec">Attente max avant réponse (s)</label><input id="a-maxWaitSec" type="number" min="1" max="120" data-adv="timing"><div class="hint">Thomas répond au plus tard après ce délai (1 à 120).</div></div>
+                            <div class="field"><label for="a-notifCooldownMin">Anti-spam des alertes Telegram (min)</label><input id="a-notifCooldownMin" type="number" min="0" max="240" data-adv="timing"></div>
+                            <div class="field"><label for="a-teamTakeoverMin">Reprise après l'équipe (min)</label><input id="a-teamTakeoverMin" type="number" min="0" max="120" data-adv="timing"><div class="hint">0 (recommandé) : Thomas répond toujours tout de suite, même juste après un message de l'équipe, en tenant compte de ce qu'elle a écrit. Avec un délai (1 à 120), Thomas laisse la main à l'équipe pendant ce temps puis reprend si la personne attend. Pour qu'un membre de l'équipe gère seul une conversation : bouton « STOP THOMAS » dans la console.</div></div>
+                            <div class="field"><label for="a-maxRepliesPerContactPerDay">Réponses max par contact et par jour</label><input id="a-maxRepliesPerContactPerDay" type="number" min="5" max="500" data-adv="timing"><div class="hint">Protection des coûts (5 à 500). Au-delà, Thomas ne répond plus à ce contact jusqu'au lendemain et l'équipe est prévenue.</div></div>
+                            <div class="field">
+                                <div class="toggle-row flat">
+                                    <div><div class="t-name">⌨️ Frappe simulée</div><div class="t-desc">Délai « humain » avant l'envoi.</div></div>
+                                    <label class="switch"><input type="checkbox" aria-label="Frappe simulée" id="a-simulateTyping" data-adv="timing"><span class="slider"></span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn primary" id="adv-timing-save">💾 Enregistrer</button>
+                    </div>
+
+                    <div class="card card-pad narrow mt">
+                        <h2 class="h2">🔐 Accès aux comptes Mini Lead Center</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="a-accountsMode">Mode</label>
+                                <select id="a-accountsMode" data-adv="accounts">
+                                    <option value="off">Désactivé (off)</option>
+                                    <option value="mock">Comptes fictifs (mock)</option>
+                                </select>
+                                <div class="hint"><b>mock = comptes fictifs, mode local uniquement</b> (fichier data/mock_accounts.json). Hors mode local, le serveur le refuse et reste sur « off ». Aucun accès aux vrais comptes n'existe à ce stade.</div>
+                            </div>
+                            <div class="field">
+                                <label>Mode effectif</label>
+                                <div class="pill" id="accounts-effective">—</div>
+                            </div>
+                        </div>
+                        <button class="btn primary" id="adv-accounts-save">💾 Enregistrer</button>
+                    </div>
+
+                    <div class="card card-pad narrow mt">
+                        <h2 class="h2">🔑 Code d'accès au tableau de bord</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="a-code-current">Code actuel</label>
+                                <input id="a-code-current" type="password" autocomplete="current-password" spellcheck="false">
+                            </div>
+                            <div class="field">
+                                <label for="a-code-new">Nouveau code (8 caractères minimum)</label>
+                                <input id="a-code-new" type="password" autocomplete="new-password" spellcheck="false">
+                            </div>
+                            <div class="field">
+                                <label for="a-code-confirm">Confirmer le nouveau code</label>
+                                <input id="a-code-confirm" type="password" autocomplete="new-password" spellcheck="false">
+                            </div>
+                        </div>
+                        <div class="hint">Le changement est immédiat et ferme toutes les sessions : il faudra se reconnecter avec le nouveau code. Le code n'est jamais conservé en clair (empreinte chiffrée seulement).</div>
+                        <button class="btn primary" id="adv-code-save">💾 Changer le code d'accès</button>
+                    </div>
+
+                    <div class="card card-pad narrow mt danger-zone">
+                        <h2 class="h2 red">🧨 Zone de danger</h2>
+                        <div class="danger-row">
+                            <div>
+                                <div class="t-name">🗑️ RESET DATA</div>
+                                <div class="t-desc">Efface les leads, les demandes, les cas support, la liste d'attente, les fiches contacts, les conversations et le flux d'activité. La configuration, la base de connaissances, la personnalité et les clés API sont conservées, ainsi que les prospects Google Sheets de la rubrique « Prospects ».</div>
+                            </div>
+                            <button class="btn danger" id="reset-data">RESET DATA</button>
+                        </div>
+                        <div class="danger-row">
+                            <div>
+                                <div class="t-name">🔑 RESET API</div>
+                                <div class="t-desc">Supprime uniquement la clé OpenAI et les identifiants Telegram saisis ici (retour au fichier .env). Aucune donnée n'est touchée.</div>
+                            </div>
+                            <button class="btn danger" id="reset-api">RESET API</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ TELEGRAM & COÛTS ============ -->
+                <section class="page" id="page-integrations">
+                    <div class="card card-pad narrow" id="gs-card">
+                        <div class="card-head">
+                            <h2>📗 Google Sheets (prospects)</h2>
+                            <span class="pill" id="gs-state"><span class="pdot"></span>—</span>
+                        </div>
+                        <p class="muted mb">Accès en <b>lecture seule</b>. Chaque import alimente vos fiches prospects. Thomas peut reconnaître un prospect par son numéro pendant un appel.</p>
+                        <div class="note warn" id="gs-error" hidden></div>
+
+                        <h3 class="gs-step">1. Clé d'accès Google</h3>
+                        <details class="gs-help" id="gs-help">
+                            <summary>Comment obtenir la clé (une seule fois, environ 5 minutes)</summary>
+                            <ol>
+                                <li>Ouvrez <a class="link" href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> et créez un projet (par exemple « Mini Lead Center »).</li>
+                                <li>Dans « API et services », activez <b>Google Sheets API</b>.</li>
+                                <li>Dans « IAM et administration » → « Comptes de service », créez un compte de service (aucun rôle nécessaire).</li>
+                                <li>Ouvrez ce compte → « Clés » → « Ajouter une clé » → <b>JSON</b>. Un fichier est téléchargé.</li>
+                                <li>Importez ce fichier ci-dessous, puis partagez chaque feuille avec l'adresse affichée, en <b>Lecteur</b>.</li>
+                            </ol>
+                        </details>
+                        <div class="gs-account" id="gs-account" hidden>
+                            <div>Partagez vos feuilles (en « Lecteur ») avec cette adresse :</div>
+                            <div class="gs-email"><code id="gs-email"></code><button class="btn sm" id="gs-copy">📋 Copier</button></div>
+                        </div>
+                        <div class="btn-row mt-sm">
+                            <label class="btn" id="gs-key-label">📥 <span id="gs-key-text">Importer la clé JSON</span><input type="file" id="gs-key-file" accept=".json,application/json" class="visually-hidden"></label>
+                            <button class="btn ghost" id="gs-key-remove" hidden>Supprimer la clé</button>
+                        </div>
+
+                        <h3 class="gs-step">2. Feuilles connectées</h3>
+                        <div id="gs-sources"></div>
+                        <button class="btn" id="gs-add">＋ Connecter une feuille</button>
+
+                        <div class="gs-form" id="gs-form" hidden>
+                            <div class="field">
+                                <label for="gs-url">Adresse de la feuille Google Sheets</label>
+                                <input id="gs-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/…">
+                            </div>
+                            <button class="btn primary" id="gs-inspect">🔍 Lire la feuille</button>
+                            <div id="gs-detail" hidden>
+                                <div class="form-grid mt">
+                                    <div class="field"><label for="gs-name">Nom dans VuePro</label><input id="gs-name" type="text" maxlength="80"></div>
+                                    <div class="field"><label for="gs-tab">Onglet</label><select id="gs-tab"></select></div>
+                                    <div class="field"><label for="gs-header">Ligne des titres de colonnes</label><input id="gs-header" type="number" min="1" max="20" value="1"></div>
+                                    <div class="field"><label for="gs-profile">Profil de ces prospects</label><select id="gs-profile"><option value="">Selon les informations de la feuille</option><option value="prestataire">Professionnels</option><option value="client">Clients</option></select></div>
+                                    <div class="field"><label for="gs-source">Source par défaut</label><input id="gs-source" type="text" maxlength="80" placeholder="ex. Facebook Ads"></div>
+                                    <div class="field"><label for="gs-campaign">Campagne par défaut</label><input id="gs-campaign" type="text" maxlength="80" placeholder="si la feuille n'en indique pas"></div>
+                                </div>
+                                <div class="mini-head">Correspondance des colonnes</div>
+                                <div class="map-grid" id="gs-mapping"></div>
+                                <div class="mini-head">Aperçu <span id="gs-rowcount"></span></div>
+                                <div class="tbl-wrap gs-preview" id="gs-preview"></div>
+                                <div class="hint" id="gs-first-hint">À la première connexion, les lignes déjà présentes sont importées <b>sans notification Telegram</b>.</div>
+                                <div class="btn-row mt">
+                                    <button class="btn primary" id="gs-save">✅ Connecter</button>
+                                    <button class="btn ghost" id="gs-cancel">Annuler</button>
+                                </div>
+                            </div>
+                            <button class="btn ghost mt-sm" id="gs-close">Fermer</button>
+                        </div>
+
+                        <h3 class="gs-step">3. Synchronisation et notifications</h3>
+                        <div class="toggle-row">
+                            <div><div class="t-name">⏱️ Synchronisation automatique</div><div class="t-desc">VuePro relit les feuilles à intervalle régulier.</div></div>
+                            <label class="switch"><input type="checkbox" id="gs-auto" aria-label="Synchronisation automatique"><span class="slider"></span></label>
+                        </div>
+                        <div class="sleep-row"><label for="gs-interval">Fréquence</label><select class="input" id="gs-interval"></select></div>
+                        <div class="toggle-row">
+                            <div><div class="t-name">🔔 Notifications des nouveaux prospects</div><div class="t-desc" id="gs-notif-desc">Un message Telegram par nouveau prospect.</div></div>
+                            <label class="switch"><input type="checkbox" id="gs-notify" aria-label="Notifications des nouveaux prospects"><span class="slider"></span></label>
+                        </div>
+                        <div class="btn-row mt-sm">
+                            <button class="btn" id="gs-sync">🔄 Synchroniser maintenant</button>
+                            <span class="muted" id="gs-last"></span>
+                        </div>
+
+                        <div class="mini-head">Historique des synchronisations</div>
+                        <div class="gs-log" id="gs-log"></div>
+                    </div>
+
+                    <div class="card card-pad narrow mt">
+                        <div class="card-head">
+                            <h2>🤖 OpenAI (cerveau de Thomas)</h2>
+                            <span class="pill" id="openai-state"><span class="pdot"></span> —</span>
+                        </div>
+                        <p class="muted mb">Clé API utilisée pour les réponses de Thomas, le simulateur, la lecture des photos, la transcription des vocaux et le rapport IA.</p>
+                        <div class="field">
+                            <label for="set-openai">Clé API OpenAI</label>
+                            <input id="set-openai" type="password" autocomplete="off" placeholder="sk-… (laisser vide pour ne pas changer)">
+                            <div class="hint">Actuelle : <span id="openai-mask" class="mono">—</span> · source : <b id="openai-source">—</b></div>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn primary" id="openai-save">💾 Enregistrer la clé</button>
+                            <button class="btn" id="openai-test">⚡ Tester la clé</button>
+                            <button class="btn ghost" id="openai-reset">↺ Revenir au .env</button>
+                        </div>
+                    </div>
+
+                    <div class="card card-pad narrow mt">
+                        <div class="card-head">
+                            <h2>🔔 Telegram (alertes techniques &amp; pilotage)</h2>
+                            <span class="pill" id="tg-state"><span class="pdot"></span> —</span>
+                        </div>
+                        <div class="conn-line">
+                            <span class="dot" id="tg-dot"></span>
+                            <div><b id="tg-name">—</b><div class="muted" id="tg-info">Statut du bot</div></div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="set-tg-token">Token du bot (@BotFather)</label>
+                                <input id="set-tg-token" type="password" autocomplete="off" placeholder="123456:ABC… (laisser vide pour ne pas changer)">
+                                <div class="hint">Actuel : <span id="tg-mask" class="mono">—</span> · source : <b id="tg-source">—</b></div>
+                            </div>
+                            <div class="field">
+                                <label for="set-tg-chat">Chat ID (destinataire des alertes)</label>
+                                <input id="set-tg-chat" type="text" placeholder="ex : 123456789">
+                            </div>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn primary" id="tg-save">💾 Enregistrer &amp; reconnecter</button>
+                            <button class="btn" id="tg-test">📨 Envoyer un test</button>
+                            <button class="btn ghost" id="tg-reset">↺ Revenir au .env</button>
+                        </div>
+                        <div class="hint" id="tg-local-hint" hidden>🧪 Mode local : Telegram est désactivé.</div>
+                    </div>
+
+                    <div class="card card-pad narrow mt">
+                        <h2 class="h2">💸 Coûts OpenAI (estimation)</h2>
+                        <div class="cost-val" id="cost-total">≈ 0,00 $</div>
+                        <div class="muted" id="cost-tokens">— jetons utilisés</div>
+                        <div class="hint">Estimation aux tarifs de gpt-4.1 (modèles « mini » au tarif gpt-4o-mini) ; les autres modèles peuvent coûter plus ou moins cher.</div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Fiche lead (panneau latéral) -->
+    <div class="drawer-overlay" id="lead-overlay" hidden></div>
+    <aside class="drawer" id="lead-drawer" aria-hidden="true">
+        <div id="lead-drawer-body"></div>
+    </aside>
+
+    <!-- Fiche d'un prospect Google Sheets -->
+    <div class="drawer-overlay" id="pr-overlay" hidden></div>
+    <aside class="drawer" id="pr-drawer" aria-hidden="true" aria-label="Fiche du prospect">
+        <div id="pr-drawer-body"></div>
+    </aside>
+
+    <!-- Modal QR WhatsApp -->
+    <div class="modal-overlay" id="qr-modal">
+        <div class="modal-box">
+            <button class="modal-close" id="qr-close" title="Fermer">✕</button>
+            <h3>📱 Connexion WhatsApp</h3>
+            <p>Sur le téléphone de Thomas : WhatsApp → Appareils connectés → Associer un appareil, puis scannez ce code.</p>
+            <div class="qr-frame" id="qr-frame">
+                <div class="qr-wait"><div class="spinner"></div>Génération du QR…</div>
+            </div>
+        </div>
+    </div>
+
+    <dialog class="workspace-palette" id="workspace-palette" aria-labelledby="palette-title">
+        <div class="palette-head">
+            <h2 id="palette-title">Accéder à une page</h2>
+            <button type="button" class="btn icon-button" id="palette-close" aria-label="Fermer la recherche"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+        <label class="palette-input"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="palette-query" type="search" aria-label="Nom de la page" placeholder="Ex. prospects, SMS, configuration…" autocomplete="off"></label>
+        <ul class="palette-results" id="palette-results" aria-label="Pages disponibles"></ul>
+        <p id="palette-empty" class="empty-line" role="status" hidden>Aucune page trouvée.</p>
+    </dialog>
+
+    <div class="viz-tip" id="viz-tip" role="tooltip"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="session.js"></script>
+    <script src="vendor/socket.io.min.js"></script>
+    <script src="vuepro.js"></script>
+    <script src="prospects.js"></script>
+    <script src="telephony.js"></script>
+    <script src="sms-text.js"></script>
+    <script src="sms.js"></script>
+    <script src="voicemail.js"></script>
+    <script src="emailing.js"></script>
+</body>
+
+</html>

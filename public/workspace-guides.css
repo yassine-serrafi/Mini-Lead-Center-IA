@@ -1,0 +1,162 @@
+@font-face {
+    font-family: Manrope;
+    src: url("assets/manrope.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+:root {
+    --bg: #f7f7fb;
+    --surface: #fff;
+    --surface-2: #faf9fd;
+    --ink: #1c172a;
+    --ink-soft: #514a61;
+    --ink-faint: #686075;
+    --text: #262034;
+    --text-soft: #514a61;
+    --text-faint: #686075;
+    --line: #e9e6f1;
+    --border: #e9e6f1;
+    --border-strong: #dcd7e8;
+    --brand: #6439d9;
+    --brand-d: #5126bb;
+    --brand-dark: #5126bb;
+    --brand-soft: #f0eaff;
+    --blue-s: #f0eaff;
+    --radius: 18px;
+    --shadow: 0 4px 14px #26204109;
+    --shadow-lg: 0 25px 65px #26204122;
+    --sb: 268px;
+}
+
+body { font: 500 1rem/1.65 Manrope, system-ui, sans-serif; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.guide-button {
+    display: inline-flex; min-height: 41px; align-items: center; justify-content: center;
+    padding: 8px 13px; border: 1px solid transparent; border-radius: 9px;
+    background: #d8f684; color: #221533; text-decoration: none; font-size: .8125rem; font-weight: 800;
+}
+.guide-button:hover { background: #e9ffac; text-decoration: none; }
+.guide-button.secondary { color: var(--brand-d); border-color: #e6dafa; background: var(--brand-soft); }
+.guide-button.secondary:hover { background: #e9dfff; }
+.guide-scrim { display: none; }
+
+/* Documentation d’équipe */
+.team-guide .sidebar { background: #fefeff; }
+.team-guide .sb-brand { padding: 20px 17px; }
+.team-guide .sb-logo { border-radius: 11px; width: 40px; height: 40px; flex: none; box-shadow: 0 5px 12px #6439d933; }
+.team-guide .sb-brand strong { display: block; line-height: 1.25; font-size: .9375rem; font-weight: 800; }
+.team-guide .sb-brand span { font-size: .75rem; font-weight: 650; }
+.team-guide .sb-nav { scrollbar-width: thin; overscroll-behavior: contain; padding: 13px; }
+.team-guide .sb-nav .guide-button { width: 100%; background: var(--brand-soft); color: var(--brand-d); border-color: #e8dbff; }
+.team-guide .sb-nav .guide-button:hover { background: #e9dfff; }
+.team-guide .sb-nav .guide-related { margin-bottom: 5px; }
+.team-guide .sb-group { font-size: .6875rem; font-weight: 800; letter-spacing: .065em; }
+.team-guide .sb-link { font-size: .8125rem; font-weight: 700; }
+.team-guide .sb-link.active { box-shadow: inset 3px 0 var(--brand); font-weight: 800; }
+.guide-sidebar-foot { border-top: 1px solid var(--line); padding: 12px 13px; }
+.guide-sidebar-foot .sb-logout { margin: 0; color: var(--text-soft); font-weight: 750; }
+.guide-sidebar-foot .sb-logout:hover { border-color: var(--brand); color: var(--brand-d); }
+.team-guide .main { min-width: 0; }
+.team-guide .hero {
+    padding: clamp(38px, 6vw, 85px) clamp(24px, 6vw, 84px);
+    background: linear-gradient(90deg, #190c36 30%, #190c36d9 53%, #190c3620 94%),
+        url("assets/workspace-orbit.webp") right center / auto 150% no-repeat #190c36;
+    margin: 23px clamp(16px, 3vw, 44px) 30px; border-radius: 23px;
+    box-shadow: 0 18px 34px #30205b24;
+}
+.team-guide .hero::after, .phone-guide header::after { display: none; }
+.team-guide .hero .inner { max-width: 940px; }
+.team-guide .hero .tag, .phone-guide header .kicker {
+    background: #ffffff14; border-color: #ffffff52; color: #eee5ff;
+    border-radius: 999px; font-size: .75rem; letter-spacing: .02em; text-transform: none;
+}
+.team-guide .hero h1, .phone-guide header h1 {
+    font-size: clamp(2.25rem, 5.6vw, 4.75rem); line-height: 1; letter-spacing: -.075em; font-weight: 800;
+}
+.team-guide .hero p { max-width: 57ch; color: #ede4fc; font-size: 1rem; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.guide-actions .secondary { color: #fff; background: #ffffff14; border-color: #ffffff57; }
+.guide-actions .secondary:hover { background: #ffffff27; }
+.team-guide .wrap { max-width: 1000px; }
+.team-guide section { min-width: 0; }
+.team-guide h2 { font-weight: 800; letter-spacing: -.045em; }
+.team-guide .card p, .team-guide .card ul, .team-guide .step .body p { font-size: .875rem; }
+.team-guide pre, .phone-guide .code-block { background: #201633; color: #f0e9ff; }
+.team-guide pre .copy { font-family: inherit; font-weight: 750; }
+.team-guide .chat { background: #f0eef6; }
+.team-guide .bub.bot { background: #e8ddfc; }
+.team-guide :not(pre) > code { overflow-wrap: anywhere; }
+
+/* Guide de téléphonie */
+.guide-topbar {
+    min-height: 63px; padding: 9px clamp(15px, 5vw, 64px);
+    display: flex; align-items: center; justify-content: space-between; gap: 9px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.guide-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: .875rem; font-weight: 800; text-decoration: none; }
+.phone-guide header {
+    padding: 42px clamp(22px, 6vw, 84px); margin: 22px auto 0; max-width: 1160px;
+    width: calc(100% - 36px); border-radius: 23px; text-align: left;
+    background: linear-gradient(90deg, #190c36 30%, #190c36cc 56%, #190c3620 94%),
+        url("assets/workspace-orbit.webp") right 47% / auto 155% no-repeat #190c36;
+    box-shadow: 0 18px 34px #30205b24;
+}
+.phone-guide header p { max-width: 55ch; margin-inline: 0; color: #ede4fc; }
+.phone-guide header .meta { color: #e5d9fe; font-weight: 650; }
+.phone-guide .layout { grid-template-columns: minmax(0, 245px) minmax(0, 1fr); gap: 24px; padding-top: 23px; }
+.phone-guide .toc {
+    position: sticky; top: 18px; padding: 12px; max-height: calc(100dvh - 36px); overflow: auto;
+    border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+}
+.phone-guide .toc-title { padding: 7px 8px; font-size: .875rem; font-weight: 800; cursor: pointer; }
+.phone-guide .toc nav a {
+    display: block; padding: 7px 8px; border-radius: 8px; text-decoration: none;
+    color: var(--text-soft); font-size: .8125rem; font-weight: 700;
+}
+.phone-guide .toc nav a:hover { color: var(--brand-d); background: var(--brand-soft); }
+.phone-guide .toc nav b { color: var(--brand-d); margin-right: 5px; }
+.phone-guide .step { scroll-margin-top: 16px; margin-bottom: 16px; }
+.phone-guide .step-num, .phone-guide .pipe-node.hot { border-color: #e4d8fa; }
+.phone-guide .step-head h2 { font-size: clamp(1.15rem, 2.8vw, 1.5rem); font-weight: 800; letter-spacing: -.045em; }
+.phone-guide .step-body { overflow-wrap: anywhere; }
+.phone-guide .step-body a { color: var(--brand-d); }
+.phone-guide .code-block .cmt { color: #b1a1cb; }
+
+@media (max-width: 980px) {
+    .team-guide .sidebar { visibility: hidden; top: 61px; height: calc(100dvh - 61px); width: min(310px, calc(100vw - 30px)); }
+    .team-guide .sidebar.open { visibility: visible; }
+    .team-guide .burger { display: flex; align-items: center; top: 10px; left: 12px; width: auto; padding: 0 11px; font: 800 .8125rem Manrope, system-ui, sans-serif; }
+    .team-guide .guide-scrim { display: block; position: fixed; inset: 0; z-index: 25; border: 0; background: #1c122e63; }
+    .team-guide:has(.sidebar.open) { overflow: hidden; }
+    .team-guide .hero { margin-top: 63px; }
+}
+@media (max-width: 850px) {
+    .phone-guide .layout { grid-template-columns: minmax(0, 1fr); padding-inline: 18px; }
+    .phone-guide .toc { position: static; max-height: none; }
+    .phone-guide .toc nav { columns: 2; }
+}
+@media (max-width: 600px) {
+    .team-guide .hero, .phone-guide header {
+        background: linear-gradient(90deg, #190c36 25%, #190c36b0),
+            url("assets/workspace-orbit.webp") right center / auto 125% no-repeat #190c36;
+    }
+    .team-guide .wrap { padding-inline: 16px; }
+    .team-guide .tbl, .phone-guide .step-body table { display: block; max-width: 100%; overflow-x: auto; }
+    .phone-guide .toc nav { columns: auto; }
+    .phone-guide .step-head { padding: 15px 15px 0; gap: 11px; align-items: flex-start; }
+    .phone-guide .step-body { padding: 12px 15px 18px; }
+    .phone-guide .step-num { width: 37px; height: 37px; font-size: .9375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+    .guide-topbar, .phone-guide .toc, .team-guide .sidebar, .team-guide .burger, .guide-actions { display: none; }
+    .phone-guide .layout { grid-template-columns: minmax(0, 1fr); }
+    .team-guide .main { margin-left: 0; }
+    .team-guide .hero, .phone-guide header { margin: 0; width: 100%; padding: 20px; box-shadow: none; }
+    .team-guide .hero p, .phone-guide header p, .phone-guide header .meta { color: var(--ink); }
+    .team-guide .hero, .phone-guide header { background: transparent; color: var(--ink); }
+}

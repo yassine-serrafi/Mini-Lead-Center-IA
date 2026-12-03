@@ -1,0 +1,45 @@
+{
+  "name": "mini-lead-center",
+  "version": "2.0.0",
+  "description": "Mini Lead Center — agent IA pour les appels entrants et sortants, suivi SMS, WhatsApp, prospects Google Sheets et notifications Telegram",
+  "main": "server.js",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "local": "node server.js --local",
+    "code": "node scripts/code.js"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "axios": "^1.6.2",
+    "cheerio": "^1.2.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "form-data": "^4.0.0",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.0",
+    "node-telegram-bot-api": "^0.64.0",
+    "nodemailer": "^10.6.1",
+    "pdf-parse": "^2.4.5",
+    "qrcode": "^1.5.3",
+    "socket.io": "^4.7.2",
+    "socket.io-client": "^4.8.3",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "ws": "^8.23.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "overrides": {
+    "request": {
+      "form-data": "^2.5.5",
+      "qs": "^6.14.2",
+      "tough-cookie": "^4.1.4"
+    },
+    "@cypress/request": {
+      "qs": "^6.16.2"
+    }
+  }
+}

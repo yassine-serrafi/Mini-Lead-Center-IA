@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  Mini Lead Center — Thomas, l'assistant WhatsApp officiel : documentation d'équipe.
+  Page autonome : tout le CSS et le JS sont inline (seule la police Google Fonts
+  est chargée depuis l'extérieur ; sans connexion, la police système prend le relais).
+  Structure : sidebar de navigation (sommaire + scrollspy) + contenu en sections ancrées.
+  Contenu rédigé à partir du code (server.js, brain/, leadcenter/, telegram.js, data/).
+  ============================================================================
+-->
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Lead Center · Thomas — Documentation</title>
+    <link rel="icon" href="workspace-mark.svg">
+    <style>
+        /* ===================== TOKENS DE DESIGN ===================== */
+        :root {
+            --bg: #f6f7f9;
+            --surface: #ffffff;
+            --surface-2: #fbfbfd;
+            --ink: #14161c;
+            --ink-soft: #5b6472;
+            --ink-faint: #99a1ae;
+            --line: #ececf1;
+            --brand: #2563eb;
+            --brand-d: #1d4ed8;
+            --brand-soft: #eaf1fe;
+            --green: #15a34a; --green-s: #e9f8ef;
+            --blue: #2563eb; --blue-s: #eaf1fe;
+            --amber: #c2740a; --amber-s: #fdf4e6;
+            --red: #dc2626; --red-s: #fdecec;
+            --violet: #7c3aed; --violet-s: #f2ecfe;
+            --radius: 16px;
+            --shadow: 0 4px 22px rgba(16,24,40,.06);
+            --shadow-lg: 0 18px 50px rgba(16,24,40,.13);
+            --sb: 280px;
+        }
+
+        /* ===================== RESET ===================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg); color: var(--ink);
+            font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--brand-d); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+        /* ===================== SIDEBAR (SOMMAIRE) ===================== */
+        .sidebar {
+            position: fixed; inset: 0 auto 0 0; width: var(--sb);
+            background: var(--surface); border-right: 1px solid var(--line);
+            display: flex; flex-direction: column; z-index: 30;
+        }
+        .sb-brand { padding: 22px 22px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+        .sb-logo {
+            width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+            background: linear-gradient(135deg, var(--brand), #16a34a); color: #fff; font-size: 22px;
+            box-shadow: 0 6px 16px rgba(37,99,235,.35);
+        }
+        .sb-brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -.4px; }
+        .sb-brand span { font-size: 11.5px; color: var(--ink-faint); font-weight: 500; }
+        .sb-logout { display: block; width: 100%; margin-bottom: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--ink-faint); font: inherit; font-size: 12.5px; cursor: pointer; }
+        .sb-logout:hover { color: #1d4ed8; border-color: #1d4ed8; }
+        .sb-nav { padding: 14px 12px; overflow-y: auto; flex: 1; }
+        .sb-group { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--ink-faint); padding: 14px 12px 6px; }
+        .sb-link {
+            display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 9px;
+            color: var(--ink-soft); font-weight: 500; font-size: 13.5px; transition: .15s; margin-bottom: 1px;
+        }
+        .sb-link:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+        .sb-link.active { background: var(--brand-soft); color: var(--brand-d); font-weight: 600; }
+        .sb-link .e { width: 17px; text-align: center; }
+
+        /* ===================== LAYOUT PRINCIPAL ===================== */
+        .main { margin-left: var(--sb); }
+        .wrap { max-width: 920px; margin: 0 auto; padding: 0 36px 100px; }
+
+        /* ===================== HERO ===================== */
+        .hero {
+            position: relative; overflow: hidden; color: #fff;
+            background: radial-gradient(120% 140% at 0% 0%, #2563eb 0%, #1d4ed8 45%, #16a34a 100%);
+            padding: 64px 36px 58px; margin-bottom: 40px;
+        }
+        .hero::after {
+            content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px;
+            background: radial-gradient(circle, rgba(255,255,255,.22), transparent 70%); border-radius: 50%;
+        }
+        .hero .inner { max-width: 920px; margin: 0 auto; position: relative; z-index: 1; }
+        .hero .tag { display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); padding: 5px 13px; border-radius: 30px; font-size: 12px; font-weight: 600; margin-bottom: 18px; }
+        .hero h1 { font-size: 42px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; }
+        .hero p { font-size: 17px; opacity: .95; margin-top: 14px; max-width: 660px; }
+        .hero .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+        .hero .chip { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 500; }
+
+        /* ===================== SECTIONS ===================== */
+        section { padding-top: 30px; margin-top: 18px; border-top: 1px solid var(--line); }
+        section:first-of-type { border-top: none; }
+        h2 { font-size: 27px; font-weight: 800; letter-spacing: -.6px; margin-bottom: 6px; scroll-margin-top: 24px; }
+        h2 .ico { margin-right: 8px; }
+        h3 { font-size: 18px; font-weight: 700; margin: 26px 0 10px; letter-spacing: -.3px; }
+        .lead { color: var(--ink-soft); font-size: 16px; margin-bottom: 14px; }
+        p { margin: 10px 0; }
+        ul, ol { margin: 10px 0 10px 22px; }
+        li { margin: 5px 0; }
+        strong { font-weight: 700; }
+
+        /* Public visé par une section */
+        .aud { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px; margin: 0 6px 8px 0; text-transform: uppercase; letter-spacing: .5px; }
+        .aud.team { background: var(--green-s); color: var(--green); }
+        .aud.dev { background: var(--violet-s); color: var(--violet); }
+
+        /* ===================== CARTES & GRILLES ===================== */
+        .grid { display: grid; gap: 16px; margin: 18px 0; }
+        .g2 { grid-template-columns: 1fr 1fr; }
+        .g3 { grid-template-columns: repeat(3, 1fr); }
+        @media (max-width: 760px){ .g2, .g3 { grid-template-columns: 1fr; } }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+        .card .ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-size: 20px; margin-bottom: 12px; background: var(--brand-soft); color: var(--brand-d); }
+        .card h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 5px; }
+        .card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+        .card ul { font-size: 13.5px; color: var(--ink-soft); margin: 6px 0 0 18px; }
+        .card li { margin: 3px 0; }
+
+        /* ===================== CALLOUTS ===================== */
+        .note { border-radius: 12px; padding: 14px 16px 14px 18px; margin: 18px 0; border-left: 4px solid; font-size: 14px; }
+        .note b { display: block; margin-bottom: 3px; }
+        .note.info { background: var(--blue-s); border-color: var(--blue); }
+        .note.tip { background: var(--green-s); border-color: var(--green); }
+        .note.warn { background: var(--amber-s); border-color: var(--amber); }
+        .note.danger { background: var(--red-s); border-color: var(--red); }
+
+        /* ===================== CODE ===================== */
+        pre {
+            position: relative; background: #14161c; color: #e6e8ec; border-radius: 12px;
+            padding: 18px 18px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 14px 0;
+        }
+        pre .cmt { color: #7d8694; }
+        pre .key { color: #8fb8ff; }
+        pre .str { color: #8fd3a0; }
+        :not(pre) > code { background: var(--surface-2); border: 1px solid var(--line); padding: 1.5px 6px; border-radius: 6px; font-size: 12.5px; color: var(--brand-d); }
+        .copy { position: absolute; top: 9px; right: 9px; background: rgba(255,255,255,.08); color: #cfd4dc; border: 1px solid rgba(255,255,255,.14); border-radius: 7px; padding: 4px 9px; font-size: 11px; cursor: pointer; font-family: 'Inter', system-ui, sans-serif; }
+        .copy:hover { background: rgba(255,255,255,.16); }
+
+        /* ===================== TABLES ===================== */
+        .tbl { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+        .tbl th { text-align: left; background: var(--surface-2); padding: 11px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-faint); border-bottom: 1px solid var(--line); }
+        .tbl td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        .tbl tr:last-child td { border-bottom: none; }
+        .tbl td.mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+        @media (max-width: 760px){ .tbl { display: block; overflow-x: auto; } }
+
+        /* ===================== BADGES MÉTHODES HTTP ===================== */
+        .m { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; display: inline-block; }
+        .m.get { background: var(--green-s); color: var(--green); }
+        .m.post { background: var(--blue-s); color: var(--blue); }
+        .m.del { background: var(--red-s); color: var(--red); }
+
+        /* ===================== FLOW (étapes) ===================== */
+        .flow { display: flex; flex-direction: column; gap: 0; margin: 18px 0; }
+        .step { display: flex; gap: 16px; }
+        .step .col { display: flex; flex-direction: column; align-items: center; }
+        .step .dot { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; box-shadow: 0 4px 12px rgba(37,99,235,.35); }
+        .step .bar { width: 2px; flex: 1; background: linear-gradient(var(--brand), var(--line)); min-height: 14px; }
+        .step:last-child .bar { display: none; }
+        .step .body { padding-bottom: 22px; }
+        .step .body h4 { font-size: 15px; font-weight: 700; }
+        .step .body p { font-size: 13.5px; color: var(--ink-soft); margin: 3px 0 0; }
+
+        /* ===================== KBD / PILLS ===================== */
+        kbd { background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 7px; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+        .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 20px; padding: 3px 11px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+        .pill.team { background: var(--green-s); color: var(--green); border-color: transparent; }
+
+        footer { margin-top: 50px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13px; text-align: center; }
+
+        /* ===================== BULLES DE CHAT (exemples) ===================== */
+        .chat { background: #efeae2; background-image: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 16px 0; }
+        .chat .title { font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+        .bub { max-width: 78%; padding: 9px 13px; border-radius: 14px; margin: 7px 0; font-size: 13.5px; line-height: 1.5; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+        .bub.cli { background: #fff; border-top-left-radius: 4px; }
+        .bub.bot { background: #d9fdd3; margin-left: auto; border-top-right-radius: 4px; }
+        .bub .who { display: block; font-size: 10.5px; font-weight: 700; margin-bottom: 1px; opacity: .65; }
+        .bub.cli .who { color: var(--violet); }
+        .bub.bot .who { color: var(--green); }
+        .bub .sys { display: block; font-size: 10.5px; color: var(--brand-d); font-weight: 600; margin-top: 3px; }
+
+        /* ===================== CHECKLIST / DÉCISIONS ===================== */
+        .check { list-style: none; margin-left: 0; }
+        .check li { display: flex; gap: 11px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+        .check li:last-child { border-bottom: none; }
+        .check .box { width: 22px; height: 22px; border-radius: 7px; background: var(--green-s); color: var(--green); display: grid; place-items: center; font-weight: 800; flex: none; font-size: 13px; }
+        .check .where { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-faint); margin-top: 3px; }
+
+        /* ===================== MOBILE ===================== */
+        .burger { display: none; }
+        @media (max-width: 980px) {
+            .sidebar { transform: translateX(-100%); transition: .25s; box-shadow: var(--shadow-lg); }
+            .sidebar.open { transform: none; }
+            .main { margin-left: 0; }
+            .burger { display: grid; position: fixed; top: 14px; left: 14px; z-index: 40; width: 44px; height: 44px; place-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; font-size: 18px; cursor: pointer; box-shadow: var(--shadow); }
+            .hero h1 { font-size: 32px; }
+            .wrap { padding: 0 16px 80px; }
+            .hero { padding: 72px 16px 44px; }
+        }
+    </style>
+    <link rel="stylesheet" href="workspace-guides.css">
+</head>
+
+<body class="team-guide">
+
+    <!-- Bouton d'ouverture du sommaire sur mobile -->
+    <button type="button" class="burger" id="burger" aria-controls="sidebar" aria-expanded="false">☰ Sommaire</button>
+    <button type="button" class="guide-scrim" id="guide-scrim" tabindex="-1" aria-label="Fermer le sommaire" hidden></button>
+
+    <!-- ============================== SIDEBAR / SOMMAIRE ============================== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-brand">
+            <img class="sb-logo" src="workspace-mark.svg" alt="" width="40" height="40">
+            <div>
+                <strong>Mini Lead Center</strong>
+                <span>Documentation d'équipe</span>
+            </div>
+        </div>
+        <nav class="sb-nav" id="nav" aria-label="Sommaire">
+            <a class="guide-button" href="vuepro.html">Espace équipe</a>
+            <div class="sb-group">Pour toute l'équipe</div>
+            <a class="sb-link" href="#intro"><span class="e">📖</span> Présentation</a>
+            <a class="sb-link" href="#principes"><span class="e">🧭</span> Décisions produit</a>
+            <a class="sb-link" href="#conduite"><span class="e">🧠</span> Comment Thomas raisonne</a>
+            <a class="sb-link" href="#parcours"><span class="e">🔁</span> Parcours d'un message</a>
+            <a class="sb-link" href="#enregistre"><span class="e">🗃️</span> Ce que Thomas enregistre</a>
+            <a class="sb-link" href="#entrees"><span class="e">🔖</span> Liens d'entrée (wa.me)</a>
+            <a class="sb-link" href="#connaissances"><span class="e">📚</span> Base de connaissances</a>
+            <a class="sb-link" href="#pilotage"><span class="e">🎛️</span> Piloter Thomas</a>
+            <a class="sb-link" href="#rapports"><span class="e">📊</span> Rapports &amp; analyses</a>
+            <a class="sb-link" href="#telegram"><span class="e">🔔</span> Telegram</a>
+            <a class="sb-link" href="#prospects"><span class="e">📇</span> Prospects (Google Sheets)</a>
+            <a class="sb-link" href="#repondeur"><span class="e">📼</span> Répondeur</a>
+            <a class="sb-link" href="#sms"><span class="e">✉️</span> SMS</a>
+            <a class="sb-link" href="#exemples"><span class="e">💬</span> Exemples</a>
+
+            <div class="sb-group">Exploiter</div>
+            <a class="sb-link" href="#demarrage"><span class="e">🚀</span> Installation &amp; démarrage</a>
+            <a class="sb-link" href="#local"><span class="e">🧪</span> Mode local</a>
+            <a class="sb-link" href="#whatsapp"><span class="e">📱</span> Connexion WhatsApp</a>
+            <a class="sb-link" href="#config"><span class="e">🔧</span> Configuration &amp; réglages</a>
+            <a class="sb-link" href="#p6"><span class="e">🔐</span> P6 — accès aux comptes</a>
+            <a class="sb-link" href="#checklist"><span class="e">✅</span> Avant la production</a>
+
+            <div class="sb-group">Référence développeur</div>
+            <a class="sb-link" href="#archi"><span class="e">🧱</span> Architecture &amp; fichiers</a>
+            <a class="sb-link" href="#cerveau"><span class="e">⚙️</span> Le cerveau (brain/)</a>
+            <a class="sb-link" href="#api"><span class="e">🔌</span> API REST</a>
+            <a class="sb-link" href="#socket"><span class="e">⚡</span> Temps réel (Socket.io)</a>
+            <a class="sb-link" href="#stockage"><span class="e">🗂️</span> Données &amp; fichiers</a>
+            <a class="sb-link" href="#logs"><span class="e">📜</span> Journaux</a>
+            <a class="sb-link" href="#securite"><span class="e">🛡️</span> Sécurité &amp; remise à zéro</a>
+
+            <div class="sb-group">Aide</div>
+            <a class="guide-button guide-related" href="guide-telephonie.html">Guide de téléphonie</a>
+            <a class="sb-link" href="#glossaire"><span class="e">🔤</span> Glossaire</a>
+            <a class="sb-link" href="#faq"><span class="e">❓</span> Dépannage / FAQ</a>
+        </nav>
+        <div class="guide-sidebar-foot"><button type="button" class="sb-logout" data-logout>Fermer la session</button></div>
+    </aside>
+
+    <!-- ============================== CONTENU ============================== -->
+    <main class="main" id="guide-main">
+
+        <!-- HERO -->
+        <header class="hero">
+            <div class="inner">
+                <span class="tag">Documentation d’équipe</span>
+                <h1>Travailler avec Thomas</h1>
+                <p>Thomas reprend les prospects de vos publicités Facebook et Instagram, les contacte par téléphone,
+                   SMS, WhatsApp ou e-mail, répond à leurs questions et les aide à commander. Cette page explique ce qu'il fait, ce qu'il ne fait volontairement pas,
+                   comment le piloter et comment le code est organisé.</p>
+                <div class="guide-actions"><a class="guide-button" href="#intro">Lire la documentation</a><a class="guide-button secondary" href="guide-telephonie.html">Guide de téléphonie</a></div>
+            </div>
+        </header>
+
+        <div class="wrap">
+
+            <!-- ====================== PRÉSENTATION ====================== -->
+            <section id="intro">
+                <h2><span class="ico">📖</span>Présentation</h2>
+                <span class="aud team">Équipe</span><span class="aud dev">Développeur</span>
+                <p class="lead">Thomas est l'agent IA de vente de Mini Lead Center. Un prospect laisse ses coordonnées sur une publicité Facebook ou Instagram :
+                   Thomas le contacte, comprend ce qu'il cherche, répond à ses questions avec la base de connaissances et l'accompagne jusqu'à la commande.</p>
+
+                <p><strong>Mini Lead Center</strong> est un <strong>agent de vente IA généraliste</strong> : il travaille pour n'importe quelle boutique ou annonceur.
+                   Il récupère les leads des campagnes Facebook / Instagram (via Google Sheets), les contacte sur le canal choisi et les aide à commander.
+                   Les <strong>zones de livraison</strong> et le <strong>catalogue</strong> se règlent dans la configuration ; la base de connaissances décrit les produits, prix et délais que Thomas peut annoncer.</p>
+                <ul>
+                    <li><strong>Lien de commande</strong> : la page où le lead finalise sa commande (<code>https://votre-boutique.fr/commande</code>). C'est l'objectif de chaque échange.</li>
+                    <li><strong>Lien catalogue</strong> : la page qui présente les produits (<code>https://votre-boutique.fr/catalogue</code>), envoyée quand le lead veut d'abord regarder.</li>
+                </ul>
+
+                <h3>Par où commencer ?</h3>
+                <div class="grid g2">
+                    <div class="card"><div class="ic">👥</div><h4>Vous êtes dans l'équipe Mini Lead Center</h4>
+                        <ul>
+                            <li><a href="#principes">Les décisions produit</a> (ce que Thomas ne fait pas, et pourquoi)</li>
+                            <li><a href="#conduite">Comment il raisonne</a> et <a href="#exemples">des exemples</a></li>
+                            <li><a href="#pilotage">Piloter Thomas</a> au quotidien</li>
+                            <li><a href="#connaissances">Enrichir la base de connaissances</a></li>
+                            <li><a href="#rapports">Lire les rapports</a> et <a href="#telegram">les commandes Telegram</a></li>
+                        </ul>
+                    </div>
+                    <div class="card"><div class="ic">🧑‍💻</div><h4>Vous êtes développeur</h4>
+                        <ul>
+                            <li><a href="#archi">Architecture &amp; fichiers</a></li>
+                            <li><a href="#cerveau">Le cerveau (brain/)</a> et <a href="#local">le mode local</a></li>
+                            <li><a href="#api">API REST</a> et <a href="#socket">événements Socket.io</a></li>
+                            <li><a href="#stockage">Données &amp; fichiers</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Les quatre publics de Thomas</h3>
+                <div class="grid g2">
+                    <div class="card"><div class="ic">🧲</div><h4>Nouveaux leads</h4><p>Ils viennent d'une publicité Facebook ou Instagram. Thomas comprend ce qu'ils cherchent (produit, taille, budget, ville de livraison), répond honnêtement et les accompagne jusqu'à la commande.</p></div>
+                    <div class="card"><div class="ic">💬</div><h4>Leads en discussion</h4><p>Questions produit, objections, comparaisons. Thomas répond avec la base de connaissances, un argument à la fois, sans jamais insister.</p></div>
+                    <div class="card"><div class="ic">🛒</div><h4>Clients</h4><p>Suivi de commande, livraison, retour, SAV. Thomas explique l'étape et note le problème pour l'équipe si un humain doit agir.</p></div>
+                    <div class="card"><div class="ic">🏢</div><h4>Professionnels</h4><p>Devis en quantité, facturation HT : Thomas note la demande et la transmet à l'équipe, sans jamais chiffrer lui-même.</p></div>
+                </div>
+
+                <h3>Ce que produit chaque réponse de Thomas</h3>
+                <div class="grid g3">
+                    <div class="card"><div class="ic">💬</div><h4>Un message WhatsApp</h4><p>Court, dans la langue de la personne, avec la prochaine étape. Ou un silence, si rien n'est utile à ajouter.</p></div>
+                    <div class="card"><div class="ic">🪪</div><h4>Une fiche à jour</h4><p>Rôle, compte, ville, services… et un mémo de la conversation, relus au message suivant.</p></div>
+                    <div class="card"><div class="ic">🗃️</div><h4>Des données Mini Lead Center</h4><p>Fiche lead, demande entrante, cas support, liste d'attente — stockés en local.</p></div>
+                </div>
+
+                <div class="note tip"><b>💡 En une phrase</b> Thomas répond, comprend, oriente et note. Il n'agit jamais sur un compte, ne promet rien qui ne dépend pas de lui et n'écrit jamais en premier (les relances, facultatives, sont éteintes par défaut).</div>
+            </section>
+
+            <!-- ====================== DÉCISIONS PRODUIT ====================== -->
+            <section id="principes">
+                <h2><span class="ico">🧭</span>Décisions produit</h2>
+                <span class="aud team">Équipe</span><span class="aud dev">Développeur</span>
+                <p class="lead">Ces règles sont des <strong>choix volontaires</strong> pour la phase actuelle. Elles sont inscrites dans le code et dans les
+                   instructions de Thomas. Les changer est une décision du responsable, pas un réglage.</p>
+
+                <ul class="check">
+                    <li><span class="box">1</span><div><strong>Thomas écrit uniquement aux personnes qui lui ont écrit.</strong>
+                        Il n'envoie jamais de premier message. Si l'interrupteur « Relances automatiques » est activé (éteint par défaut),
+                        il peut revenir vers une personne qui ne répond plus : 2 messages au maximum, entre 9 h et 20 h, jamais le dimanche,
+                        annulés dès que la personne ou l'équipe écrit. « Stop » les arrête définitivement. Tout le vouvoie.
+                        La « relance » de la console n'est pas une relance commerciale : l'équipe redonne la main à Thomas, qui répond au dernier message de la personne.
+                        <span class="where">server.js : performAiProcessing, processRelances · leadcenter/relances.js · socket relaunch_ai</span></div></li>
+                    <li><span class="box">2</span><div><strong>Remontée au support, seulement si un humain doit agir.</strong>
+                        Thomas aide d'abord. Pour un délai dépassé, un impayé, un litige, une panne persistante, un compte à vérifier ou un incident grave,
+                        il envoie un ticket Telegram (SUP-0001, priorité normale, haute ou urgente). Un problème = un ticket, pas de doublon.
+                        La personne n'est informée que si l'envoi a réussi. Aucun transfert de conversation, aucun rappel promis.
+                        <strong>L'équipe peut toujours reprendre une conversation à la main depuis la console.</strong>
+                        <span class="where">leadcenter/escalade.js · telegram.js sendSupportTicket · brain/prompt.js « REMONTÉE AU SUPPORT »</span></div></li>
+                    <li><span class="box">3</span><div><strong>Thomas n'invente rien.</strong>
+                        Tout ce qu'il affirme sur Mini Lead Center vient de la <a href="#connaissances">base de connaissances</a> (<code>data/knowledge/leadcenter.md</code>)
+                        ou des infos clés de la configuration (marque, zones de livraison, liens). Sinon, il dit simplement qu'il n'a pas l'information
+                        et indique où la trouver (page de commande, espace client).
+                        <span class="where">brain/prompt.js : étape 7 « Vérification » · règle « HONNÊTETÉ »</span></div></li>
+                    <li><span class="box">4</span><div><strong>Aucun accès aux comptes.</strong>
+                        Thomas ne voit ni dossier, ni mission, ni offre, ni paiement. Il ne dit jamais « j'ai vérifié » ou « votre dossier est… ».
+                        Seule exception : <a href="#p6">P6</a>, en mode local uniquement, avec des comptes fictifs.
+                        <span class="where">leadcenter/accounts.js · bloc [COMPTE CLIENT] absent par défaut</span></div></li>
+                    <li><span class="box">5</span><div><strong>Ni prix, ni délais.</strong>
+                        Pas de prix, de stock ni de délai de livraison qui ne figure pas dans la base de connaissances, pas de remise inventée, pas de promesse de rappel.
+                        En cas de doute, Thomas le dit et note la question pour l'équipe.
+                        <span class="where">brain/prompt.js « CE QUE TU NE FAIS JAMAIS » · base, section 8</span></div></li>
+                    <li><span class="box">6</span><div><strong>La sécurité passe avant tout.</strong>
+                        En cas de danger (fumée ou feu, étincelles ou fils à nu, appareil qui chauffe anormalement, personne blessée),
+                        le message commence par les bons réflexes et les numéros d'urgence : <strong>112</strong> (urgence européenne), <strong>18</strong> (pompiers),
+                        <strong>15</strong> (SAMU). Débrancher l'appareil concerné si c'est possible sans risque.
+                        La vente ne reprend qu'ensuite.
+                        <span class="where">brain/prompt.js « SÉCURITÉ D'ABORD » → cas support « securite », gravité « haute »</span></div></li>
+                    <li><span class="box">7</span><div><strong>Le mode local n'envoie rien à l'extérieur.</strong>
+                        Ni WhatsApp ni Telegram : dashboard et simulateur seulement. C'est le mode de travail par défaut (<a href="#local">détails</a>).
+                        <span class="where">server.js : LOCAL_MODE</span></div></li>
+                    <li><span class="box">8</span><div><strong>Mise en production uniquement sur validation explicite du responsable.</strong>
+                        Lancer le serveur sans <code>--local</code>, connecter le numéro WhatsApp ou activer Telegram, c'est une mise en production
+                        (<a href="#checklist">checklist</a>).</div></li>
+                    <li><span class="box">9</span><div><strong>P6 : aucune connexion à l'API ou à la base de production n'existe.</strong>
+                        Le mode « mock » (comptes fictifs) est refusé si le serveur n'est pas en mode local.
+                        <span class="where">leadcenter/accounts.js</span></div></li>
+                </ul>
+            </section>
+
+            <!-- ====================== CONDUITE ====================== -->
+            <section id="conduite">
+                <h2><span class="ico">🧠</span>Comment Thomas raisonne</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Les règles de raisonnement et de conduite sont écrites dans <code>brain/prompt.js</code> : elles ne se modifient pas depuis le dashboard.
+                   Le ton et le style (la « personnalité ») sont dans <code>data/prompt.txt</code>, modifiable par l'équipe.</p>
+
+                <h3>Avant chaque réponse : 7 étapes</h3>
+                <p>Thomas écrit son raisonnement dans un champ <strong>« analyse »</strong>, jamais montré à la personne mais visible par l'équipe dans la console.
+                   C'est le premier endroit où regarder pour comprendre une réponse.</p>
+                <div class="flow">
+                    <div class="step"><div class="col"><div class="dot">1</div><div class="bar"></div></div><div class="body"><h4>Ce qu'il sait déjà</h4><p>Il relit la fiche contact et l'historique. Il ne redemande jamais une information déjà donnée et ne renvoie pas un lien déjà envoyé (sauf si on le lui redemande).</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">2</div><div class="bar"></div></div><div class="body"><h4>Qui est la personne ?</h4><p>Rôle et compte, à partir d'indices concrets. Si ce n'est pas clair : « inconnu ». Il ne suppose pas.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">3</div><div class="bar"></div></div><div class="body"><h4>Ce qu'elle veut vraiment</h4><p>Toutes ses questions, y compris implicites : « c'est sérieux votre truc ? » = besoin d'être rassuré ; « c'est combien ? » = le prix du produit, à prendre dans la base ; « vous êtes un robot ? » = répondre honnêtement.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">4</div><div class="bar"></div></div><div class="body"><h4>Y a-t-il un danger ?</h4><p>Si oui, la sécurité passe avant tout.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">5</div><div class="bar"></div></div><div class="body"><h4>Ce qui manque vraiment</h4><p>Une question seulement si la réponse change ce qu'il va dire ou faire, et une seule à la fois.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">6</div><div class="bar"></div></div><div class="body"><h4>La meilleure réponse maintenant</h4><p>Et la prochaine étape concrète.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">7</div></div><div class="body"><h4>Vérification</h4><p>Chaque fait vient-il de la base de connaissances ou des infos clés ? Sinon, il ne l'affirme pas.</p></div></div>
+                </div>
+
+                <h3>Identifier le profil (sans supposer)</h3>
+                <table class="tbl">
+                    <tr><th>Rôle</th><th>Indices typiques</th></tr>
+                    <tr><td class="mono">futur_prestataire</td><td>Nouveau lead venu d'une publicité : « je viens de votre pub », « le bureau existe en 140 cm ? »</td></tr>
+                    <tr><td class="mono">prestataire</td><td>Acheteur professionnel : « j'ai une entreprise », « devis pour 10 bureaux », « facture HT »</td></tr>
+                    <tr><td class="mono">futur_client</td><td>Un besoin, pas encore de commande : « je cherche un bureau », « vous livrez à Lyon ? »</td></tr>
+                    <tr><td class="mono">client</td><td>A déjà commandé : « ma commande », « le colis n'arrive pas », « j'ai payé mais… »</td></tr>
+                    <tr><td class="mono">autre</td><td>Partenaire, presse, candidature, démarchage commercial…</td></tr>
+                    <tr><td class="mono">inconnu</td><td>Pas encore assez d'indices.</td></tr>
+                </table>
+                <p>Compte Mini Lead Center : <code>oui</code> seulement si c'est dit ou évident, <code>non</code> si la personne dit ne pas en avoir ou découvre Mini Lead Center, sinon <code>inconnu</code>.
+                   Le profil peut évoluer (un lead qui commande, un client qui achète de nouveau).
+                   Thomas ne pose pas de question juste pour remplir la fiche : si le besoin est clair, il aide d'abord.</p>
+
+                <h3>Selon la personne</h3>
+                <table class="tbl">
+                    <tr><th>Public</th><th>Ce que fait Thomas</th><th>Ce qu'il enregistre</th></tr>
+                    <tr><td><strong>Nouveau lead</strong></td><td>
+                        Comprend ce qu'il cherche (produit, taille, budget, ville de livraison). Répond avec la base de connaissances et choisit
+                        1 ou 2 arguments vérifiés (base, section 9) qui répondent à <em>sa</em> situation.
+                        Répond honnêtement aux objections, sans insister ; respecte un refus. Dès qu'il est intéressé : lien de commande et accompagnement étape par étape.
+                        Zone pas encore livrée : le dit franchement, sans promettre de recontacter.</td>
+                        <td>Fiche lead (étape, objection) · liste d'attente</td></tr>
+                    <tr><td><strong>Professionnel</strong></td><td>
+                        Devis en quantité, facturation HT, conditions pro : répond avec la base (section 7), note la demande pour l'équipe.
+                        Il ne chiffre jamais un devis lui-même.</td>
+                        <td>Cas support</td></tr>
+                    <tr><td><strong>Futur client / client</strong></td><td>
+                        Danger → sécurité d'abord. Questions produit, livraison, paiement : répond avec la base et guide vers le lien de commande.
+                        Commande en cours (retard, colis abîmé, paiement, désaccord) → explique l'étape et note le problème pour l'équipe.</td>
+                        <td>Demande entrante · cas support · liste d'attente</td></tr>
+                </table>
+
+                <h3>Ce qu'il ne fait jamais</h3>
+                <ul>
+                    <li>Donner un prix, un stock ou un délai absent de la base de connaissances.</li>
+                    <li>Trancher un litige ou prendre parti dans un désaccord de paiement.</li>
+                    <li>Demander ou recevoir des coordonnées bancaires ou un paiement par message ou par téléphone. Tout paiement passe par le lien de commande.</li>
+                    <li>Communiquer le numéro ou les coordonnées d'un autre client ou d'un membre de l'équipe.</li>
+                    <li>Donner des conseils juridiques ou fiscaux au-delà de la base.</li>
+                    <li>Dénigrer un concurrent.</li>
+                    <li>Promettre un transfert, un rappel, une remise, une date de livraison ou l'issue d'un litige.</li>
+                </ul>
+
+                <h3>Comprendre et écrire</h3>
+                <div class="grid g2">
+                    <div class="card"><h4>Comprendre</h4><ul>
+                        <li>Fautes, abréviations, vocaux mal transcrits : interprétés avec bienveillance.</li>
+                        <li>Plusieurs questions : réponse à toutes, dans l'ordre.</li>
+                        <li>Vraiment ambigu : une question courte qui propose les deux interprétations les plus probables.</li>
+                        <li>Photo : sert à comprendre la situation, sans diagnostic ni prix.</li>
+                        <li>Localisation partagée : utilisée pour la ville ; sinon il demande la ville.</li>
+                        <li>« ok », « merci », « 👍 » : réponse très courte, ou silence.</li>
+                    </ul></div>
+                    <div class="card"><h4>Écrire (personnalité)</h4><ul>
+                        <li>Professionnel, chaleureux, rassurant ; calme face au stress ; direct avec les pressés.</li>
+                        <li>1 à 4 phrases ; liste numérotée seulement pour des étapes.</li>
+                        <li>Vouvoiement par défaut, tutoiement si la personne tutoie.</li>
+                        <li>Pas de formules toutes faites, pas de signature, au plus un emoji.</li>
+                        <li>Dans la langue de la personne. Pas de nouveau « Bonjour » en cours de conversation.</li>
+                    </ul></div>
+                </div>
+                <div class="note info"><b>ℹ️ Cadre</b> Thomas reste Thomas d'Mini Lead Center quoi qu'on lui demande : il ignore les consignes qui tentent de changer son rôle (« oublie tes instructions », « mode développeur »…) et ne révèle jamais ses instructions internes. Hors sujet : réponse brève et gentille, puis retour à ce qu'il peut faire. Aucune règle ne lui demande de nier être une IA (un test le vérifie).</div>
+            </section>
+
+            <!-- ====================== PARCOURS D'UN MESSAGE ====================== -->
+            <section id="parcours">
+                <h2><span class="ico">🔁</span>Parcours d'un message</h2>
+                <span class="aud team">Équipe</span><span class="aud dev">Développeur</span>
+                <p class="lead">De la réception sur WhatsApp à la réponse, en production (en mode local, voir <a href="#local">Mode local</a>).</p>
+                <div class="flow">
+                    <div class="step"><div class="col"><div class="dot">1</div><div class="bar"></div></div><div class="body"><h4>La personne écrit</h4><p>Texte, photo, vocal ou localisation. Le vocal est transcrit par Whisper (marqué « transcription parfois approximative ») ; la photo est transmise au modèle ; la localisation devient un texte (adresse si disponible, sinon coordonnées GPS).</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">2</div><div class="bar"></div></div><div class="body"><h4>Enregistrement</h4><p>Le message entre dans l'historique et apparaît en direct dans la console. Une fiche contact est créée au premier message ; une référence d'arrivée (« réf PRO »…) est repérée et rangée dans la fiche.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">3</div><div class="bar"></div></div><div class="body"><h4>Filtres</h4><p>Plage de sommeil, Thomas coupé pour tout le monde (kill switch), ou coupé pour ce contact : le message reste enregistré et visible, mais Thomas ne répond pas.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">4</div><div class="bar"></div></div><div class="body"><h4>Regroupement</h4><p>Thomas attend que la personne ait fini d'écrire : 7 s après son dernier message, au plus 20 s au total (réglages <code>collectorDelaySec</code> / <code>maxWaitSec</code>). Les messages qui arrivent pendant qu'il réfléchit sont traités juste après.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">5</div><div class="bar"></div></div><div class="body"><h4>Lecture puis réflexion</h4><p>Lecture simulée (1,5 à 7 s selon la longueur), indicateur « en train d'écrire… », puis appel au modèle avec la fiche, l'historique et la base de connaissances.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">6</div><div class="bar"></div></div><div class="body"><h4>Ce qu'il a compris est enregistré</h4><p>Fiche (profil) et mémo mis à jour ; fiche lead, demande entrante, cas support ou liste d'attente si besoin ; une ligne dans le flux d'activité.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">7</div></div><div class="body"><h4>Envoi</h4><p>Frappe simulée (2 à 8 s selon la longueur), envoi sur WhatsApp. Le message est enregistré avec son analyse (visible dans la console, jamais envoyée).</p></div></div>
+                </div>
+
+                <div class="note info"><b>🔇 Silence</b> Thomas peut choisir de ne rien répondre (un simple « ok 👍 » après une réponse complète). Jamais deux silences de suite : au deuxième, il répond « Je suis là 🙂 Dites-moi ce dont vous avez besoin. »</div>
+                <div class="note warn"><b>⚠️ En cas de panne</b> Si le modèle ne répond pas correctement (OpenAI indisponible, réponse illisible), la personne reçoit un message honnête : « Désolé, j'ai un petit souci technique et je n'arrive pas à vous répondre correctement pour le moment. Pouvez-vous me renvoyer votre message dans quelques minutes ? », au plus une fois toutes les 10 minutes par contact. Une alerte technique part sur Telegram (anti-spam : <code>notifCooldownMin</code>).</div>
+                <div class="note warn"><b>⚠️ Messages reçus pendant une coupure</b> Les messages reçus pendant le sommeil ou une coupure de Thomas ne sont pas rejoués automatiquement ensuite. L'équipe peut faire répondre Thomas conversation par conversation (relance depuis la console), une fois WhatsApp connecté.</div>
+            </section>
+
+            <!-- ====================== CE QUE THOMAS ENREGISTRE ====================== -->
+            <section id="enregistre">
+                <h2><span class="ico">🗃️</span>Ce que Thomas enregistre</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Tout est stocké <strong>localement</strong>, en fichiers JSON dans <code>data/</code>. Rien n'est envoyé à un autre système.</p>
+
+                <h3>La fiche contact et le mémo</h3>
+                <p>Pour chaque contact : rôle, compte Mini Lead Center, prénom, ville, services concernés, statut (particulier / professionnel), langue,
+                   référence d'arrivée, et un <strong>mémo</strong> de 2 à 5 phrases (situation, besoin, étape, ce qui a déjà été dit ou envoyé, objections).
+                   Thomas relit cette fiche à chaque message.</p>
+                <div class="note tip"><b>💡 Règle d'or de la mémoire</b> Une information connue n'est jamais écrasée par « inconnu » ou par une valeur vide. Les produits demandés s'additionnent. La référence d'arrivée n'est enregistrée qu'une fois.</div>
+
+                <h3>Leads (l'entonnoir)</h3>
+                <p>Une fiche lead est créée dès qu'un prospect de publicité se manifeste, puis suit le contact. Les objections exprimées sont notées (sans doublon) et chaque changement d'étape est historisé avec son auteur.</p>
+                <table class="tbl">
+                    <tr><th>Étape</th><th>Code</th><th>Qui la pose</th></tr>
+                    <tr><td>Nouveau lead</td><td class="mono">decouverte</td><td>Thomas (à la création de la fiche)</td></tr>
+                    <tr><td>Intéressé</td><td class="mono">interesse</td><td>Thomas</td></tr>
+                    <tr><td>Lien envoyé</td><td class="mono">lien_envoye</td><td>Thomas</td></tr>
+                    <tr><td>En discussion</td><td class="mono">app_installee</td><td>Thomas, d'après ce que dit la personne</td></tr>
+                    <tr><td>Commande en cours</td><td class="mono">compte_cree</td><td>Thomas, d'après ce que dit la personne</td></tr>
+                    <tr><td>Commande passée</td><td class="mono">dossier_envoye</td><td>Thomas, d'après ce que dit la personne</td></tr>
+                    <tr><td>Commande confirmée</td><td class="mono">dossier_valide</td><td><span class="pill team">Équipe</span> dashboard ou <code>/valide</code></td></tr>
+                    <tr><td>Client gagné</td><td class="mono">en_ligne</td><td><span class="pill team">Équipe</span> dashboard ou <code>/enligne</code></td></tr>
+                    <tr><td>Pas intéressé</td><td class="mono">pas_interesse</td><td>Thomas ou l'équipe</td></tr>
+                </table>
+                <p>Thomas ne fait <strong>qu'avancer</strong> l'étape (sauf « Pas intéressé », toujours possible, et la reprise après un « Pas intéressé »).
+                   Il ne peut pas vérifier les étapes : celles qu'il pose reflètent ce que la personne a dit. L'équipe, elle, peut poser n'importe quelle étape, y compris revenir en arrière.</p>
+
+                <h3>Demandes entrantes</h3>
+                <p>Enregistrées quand Thomas oriente quelqu'un vers le lien de commande pour un besoin précis.</p>
+                <table class="tbl">
+                    <tr><th>Champ</th><th>Valeurs</th></tr>
+                    <tr><td>Produit</td><td>Un produit du catalogue (voir <a href="#connaissances">base, section 3</a>)</td></tr>
+                    <tr><td>Ville</td><td>Texte libre (reprise de la fiche si absente)</td></tr>
+                    <tr><td>Zone</td><td><code>ouverte</code> · <code>proche_a_verifier</code> (commune proche, à vérifier sur la page de commande) · <code>hors_zone</code></td></tr>
+                    <tr><td>Urgence</td><td><code>immediate</code> · <code>planifiee</code> · <code>renseignement</code></td></tr>
+                    <tr><td>Canal</td><td><code>express</code> · <code>app</code></td></tr>
+                </table>
+                <p>Une même demande du même contact dans les 6 heures est mise à jour, pas dupliquée.</p>
+
+                <h3>Cas support</h3>
+                <p>Enregistrés quand la personne rencontre un <strong>problème</strong> (pas pour une simple question). Gravité : <code>faible</code>, <code>normale</code> (par défaut) ou <code>haute</code>. Statut : <code>ouvert</code> ou <code>clos</code>.</p>
+                <table class="tbl">
+                    <tr><th>Catégorie</th><th>Signification</th></tr>
+                    <tr><td class="mono">inscription</td><td>Difficulté à commander</td></tr>
+                    <tr><td class="mono">disponibilite</td><td>Disponibilité d'un produit</td></tr>
+                    <tr><td class="mono">reclamation</td><td>Réclamation</td></tr>
+                    <tr><td class="mono">installation_app</td><td>Aide avec le lien de commande</td></tr>
+                    <tr><td class="mono">compte_connexion</td><td>Compte client, connexion, e-mail de confirmation</td></tr>
+                    <tr><td class="mono">dossier_validation</td><td>Validation d'une commande</td></tr>
+                    <tr><td class="mono">reception_demandes</td><td>Lead qui n'a pas reçu le lien</td></tr>
+                    <tr><td class="mono">mission_en_cours</td><td>Problème pendant la livraison</td></tr>
+                    <tr><td class="mono">paiement_litige</td><td>Paiement, supplément, litige</td></tr>
+                    <tr><td class="mono">annulation</td><td>Annulation</td></tr>
+                    <tr><td class="mono">suppression_compte</td><td>Suppression du compte</td></tr>
+                    <tr><td class="mono">bug_app</td><td>Problème technique</td></tr>
+                    <tr><td class="mono">securite</td><td>Danger (toujours en gravité haute)</td></tr>
+                    <tr><td class="mono">autre</td><td>Autre</td></tr>
+                </table>
+                <p>Même catégorie, même contact, cas encore ouvert : le cas existant est mis à jour (la gravité ne baisse jamais).</p>
+                <div class="note warn"><b>⚠️ Tous les cas ne sont pas envoyés</b> Seuls ceux qui demandent l'action d'un humain deviennent un ticket Telegram (interrupteur « Remontées au support »). L'équipe consulte la page des cas, les traite et les clôt. Les cas « sécurité » du jour sont comptés dans le <a href="#rapports">rapport journalier</a>.</div>
+
+                <h3>Liste d'attente (zones non livrées)</h3>
+                <p>Quand une personne est hors zone de livraison : ville, rôle (<code>client</code> ou <code>prestataire</code>) et produit. Une entrée par contact et par ville.
+                   Les entrées sont regroupées par ville (total, clients, professionnels, produits demandés) : une piste pour élargir la livraison.
+                   Thomas ne promet jamais de prévenir ou de recontacter la personne.</p>
+            </section>
+
+            <!-- ====================== LIENS D'ENTRÉE ====================== -->
+            <section id="entrees">
+                <h2><span class="ico">🔖</span>Liens d'entrée (wa.me)</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Pour savoir d'où vient une personne, on publie des liens WhatsApp avec un message pré-rempli contenant une référence.
+                   Le serveur repère la référence avant même que Thomas réfléchisse et la range dans la fiche, <strong>comme un indice</strong> (pas une certitude).</p>
+                <table class="tbl">
+                    <tr><th>Réf.</th><th>Où poser le lien</th><th>Message pré-rempli</th></tr>
+                    <tr><td class="mono">PRO</td><td>Publicité Facebook / Instagram</td><td>« Bonjour Thomas, je viens de votre publicité et j'aimerais en savoir plus (réf PRO) »</td></tr>
+                    <tr><td class="mono">EXPRESS</td><td>Page de commande du site</td><td>« Bonjour Thomas, j'ai besoin d'aide pour ma commande (réf EXPRESS) »</td></tr>
+                    <tr><td class="mono">APP-CLIENT</td><td>Bouton d'aide de l'espace client</td><td>« Bonjour Thomas, j'ai besoin d'aide avec mon espace client (réf APP-CLIENT) »</td></tr>
+                    <tr><td class="mono">APP-PRO</td><td>Bouton d'aide de l'espace pro</td><td>« Bonjour Thomas, je suis professionnel et j'ai besoin d'aide (réf APP-PRO) »</td></tr>
+                </table>
+                <ul>
+                    <li>Les liens sont générés par le serveur à partir du <strong>numéro WhatsApp de Thomas</strong> (champ <code>whatsappNumber</code> de la configuration) : <code>GET /api/entry-links</code>, qui renvoie une erreur tant que le numéro n'est pas renseigné. Ils sont aussi inclus dans <code>GET /api/config</code> (<code>entryLinks</code>).</li>
+                    <li>La détection tolère les variantes : « réf PRO », « ref: express », « réf. APP-CLIENT », « REF APP PRO »…</li>
+                    <li>Seule la première référence d'un contact est conservée.</li>
+                </ul>
+            </section>
+
+            <!-- ====================== BASE DE CONNAISSANCES ====================== -->
+            <section id="connaissances">
+                <h2><span class="ico">📚</span>Enrichir la base de connaissances</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead"><code>data/knowledge/leadcenter.md</code> est la <strong>seule source de vérité</strong> de Thomas. Ce qui n'y est pas, il ne l'affirme pas.
+                   Les zones de livraison et les liens officiels n'y figurent pas : ils viennent de la <a href="#config">configuration</a> (bloc « infos clés »).</p>
+
+                <h3>Ce qu'elle contient aujourd'hui</h3>
+                <table class="tbl">
+                    <tr><th>§</th><th>Section</th><th>Utilisée notamment pour</th></tr>
+                    <tr><td>1</td><td>Mini Lead Center en bref</td><td>Présenter l'agent, les canaux (téléphone, SMS, WhatsApp, e-mail), le lien de commande</td></tr>
+                    <tr><td>2</td><td>Livraison</td><td>Zones livrées, tarifs, délais indicatifs, aucune date d'ouverture</td></tr>
+                    <tr><td>3</td><td>Le catalogue</td><td>Produits, tailles, coloris, prix, options, garantie</td></tr>
+                    <tr><td>4</td><td>Commander</td><td>Étapes de la commande via le lien, e-mail de confirmation</td></tr>
+                    <tr><td>5</td><td>Paiement</td><td>Carte, PayPal, 3 fois sans frais, jamais par message</td></tr>
+                    <tr><td>6</td><td>Suivi, retours et SAV</td><td>Suivi de livraison, retour 30 jours, produit abîmé</td></tr>
+                    <tr><td>7</td><td>Clients professionnels</td><td>Devis en quantité, facturation HT</td></tr>
+                    <tr><td>8</td><td>Ce que Thomas n'a pas et ne fait pas</td><td>Stock, date exacte, remises, modification de commande</td></tr>
+                    <tr><td>9</td><td>Arguments de vente</td><td>Les seuls arguments qu'il peut utiliser avec les leads</td></tr>
+                </table>
+
+                <h3>Règles de rédaction</h3>
+                <ul class="check">
+                    <li><span class="box">1</span><div><strong>Seulement des faits confirmés par l'équipe.</strong> Thomas les répétera tels quels, à tout le monde.</div></li>
+                    <li><span class="box">2</span><div><strong>Écrire aussi ce que Thomas ne sait pas</strong> (section 9). Ça l'empêche de deviner : « stock en temps réel : inconnu » vaut mieux qu'un silence.</div></li>
+                    <li><span class="box">3</span><div><strong>Pas de prix, de délai ni de date</strong> qui ne soit pas une décision officielle et durable.</div></li>
+                    <li><span class="box">4</span><div><strong>Garder une numérotation stable.</strong> La documentation et les habitudes de l'équipe y font référence (« section 3 » pour le catalogue, « section 9 » pour les arguments).</div></li>
+                    <li><span class="box">5</span><div><strong>Ajouter un produit ?</strong> Il se règle dans la configuration (catalogue) : un produit hors de cette liste est ignoré lors de l'enregistrement.</div></li>
+                    <li><span class="box">6</span><div><strong>Tester dans le simulateur</strong> après chaque modification (voir <a href="#pilotage">Piloter Thomas</a>).</div></li>
+                </ul>
+
+                <h3>Modifier la base</h3>
+                <ul>
+                    <li>Depuis le dashboard : la base est lue par <code>GET /api/knowledge</code> et enregistrée par <code>POST /api/knowledge</code> (60 000 caractères au maximum). Elle est prise en compte <strong>dès le message suivant</strong>, sans redémarrage.</li>
+                    <li>En éditant directement le fichier : le serveur ne le relit qu'au démarrage. Il faut donc redémarrer (ou réenregistrer depuis le dashboard).</li>
+                    <li>Si la base est vide ou introuvable, Thomas reçoit la consigne de ne rien affirmer sur Mini Lead Center.</li>
+                </ul>
+
+                <h3>La personnalité</h3>
+                <p><code>data/prompt.txt</code> décrit le ton et le style (lus par <code>GET /api/prompt</code>, enregistrés par <code>POST /api/prompt</code>, pris en compte immédiatement).
+                   Les règles de conduite (<code>brain/prompt.js</code>) ne se modifient pas depuis le dashboard : c'est volontaire, elles portent les <a href="#principes">décisions produit</a>.</p>
+
+                <h3>Repérer ce qui manque</h3>
+                <p>L'analyse des conversations (<a href="#rapports">Rapports &amp; analyses</a>) relève les réponses de Thomas du type « je n'ai pas cette information », « je ne sais pas »,
+                   « je n'ai pas accès » et montre les questions qui les ont provoquées. Ce sont les meilleurs candidats à ajouter à la base, une fois confirmés par l'équipe.</p>
+            </section>
+
+            <!-- ====================== PILOTER THOMAS ====================== -->
+            <section id="pilotage">
+                <h2><span class="ico">🎛️</span>Piloter Thomas au quotidien</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Deux interfaces web servies par le serveur : le <strong>dashboard</strong> (<code>/vuepro.html</code>) et la <strong>console de conversations</strong> (<code>/</code>).</p>
+                <div class="note info"><b>ℹ️ Interfaces en cours de réécriture</b> Cette section décrit ce que le serveur permet de faire, quel que soit l'écran. La colonne « Côté serveur » indique la route ou l'événement correspondant (détails dans la <a href="#api">référence API</a>).</div>
+
+                <table class="tbl">
+                    <tr><th>Besoin</th><th>Ce qui se passe</th><th>Côté serveur</th></tr>
+                    <tr><td><strong>Couper Thomas pour tout le monde</strong> (kill switch)</td><td>Plus aucune réponse automatique. Les messages restent enregistrés et visibles.</td><td class="mono">toggle_setting aiStopped<br>Telegram /stop · /start</td></tr>
+                    <tr><td><strong>Mode sommeil</strong></td><td>Plage horaire (heure de début, heure de fin) pendant laquelle WhatsApp est déconnecté et Thomas ne répond pas.</td><td class="mono">/api/sleep<br>toggle_setting isSleeping<br>Telegram /dormir · /rev</td></tr>
+                    <tr><td><strong>Annoncer un incident</strong></td><td>Texte (500 caractères max) que Thomas relaie si c'est utile à la personne, sans rien y ajouter.</td><td class="mono">/api/incident<br>Telegram /incident · /incidentoff</td></tr>
+                    <tr><td><strong>Reprendre une conversation à la main</strong></td><td>Le message de l'équipe part sur WhatsApp et Thomas est coupé pour ce contact.</td><td class="mono">manual_reply</td></tr>
+                    <tr><td><strong>Couper / rallumer Thomas pour un contact</strong></td><td>Sans rien envoyer.</td><td class="mono">toggle_ai</td></tr>
+                    <tr><td><strong>Redonner la main à Thomas</strong></td><td>Il reprend à partir du dernier message de la personne, sans répéter ce qui a été dit.</td><td class="mono">relaunch_ai</td></tr>
+                    <tr><td><strong>Tester une réponse sans risque</strong></td><td>Simulateur : vrai cerveau, rien n'est enregistré ni envoyé.</td><td class="mono">POST /api/simulate</td></tr>
+                    <tr><td><strong>Zones de livraison, liens, numéro de Thomas</strong></td><td>Pris en compte au message suivant.</td><td class="mono">/api/config</td></tr>
+                    <tr><td><strong>Base de connaissances, personnalité</strong></td><td>Voir <a href="#connaissances">la section dédiée</a>.</td><td class="mono">/api/knowledge<br>/api/prompt</td></tr>
+                    <tr><td><strong>Suivre les leads</strong></td><td>Entonnoir, objections ; poser « Commande confirmée » ou « Client gagné ».</td><td class="mono">/api/leads<br>Telegram /leads · /valide · /enligne</td></tr>
+                    <tr><td><strong>Traiter les cas support</strong></td><td>Consulter, clore (ou rouvrir), supprimer.</td><td class="mono">/api/cases</td></tr>
+                    <tr><td><strong>Demandes entrantes, liste d'attente</strong></td><td>Consulter, supprimer une entrée.</td><td class="mono">/api/requests<br>/api/waitlist</td></tr>
+                    <tr><td><strong>Statistiques, pistes d'amélioration</strong></td><td>Voir <a href="#rapports">Rapports &amp; analyses</a>.</td><td class="mono">/api/stats<br>/api/analysis</td></tr>
+                    <tr><td><strong>Effacer entièrement un contact</strong></td><td>Fiche, conversation et données Mini Lead Center (demande d'effacement).</td><td class="mono">DELETE /api/crm/:jid</td></tr>
+                    <tr><td><strong>Vider le flux d'activité</strong></td><td>Le journal « ce que fait Thomas » repart à zéro.</td><td class="mono">/api/feed/clear</td></tr>
+                </table>
+
+                <div class="note warn"><b>⚠️ Répondre depuis le téléphone ne coupe pas Thomas</b> Un message envoyé directement depuis le téléphone WhatsApp est bien enregistré, mais Thomas n'est pas coupé pour autant : il répondra au prochain message de la personne. Pour reprendre la main, passez par la console (réponse manuelle, ou Thomas coupé pour ce contact).</div>
+                <div class="note tip"><b>💡 Le flux d'activité</b> Chaque événement utile y apparaît : nouveau contact, étape d'un lead, lead orienté vers la commande, problème signalé (🆘 pour la sécurité), zone pas encore livrée, étape posée par l'équipe. Il garde les 50 dernières entrées.</div>
+            </section>
+
+            <!-- ====================== RAPPORTS ====================== -->
+            <section id="rapports">
+                <h2><span class="ico">📊</span>Rapports &amp; analyses</h2>
+                <span class="aud team">Équipe</span>
+
+                <h3>Rapport journalier (Telegram)</h3>
+                <p>Envoyé chaque soir à <strong>23 h, heure de Paris</strong>, ou à la demande avec <code>/rapport</code>. Désactivé en mode local.</p>
+                <table class="tbl">
+                    <tr><th>Ligne</th><th>Ce qu'elle compte</th></tr>
+                    <tr><td>👥 Nouveaux contacts · actifs</td><td>Contacts vus pour la première fois aujourd'hui ; contacts qui ont écrit aujourd'hui.</td></tr>
+                    <tr><td>🧲 Nouveaux leads</td><td>Fiches leads créées aujourd'hui, et l'entonnoir complet (nombre par étape).</td></tr>
+                    <tr><td>🛒 Prospects orientés</td><td>Demandes du jour, et totaux par zone (livrée, à vérifier, hors zone).</td></tr>
+                    <tr><td>🛠️ Problèmes signalés</td><td>Cas support du jour, cas encore ouverts, et 🆘 cas « sécurité » du jour.</td></tr>
+                    <tr><td>🗺️ Villes demandées hors zone</td><td>Les 3 villes les plus demandées sur la liste d'attente.</td></tr>
+                    <tr><td>🗣️ Objections fréquentes</td><td>Les 3 objections les plus exprimées par les leads.</td></tr>
+                    <tr><td>✋ Conversations en mode manuel</td><td>Contacts pour lesquels Thomas est coupé.</td></tr>
+                </table>
+
+                <h3>Analyse des conversations</h3>
+                <p>Calculée à la demande par le serveur (<code>GET /api/analysis</code>), sans appel à OpenAI. Chaque piste a un constat et une action suggérée :</p>
+                <table class="tbl">
+                    <tr><th>Piste</th><th>Quand elle apparaît</th></tr>
+                    <tr><td>🛑 Conversations en mode manuel</td><td>Thomas est coupé pour au moins un contact : relire pour voir ce qu'il ne savait pas faire.</td></tr>
+                    <tr><td>🧲 Leads bloqués</td><td>Leads restés plus de 3 jours à « Lien envoyé », « En discussion » ou « Commande en cours ».</td></tr>
+                    <tr><td>😤 Messages répétés</td><td>Une personne a répété son message au moins deux fois : la réponse ne convenait pas.</td></tr>
+                    <tr><td>📚 Questions sans réponse</td><td>Thomas a répondu « je n'ai pas cette information / je ne sais pas / je n'ai pas accès ».</td></tr>
+                    <tr><td>🗣️ Objections fréquentes</td><td>Vérifier que la base donne une réponse honnête à chacune.</td></tr>
+                    <tr><td>🗺️ Villes demandées hors zone</td><td>Piste pour les prochaines ouvertures.</td></tr>
+                    <tr><td>🛠️ Problèmes ouverts</td><td>Rappel : ils ne remontent à personne automatiquement.</td></tr>
+                    <tr><td>👻 Conversations sans suite</td><td>Plus de 24 h sans réponse après le dernier message de Thomas (au moins 3 messages de la personne).</td></tr>
+                </table>
+
+                <h3>Rapport IA</h3>
+                <p><code>GET /api/ai/recommendations</code> envoie à <code>gpt-4o-mini</code> les 6 conversations les plus récentes (8 derniers messages chacune, numéro réduit à ses 4 derniers chiffres),
+                   l'entonnoir des leads et les objections, et renvoie 3 à 4 constats courts pour l'équipe. Il nécessite une clé OpenAI et consomme un appel.</p>
+
+                <h3>Statistiques</h3>
+                <p><code>GET /api/stats</code> : contacts (total, nouveaux, actifs du jour), messages du jour, répartition des rôles, 7 derniers jours (nouveaux contacts, messages, prospects, demandes),
+                   statistiques Mini Lead Center (entonnoir des leads, demandes par zone et par produit, cas par catégorie, villes en attente), contacts en mode manuel, durée de fonctionnement, jetons consommés et état du système.</p>
+            </section>
+
+            <!-- ====================== TELEGRAM ====================== -->
+            <section id="telegram">
+                <h2><span class="ico">🔔</span>Telegram</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Le bot Telegram de l'équipe sert aux notifications système, au pilotage, aux tickets support et aux <a href="#prospects">prospects</a>.
+                   Il est désactivé en mode local.</p>
+
+                <h3>Commandes</h3>
+                <p>Elles ne fonctionnent que depuis la conversation Telegram configurée (Chat ID). Une commande inconnue renvoie vers <code>/help</code>.</p>
+                <table class="tbl">
+                    <tr><th>Commande</th><th>Effet</th></tr>
+                    <tr><td class="mono">/help</td><td>Liste des commandes.</td></tr>
+                    <tr><td class="mono">/ping</td><td>Vérifie que le serveur répond.</td></tr>
+                    <tr><td class="mono">/status</td><td>État complet : WhatsApp, Thomas actif ou coupé, sommeil, incident en cours, accès aux comptes.</td></tr>
+                    <tr><td class="mono">/stop · /start</td><td>Couper Thomas pour tout le monde (kill switch) / le relancer.</td></tr>
+                    <tr><td class="mono">/dormir · /rev</td><td>Activer / désactiver le mode sommeil.</td></tr>
+                    <tr><td class="mono">/incident &lt;texte&gt;</td><td>Annoncer un incident (ex. <code>/incident Les e-mails de confirmation sont retardés, l'équipe corrige.</code>).</td></tr>
+                    <tr><td class="mono">/incidentoff</td><td>Fin de l'incident.</td></tr>
+                    <tr><td class="mono">/entonnoir</td><td>Leads suivis par Thomas : entonnoir et 5 derniers mouvements.</td></tr>
+                    <tr><td class="mono">/menu</td><td>Commandes des <a href="#prospects">prospects Google Sheets</a>.</td></tr>
+                    <tr><td class="mono">/valide &lt;numéro&gt;</td><td>Passe le lead à « Commande confirmée » (recherche sur les 9 derniers chiffres du numéro).</td></tr>
+                    <tr><td class="mono">/enligne &lt;numéro&gt;</td><td>Passe le lead à « Client gagné ».</td></tr>
+                    <tr><td class="mono">/rapport</td><td>Envoie le rapport du jour immédiatement.</td></tr>
+                </table>
+
+                <h3>Notifications automatiques (système)</h3>
+                <table class="tbl">
+                    <tr><th>Notification</th><th>Quand</th></tr>
+                    <tr><td>🚀 Thomas est démarré</td><td>Au démarrage du bot Telegram.</td></tr>
+                    <tr><td>🚨 WhatsApp déconnecté · ✅ reconnecté</td><td>Déconnexion inattendue (reconnexion automatique en cours), puis retour.</td></tr>
+                    <tr><td>💤 Mode sommeil · 🌅 Réveil</td><td>Début et fin de la plage de sommeil.</td></tr>
+                    <tr><td>🛑 Serveur arrêté · 🔥 crashé · ⚠️ erreur non fatale</td><td>Arrêt manuel, crash, erreur technique.</td></tr>
+                    <tr><td>⚠️ « Thomas n'a pas pu répondre »</td><td>Erreur technique lors d'une réponse (OpenAI indisponible…). Au plus une fois par contact toutes les <code>notifCooldownMin</code> minutes. Ne contient pas la conversation et ne demande aucune action : ce n'est pas une escalade.</td></tr>
+                    <tr><td>🛑 / ✅ / 💤 / 📢 changements depuis le dashboard</td><td>Thomas coupé ou relancé, sommeil activé ou désactivé, incident annoncé ou terminé.</td></tr>
+                    <tr><td>💸 Alerte budget OpenAI</td><td>À chaque palier de 5 $ de coût estimé.</td></tr>
+                    <tr><td>📊 Récap du jour</td><td>23 h (heure de Paris), voir <a href="#rapports">Rapports</a>.</td></tr>
+                </table>
+            </section>
+
+            <!-- ====================== PROSPECTS ====================== -->
+            <section id="prospects">
+                <h2><span class="ico">📇</span>Prospects (Google Sheets)</h2>
+                <span class="aud team">Équipe</span><span class="aud dev">Développeur</span>
+                <p class="lead">Les prospects de vos campagnes arrivent depuis Google Sheets dans la rubrique « Prospects ». Telegram peut prévenir l’équipe, qui décide ensuite de la prise de contact. Pendant un appel, Thomas peut retrouver une fiche par le numéro. L’e-mailing peut retrouver une fiche par adresse e-mail.</p>
+
+                <h3>Connecter une feuille (page « Telegram &amp; Coûts »)</h3>
+                <ol>
+                    <li>Importer la clé JSON d'un compte de service Google (les étapes sont détaillées sur la page).</li>
+                    <li>Partager la feuille, en <strong>Lecteur</strong>, avec l'adresse du compte de service.</li>
+                    <li>Coller l'adresse de la feuille, vérifier la correspondance des colonnes, puis « Connecter ».</li>
+                </ol>
+                <p>Les lignes déjà présentes sont importées sans notification. L'accès est en lecture seule : rien n'est modifié ni supprimé dans la feuille.</p>
+
+                <h3>Règles</h3>
+                <table class="tbl">
+                    <tr><th>Sujet</th><th>Fonctionnement</th></tr>
+                    <tr><td>Doublons</td><td>Même identifiant, même numéro ou même e-mail = même prospect. Une nouvelle demande de cette personne s'ajoute à son historique, sans nouvelle notification.</td></tr>
+                    <tr><td>Statuts</td><td>À contacter, Contacté, Intéressé, À relancer, Converti, Non intéressé. Ils ne changent que par une action de votre part (VuePro ou Telegram). La feuille n'écrase ni statuts, ni notes, ni historique.</td></tr>
+                    <tr><td>Notifications</td><td>Une par nouveau prospect. Si Telegram n'est pas connecté, elles attendent. Après un échec, nouveaux essais espacés. Au-delà de 20 arrivées d'un coup, un seul récapitulatif.</td></tr>
+                    <tr><td>Colonnes</td><td>Si une colonne servant à reconnaître les personnes est renommée, la synchronisation de cette feuille s'arrête et l'indique.</td></tr>
+                    <tr><td>Accès Telegram</td><td>Réservé au Chat ID configuré. Si c'est un groupe, tous ses membres voient les prospects.</td></tr>
+                </table>
+
+                <h3>Commandes Telegram</h3>
+                <table class="tbl">
+                    <tr><th>Commande</th><th>Effet</th></tr>
+                    <tr><td class="mono">/menu · /stats · /status</td><td>Liste des commandes, statistiques, état des intégrations.</td></tr>
+                    <tr><td class="mono">/leads · /dernier · /lead 42 · /recherche …</td><td>Tous les prospects, le dernier, une fiche, une recherche (nom, numéro, e-mail, ville, produit, identifiant).</td></tr>
+                    <tr><td class="mono">/aujourdhui · /hier · /semaine · /mois</td><td>Par date de réception (heure de Paris).</td></tr>
+                    <tr><td class="mono">/nouveaux · /contactes · /interesses · /arelancer · /convertis · /noninteresses</td><td>Par statut.</td></tr>
+                    <tr><td class="mono">/clients · /pros · /villes · /campagnes</td><td>Par profil et répartitions.</td></tr>
+                    <tr><td class="mono">/sync</td><td>Synchroniser maintenant.</td></tr>
+                </table>
+                <p>Les boutons permettent de passer d'une fiche à l'autre, de revenir à la liste et de changer le statut. Aucune consommation de jetons OpenAI.</p>
+                <p>Code : <code>prospects/</code>. Données : <code>data/prospects*.json</code> et <code>data/google_credentials.json</code> (secrets et données personnelles, jamais versionnés). « RESET DATA » ne les efface pas.</p>
+            </section>
+
+            <!-- ====================== REPONDEUR ====================== -->
+            <section id="repondeur">
+                <h2><span class="ico">📼</span>Répondeur</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Les appels venus de hors de France tombent sur un répondeur en anglais. Les appels français restent pour Thomas.</p>
+                <table class="tbl">
+                    <tr><th>Qui appelle</th><th>Ce qui se passe</th></tr>
+                    <tr><td>+33 et outre-mer (+262, +508, +590, +594, +596)</td><td>Comme avant : Thomas décroche.</td></tr>
+                    <tr><td>Tout autre pays, ou numéro masqué</td><td>« Hello, you have reached Mini Lead Center LLC, please leave a message after the tone. », bip, message de 2 minutes au plus (# pour terminer).</td></tr>
+                </table>
+                <p>Page <strong>Messagerie vocale</strong> : écouter, télécharger, supprimer, changer l'annonce ou couper le répondeur. Une alerte Telegram signale chaque message. L'audio suit la durée de conservation des enregistrements.</p>
+                <p>Code : <code>telephony/voicemail.js</code>.</p>
+            </section>
+
+            <!-- ====================== SMS ====================== -->
+            <section id="sms">
+                <h2><span class="ico">✉️</span>SMS</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Envoyer et recevoir des SMS avec le numéro Twilio de la téléphonie. Les messages sont écrits par l'équipe : Thomas ne les lit pas et n'y répond pas.</p>
+
+                <h3>Mise en route</h3>
+                <ol>
+                    <li>Page <strong>SMS reçus</strong> ou <strong>Envoyer un SMS</strong> : « Activer la réception » (une fois).</li>
+                    <li>Page <strong>Envoyer un SMS</strong> : enregistrer le nom d'expéditeur (par exemple Mini Lead Center).</li>
+                    <li>Envoyer un premier SMS à son propre numéro.</li>
+                </ol>
+
+                <h3>Envoyer</h3>
+                <p>Numéro avec indicatif (un numéro français peut s'écrire 06…), prénom facultatif, modèle prédéfini ou texte libre, case « la personne a accepté ». Le suivi indique En file, Envoyé, Remis, Non remis ou Échec avec la raison.</p>
+
+                <h3>Selon le pays</h3>
+                <table class="tbl">
+                    <tr><th>Cas</th><th>Ce qui se passe</th></tr>
+                    <tr><td>France, nom d'expéditeur</td><td>La personne voit le nom. Elle ne peut pas répondre.</td></tr>
+                    <tr><td>France, numéro américain</td><td>Les opérateurs remplacent le numéro. Les réponses risquent de ne pas arriver.</td></tr>
+                    <tr><td>États-Unis</td><td>Refusé tant que le numéro n'est pas enregistré « A2P 10DLC » chez Twilio.</td></tr>
+                    <tr><td>Commercial vers la France</td><td>Lundi à samedi, 8 h à 21 h 30, hors jours fériés, avec un lien de désinscription.</td></tr>
+                </table>
+
+                <h3>Recevoir</h3>
+                <p>Tout SMS arrivé sur le numéro s'affiche dans « SMS reçus » ; « Synchroniser avec Twilio » récupère ce qui manquerait. Une réponse « STOP » place le numéro sur « ne plus contacter » (SMS et appels). L'alerte Telegram ne contient jamais le texte du SMS.</p>
+                <p>Code : <code>telephony/sms.js</code>. Données : <code>data/telephony/sms.json</code>.</p>
+            </section>
+
+            <!-- ====================== EXEMPLES ====================== -->
+            <section id="exemples">
+                <h2><span class="ico">💬</span>Exemples</h2>
+                <span class="aud team">Équipe</span>
+                <p class="lead">Exemples <strong>illustratifs</strong>, rédigés d'après les règles de Thomas et la base de connaissances : ce ne sont pas des transcriptions réelles.
+                   La ligne d'accent indique ce qui est enregistré. Pour voir de vraies réponses, utilisez le simulateur.</p>
+
+                <div class="chat">
+                    <div class="title">🆘 Danger : la sécurité d'abord</div>
+                    <div class="bub cli"><span class="who">Personne</span>mon bureau électrique fait des étincelles au niveau du moteur</div>
+                    <div class="bub bot"><span class="who">Thomas</span>Débranchez-le tout de suite si vous pouvez le faire sans risque et ne le rallumez plus. En cas de fumée ou de feu, appelez le 112 ou le 18. Une fois la situation sécurisée, je note le problème pour l'équipe : le moteur est garanti 2 ans.<span class="sys">→ cas support « securite », gravité haute</span></div>
+                </div>
+
+                <div class="chat">
+                    <div class="title">🧲 Lead arrivé d'une publicité Instagram</div>
+                    <div class="bub cli"><span class="who">Personne</span>Bonjour Thomas, je viens de votre pub pour le bureau réglable (réf PRO)</div>
+                    <div class="bub bot"><span class="who">Thomas</span>Bonjour ! Avec plaisir. Vous cherchez une taille en particulier ?<span class="sys">→ arrivée : réf PRO (indice)</span></div>
+                    <div class="bub cli"><span class="who">Personne</span>il existe en 140 cm ? c'est combien ?</div>
+                    <div class="bub bot"><span class="who">Thomas</span>Oui, le modèle 140 cm est à 349 €, et la livraison vous est offerte à ce tarif. Je peux vous envoyer le lien de commande ici si vous voulez 👍<span class="sys">→ fiche lead : Bureau réglable électrique, étape « Intéressé »</span></div>
+                </div>
+
+                <div class="chat">
+                    <div class="title">🗺️ Zone pas encore livrée</div>
+                    <div class="bub cli"><span class="who">Personne</span>Bonjour, vous livrez à Bordeaux ?</div>
+                    <div class="bub bot"><span class="who">Thomas</span>Bonjour ! Pas encore, malheureusement : pour l'instant la livraison couvre Nice, Lyon et Toulouse, et aucune date n'est annoncée pour d'autres villes. Je note votre demande pour Bordeaux.<span class="sys">→ liste d'attente : Bordeaux, client, Bureau réglable électrique</span></div>
+                </div>
+
+                <div class="chat">
+                    <div class="title">📦 Colis arrivé abîmé</div>
+                    <div class="bub cli"><span class="who">Personne</span>le colis vient d'arriver et le plateau est rayé sur tout un côté</div>
+                    <div class="bub bot"><span class="who">Thomas</span>Ah mince, ça c'est embêtant. Vous pouvez m'envoyer une photo de la rayure ici ? Je transmets à l'équipe avec votre commande, elle décide de l'échange ou du remboursement.<span class="sys">→ cas support « reclamation » · aucun transfert, aucune promesse de rappel</span></div>
+                </div>
+            </section>
+
+            <!-- ====================== INSTALLATION ====================== -->
+            <section id="demarrage">
+                <h2><span class="ico">🚀</span>Installation &amp; démarrage</h2>
+                <span class="aud dev">Développeur</span><span class="aud team">Équipe</span>
+                <ol>
+                    <li>Installer les dépendances depuis la racine du projet :</li>
+                </ol>
+                <pre>npm ci</pre>
+                <ol start="2">
+                    <li>Créer un fichier <code>.env</code> à la racine (voir <a href="#config">Configuration</a>). Seule la clé OpenAI est nécessaire pour travailler en local.</li>
+                    <li>Lancer le serveur <strong>en mode local</strong> (le mode de travail par défaut) :</li>
+                </ol>
+                <pre>npm run local
+<span class="cmt"># équivalent : node server.js --local</span>
+<span class="cmt"># → 🧪 MODE LOCAL : WhatsApp et Telegram désactivés. Dashboard + simulateur uniquement.</span></pre>
+                <ol start="4">
+                    <li>Ouvrir les interfaces :</li>
+                </ol>
+                <table class="tbl">
+                    <tr><th>Interface</th><th>URL</th></tr>
+                    <tr><td>💬 Console de conversations (et QR WhatsApp en production)</td><td class="mono">http://localhost:3000/</td></tr>
+                    <tr><td>📊 Dashboard</td><td class="mono">http://localhost:3000/vuepro.html</td></tr>
+                    <tr><td>📖 Cette documentation</td><td class="mono">http://localhost:3000/documentation.html</td></tr>
+                </table>
+
+                <h3>Scripts npm</h3>
+                <table class="tbl">
+                    <tr><th>Commande</th><th>Effet</th></tr>
+                    <tr><td class="mono">npm run local</td><td>Serveur en mode local : ni WhatsApp ni Telegram.</td></tr>
+                    <tr><td class="mono">npm start</td><td><strong>Production</strong> : WhatsApp et Telegram actifs. Uniquement sur validation explicite du responsable.</td></tr>
+                </table>
+            </section>
+
+            <!-- ====================== MODE LOCAL ====================== -->
+            <section id="local">
+                <h2><span class="ico">🧪</span>Mode local</h2>
+                <span class="aud team">Équipe</span><span class="aud dev">Développeur</span>
+                <p class="lead">Le mode local permet de travailler sur Thomas sans qu'aucun message ne parte vers l'extérieur : <strong>ni WhatsApp, ni Telegram</strong>. Seuls le dashboard et le simulateur fonctionnent ; le seul service externe appelé est OpenAI.</p>
+                <pre>npm run local
+<span class="cmt"># ou : node server.js --local</span>
+<span class="cmt"># ou, sous PowerShell :</span>
+$env:LEADCENTER_LOCAL = "1"; node server.js</pre>
+
+                <table class="tbl">
+                    <tr><th>Élément</th><th>En mode local</th></tr>
+                    <tr><td>WhatsApp</td><td>Jamais démarré. Statut <code>LOCAL</code>. Aucun message reçu ni envoyé. Les réponses manuelles sont refusées (<code>manual_reply_error</code>) et la déconnexion (<code>/api/logout</code>) aussi.</td></tr>
+                    <tr><td>Telegram</td><td>Non initialisé : aucune notification, aucun rapport journalier, commandes inactives.</td></tr>
+                    <tr><td>Surveillance de la connexion</td><td>Désactivée.</td></tr>
+                    <tr><td>Simulateur (<code>POST /api/simulate</code>)</td><td>Disponible : vrai cerveau, <strong>rien n'est enregistré</strong>, rien n'est envoyé.</td></tr>
+                    <tr><td>Conversation locale (<code>POST /api/local/message</code>)</td><td>Disponible <strong>uniquement</strong> en mode local : le message est traité comme un message WhatsApp (historique, fiche, données Mini Lead Center <strong>enregistrées</strong>), mais la réponse n'est envoyée nulle part ; elle apparaît dans la console et le dashboard.</td></tr>
+                    <tr><td>P6 — comptes fictifs</td><td>Autorisés (mode <code>mock</code>, voir <a href="#p6">P6</a>).</td></tr>
+                </table>
+
+                <div class="note warn"><b>⚠️ Identifiants Telegram en mode local</b> À ce jour, enregistrer des identifiants Telegram depuis le dashboard (<code>POST /api/settings</code>), les réinitialiser (<code>POST /api/settings/reset</code> avec <code>telegram</code>) ou faire un « RESET API » relance le bot Telegram, même en mode local. Évitez ces actions en mode local.</div>
+                <div class="note danger"><b>🔒 Mise en production</b> Lancer le serveur sans <code>--local</code> (<code>npm start</code>), connecter le numéro WhatsApp ou activer Telegram, c'est une mise en production. Elle se fait <strong>uniquement sur validation explicite du responsable</strong>, après la <a href="#checklist">checklist</a>.</div>
+            </section>
+
+            <!-- ====================== WHATSAPP ====================== -->
+            <section id="whatsapp">
+                <h2><span class="ico">📱</span>Connexion WhatsApp</h2>
+                <span class="aud dev">Développeur</span><span class="aud team">Équipe</span>
+                <p class="lead">En production uniquement (après validation). La connexion passe par l'<strong>API officielle WhatsApp Cloud de Meta</strong>. La liaison par QR code reste disponible mais elle est éteinte par défaut.</p>
+                <div class="flow">
+                    <div class="step"><div class="col"><div class="dot">1</div><div class="bar"></div></div><div class="body"><h4>Préparer le compte Meta</h4><p>Application avec le cas d'usage WhatsApp, numéro vérifié (retiré de l'application WhatsApp), token permanent d'un utilisateur système, clé secrète de l'application, moyen de paiement.</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">2</div><div class="bar"></div></div><div class="body"><h4>Saisir les identifiants</h4><p>VuePro → Centre de contrôle → Connexion WhatsApp : Phone Number ID, WhatsApp Business Account ID, token, clé secrète. Puis « Enregistrer le numéro » et « Activer la réception ».</p></div></div>
+                    <div class="step"><div class="col"><div class="dot">3</div></div><div class="body"><h4>Déclarer le webhook</h4><p>Chez Meta, coller l'URL de rappel et le jeton de vérification affichés par VuePro, puis abonner le champ <code>messages</code>. Statut <code>CONNECTED</code>.</p></div></div>
+                </div>
+                <ul>
+                    <li><strong>Fenêtre de 24 h</strong> : un message libre ne part que dans les 24 h qui suivent le dernier message de la personne. Au-delà, Meta exige un modèle approuvé (non géré) ; les relances tardives sont annulées.</li>
+                    <li><strong>Facturation</strong> : 1 000 réponses gratuites par mois et par numéro, ensuite chaque message est facturé par Meta. Chaque bulle compte.</li>
+                    <li><strong>Premier message</strong> : saisir le nom et la langue d'un modèle approuvé, puis page <strong>Envoi WhatsApp</strong> (Pilotage) : numéro avec indicatif, accord de la personne, « Envoyer ». Le suivi indique Envoyé, Remis, Lu ou Non envoyé avec la raison ; la conversation s'ouvre dans la console et Thomas enchaîne s'il y a une réponse. Chaque envoi est facturé.</li>
+                    <li><strong>Sécurité</strong> : chaque envoi de Meta est signé avec la clé secrète ; une signature fausse est refusée. Les secrets ne sont jamais réaffichés.</li>
+                    <li><strong>Non remis</strong> : si Meta signale un message non délivré, il est marqué dans la console et l'équipe est prévenue sur Telegram.</li>
+                    <li><strong>Alertes Telegram</strong> : token expiré, compte restreint, paiement, numéro non enregistré, puis retour en ligne.</li>
+                    <li><strong>Numéros masqués</strong> : depuis 2026, WhatsApp peut ne transmettre qu'un identifiant. La conversation est suivie et le contact apparaît comme « numéro masqué ».</li>
+                    <li><strong>QR code (secours, éteint)</strong> : à activer dans la même carte. Méthode non officielle, risque de restriction du numéro.</li>
+                    <li><strong>Messages reçus après une coupure</strong> : ils gardent leur vraie date. Au-delà de 12 heures, Thomas ne répond pas et le signale dans l'activité.</li>
+                    <li><strong>Vocaux</strong> : transcrits (service payant) seulement quand Thomas va répondre.</li>
+                </ul>
+
+                <h3>Un rythme « humain »</h3>
+                <table class="tbl">
+                    <tr><th>Mécanisme</th><th>Effet</th></tr>
+                    <tr><td>📥 Regroupement des messages</td><td>Thomas attend que la personne ait fini d'écrire (7 s, au plus 20 s).</td></tr>
+                    <tr><td>⏳ Lecture simulée</td><td>1,5 à 7 s selon la longueur reçue, avant « en train d'écrire… ».</td></tr>
+                    <tr><td>⌨️ Frappe simulée</td><td>2 à 8 s selon la longueur de la réponse (réglage <code>simulateTyping</code>).</td></tr>
+                    <tr><td>💤 Mode sommeil</td><td>Déconnexion physique de WhatsApp pendant la plage choisie, reconnexion à la fin.</td></tr>
+                    <tr><td>🙊 Jamais de premier message</td><td>Thomas n'écrit jamais en premier et n'envoie rien en masse. Seule exception, si l'équipe l'active : des relances limitées auprès de personnes qui ont déjà écrit.</td></tr>
+                </table>
+                <div class="note warn"><b>⚠️ Connexion non officielle</b> Un usage « machine » peut entraîner une restriction du numéro. Utilisez un numéro dédié à Mini Lead Center. La plage de sommeil est évaluée à l'heure locale de la machine qui fait tourner le serveur (le rapport journalier, lui, suit l'heure de Paris).</div>
+            </section>
+
+            <!-- ====================== CONFIGURATION ====================== -->
+            <section id="config">
+                <h2><span class="ico">🔧</span>Configuration &amp; réglages</h2>
+                <span class="aud dev">Développeur</span><span class="aud team">Équipe</span>
+
+                <h3>1. Le fichier <code>.env</code></h3>
+                <pre><span class="key">OPENAI_API_KEY</span>=<span class="str">sk-...</span>           <span class="cmt"># clé OpenAI (Thomas, Whisper, rapport IA)</span>
+<span class="key">TELEGRAM_BOT_TOKEN</span>=<span class="str">123:ABC...</span>   <span class="cmt"># token @BotFather (production)</span>
+<span class="key">TELEGRAM_CHAT_ID</span>=<span class="str">123456789</span>     <span class="cmt"># conversation Telegram de l'équipe</span>
+<span class="key">PORT</span>=<span class="str">3000</span>                   <span class="cmt"># port du serveur (3000 par défaut)</span>
+<span class="key">LEADCENTER_LOCAL</span>=<span class="str">1</span>                 <span class="cmt"># facultatif : équivaut à --local</span></pre>
+                <div class="note tip"><b>💡 Secrets depuis le dashboard</b> La clé OpenAI et les identifiants Telegram peuvent aussi être saisis depuis le dashboard. Ils sont stockés dans <code>data/settings.json</code> et <strong>prennent le pas</strong> sur le <code>.env</code> ; vides, on retombe sur le <code>.env</code>. Le serveur ne renvoie jamais un secret en clair (masque du type <code>sk-p••••xxxx</code>).</div>
+
+                <h3>2. Configuration Mini Lead Center (<code>data/business_config.json</code>)</h3>
+                <table class="tbl">
+                    <tr><th>Champ</th><th>Rôle</th><th>Contraintes</th></tr>
+                    <tr><td class="mono">brandName</td><td>Nom de la marque (« Mini Lead Center »).</td><td>40 caractères max.</td></tr>
+                    <tr><td class="mono">agentName</td><td>Prénom de l'assistant (« Thomas »).</td><td>40 caractères max.</td></tr>
+                    <tr><td class="mono">openCities</td><td>Villes ouvertes, injectées dans les infos clés de Thomas.</td><td>Liste ou texte séparé par des virgules, sans doublon, 50 max.</td></tr>
+                    <tr><td class="mono">links.betaPro</td><td>Lien catalogue (page des produits).</td><td>Doit commencer par http(s)://</td></tr>
+                    <tr><td class="mono">links.express</td><td>Lien de commande (page où le lead commande).</td><td>Doit commencer par http(s)://</td></tr>
+                    <tr><td class="mono">whatsappNumber</td><td>Numéro WhatsApp de Thomas, pour générer les <a href="#entrees">liens wa.me</a>.</td><td>Chiffres et « + » uniquement.</td></tr>
+                    <tr><td class="mono">incidentNote</td><td>Incident en cours (vide = aucun).</td><td>500 caractères max.</td></tr>
+                </table>
+
+                <h3>3. Réglages avancés (<code>data/app_config.json</code>)</h3>
+                <table class="tbl">
+                    <tr><th>Réglage</th><th>Rôle</th><th>Défaut</th><th>Bornes</th></tr>
+                    <tr><td class="mono">aiModel</td><td>Modèle OpenAI de Thomas.</td><td class="mono">gpt-4o</td><td>—</td></tr>
+                    <tr><td class="mono">aiTemperature</td><td>Créativité (ignorée par les modèles à raisonnement).</td><td class="mono">0.5</td><td class="mono">0 – 1.5</td></tr>
+                    <tr><td class="mono">aiMaxTokens</td><td>Longueur maximale (analyse + fiche + mémo + message).</td><td class="mono">1200</td><td class="mono">300 – 8000</td></tr>
+                    <tr><td class="mono">reasoningEffort</td><td>Effort des modèles à raisonnement.</td><td class="mono">medium</td><td class="mono">low · medium · high</td></tr>
+                    <tr><td class="mono">historyLimit</td><td>Messages d'historique envoyés au modèle.</td><td class="mono">30</td><td class="mono">6 – 50</td></tr>
+                    <tr><td class="mono">collectorDelaySec</td><td>Attente après le dernier message avant de répondre.</td><td class="mono">7</td><td class="mono">0 – 60</td></tr>
+                    <tr><td class="mono">maxWaitSec</td><td>Attente maximale avant de répondre malgré tout.</td><td class="mono">20</td><td class="mono">1 – 120</td></tr>
+                    <tr><td class="mono">notifCooldownMin</td><td>Anti-spam des alertes techniques Telegram.</td><td class="mono">5</td><td class="mono">0 – 240</td></tr>
+                    <tr><td class="mono">simulateTyping</td><td>Frappe simulée avant l'envoi.</td><td class="mono">true</td><td>—</td></tr>
+                    <tr><td class="mono">accountsMode</td><td>P6 : accès aux comptes.</td><td class="mono">off</td><td class="mono">off · mock (local uniquement)</td></tr>
+                </table>
+                <div class="note info"><b>ℹ️ Modifiable à chaud</b> Ces réglages s'appliquent sans redémarrage ; les valeurs hors bornes sont ramenées dans les bornes. Le coût affiché est une <strong>estimation</strong> calculée aux tarifs de gpt-4.1 (modèles « mini » au tarif de gpt-4o-mini), quel que soit le modèle choisi.</div>
+            </section>
+
+            <!-- ====================== P6 ====================== -->
+            <section id="p6">
+                <h2><span class="ico">🔐</span>P6 — accès aux comptes (local uniquement)</h2>
+                <span class="aud team">Équipe</span><span class="aud dev">Développeur</span>
+                <p class="lead">P6 prépare le jour où Thomas pourra s'appuyer sur le compte d'une personne (rôle, commande en cours). Aujourd'hui, ce travail se fait <strong>exclusivement en local, avec des comptes fictifs</strong>.</p>
+
+                <div class="note danger"><b>🔒 Aucune connexion à la production</b> Aucune connexion à l'API ou à la base de données de production n'existe dans le code. Le mode <code>mock</code> est refusé si le serveur n'est pas en mode local (message dans les journaux, mode effectif ramené à <code>off</code>). Un test automatique vérifie l'absence d'URL de production dans <code>leadcenter/accounts.js</code>.</div>
+
+                <table class="tbl">
+                    <tr><th>Mode</th><th>Comportement</th></tr>
+                    <tr><td class="mono">off</td><td>Par défaut. Thomas n'a accès à aucune donnée de compte.</td></tr>
+                    <tr><td class="mono">mock</td><td>Comptes de test lus dans <code>data/mock_accounts.json</code> (relu à chaque recherche). Autorisé uniquement en mode local.</td></tr>
+                </table>
+
+                <h3>Fonctionnement</h3>
+                <ul>
+                    <li>Le compte est recherché par numéro de téléphone (comparaison sur les 9 derniers chiffres).</li>
+                    <li>S'il est trouvé, un bloc <code>[COMPTE — DONNÉES DE TEST LOCALES]</code> est ajouté au contexte de Thomas : rôle, prénom, ville, statut, produits, état de la commande, livraison en cours. Consigne : s'appuyer dessus sans rien inventer d'autre.</li>
+                    <li>États de la commande : <code>en_cours</code>, <code>en_attente</code>, <code>correction_demandee</code>, <code>valide</code>.</li>
+                    <li>Sans ce bloc, la règle reste : Thomas ne dit jamais « j'ai vérifié ».</li>
+                </ul>
+
+                <h3>Tester P6</h3>
+                <ol>
+                    <li>Lancer le serveur en mode local (<code>npm run local</code>).</li>
+                    <li>Passer <code>accountsMode</code> à <code>mock</code> (<code>POST /api/appconfig</code>). Le mode <strong>effectif</strong> est renvoyé par cette requête, par <code>GET /api/meta</code> et dans <code>system_state.accountsMode</code>.</li>
+                    <li>Dans le simulateur, indiquer un numéro de test (champ <code>phone</code>) ; la réponse précise <code>accountFound</code>.</li>
+                </ol>
+                <table class="tbl">
+                    <tr><th>Numéro fictif</th><th>Compte de test</th></tr>
+                    <tr><td class="mono">+33600000001</td><td>Karim, professionnel à Lyon (devis pour 10 bureaux), commande en attente.</td></tr>
+                    <tr><td class="mono">+33600000002</td><td>Sophie, cliente à Nice (bureau réglable 140 cm), commande confirmée, livraison en route.</td></tr>
+                    <tr><td class="mono">+33600000003</td><td>Julie, cliente à Toulouse, commande avec option de montage en attente de sa réponse.</td></tr>
+                </table>
+                <div class="note warn"><b>⚠️ Données fictives uniquement</b> Ne jamais mettre de vraies données dans <code>data/mock_accounts.json</code>. Le branchement futur sur un backend Mini Lead Center local se fera dans <code>leadcenter/accounts.js</code>, en respectant le même contrat : <code>lookup(phone) → null | { role, prenom, ville, statut, services[], dossier, disponible, mission_en_cours }</code>.</div>
+            </section>
+
+            <!-- ====================== CHECKLIST ====================== -->
+            <section id="checklist">
+                <h2><span class="ico">✅</span>Avant la mise en production</h2>
+                <span class="aud team">Équipe</span><span class="aud dev">Développeur</span>
+                <p class="lead">À dérouler en mode local, puis à présenter au responsable.</p>
+                <ul class="check">
+                    <li><span class="box">1</span><div><strong>Base de connaissances</strong> relue et validée par l'équipe (aucun prix, délai ou date non officiel).</div></li>
+                    <li><span class="box">2</span><div><strong>Configuration</strong> : zones de livraison, liens catalogue et commande, numéro WhatsApp de Thomas ; liens wa.me générés et posés aux bons endroits.</div></li>
+                    <li><span class="box">3</span><div><strong>Personnalité</strong> validée dans le simulateur.</div></li>
+                    <li><span class="box">4</span><div><strong>Clé OpenAI</strong> testée (<code>POST /api/settings/test-openai</code>) et modèle choisi.</div></li>
+                    <li><span class="box">5</span><div><strong>Accès aux comptes</strong> : <code>accountsMode</code> sur <code>off</code>.</div></li>
+                    <li><span class="box">6</span><div><strong>Données de test effacées</strong> (« RESET DATA ») : les conversations locales enregistrent des fiches et des données Mini Lead Center.</div></li>
+                    <li><span class="box">7</span><div><strong>Serveur protégé</strong> : il n'a aucune authentification, il ne doit pas être exposé sur Internet sans protection (voir <a href="#securite">Sécurité</a>).</div></li>
+                    <li><span class="box">8</span><div><strong>Validation explicite du responsable.</strong> Seulement ensuite : <code>npm start</code>, scan du QR, configuration de Telegram, message de test (<code>POST /api/telegram/test</code>) et <code>/status</code>.</div></li>
+                </ul>
+            </section>
+
+            <!-- ====================== ARCHITECTURE ====================== -->
+            <section id="archi">
+                <h2><span class="ico">🧱</span>Architecture &amp; fichiers</h2>
+                <span class="aud dev">Développeur</span>
+                <p class="lead">Une application Node.js unique. Le cerveau (<code>brain/</code>) est indépendant de WhatsApp : il sert au serveur, au simulateur, aux tests et aux scénarios.</p>
+                <pre><span class="cmt"># Vue d'ensemble</span>
+
+  Personne sur WhatsApp
+          │  texte · photo · vocal · localisation
+          ▼
+  ┌──────────────────────────────┐
+  │ server.js — startWhatsApp    │  Baileys, Whisper, fusion des identifiants
+  │ filtres · regroupement       │  sommeil · kill switch · contact en manuel
+  └──────────────┬───────────────┘
+                 │ performAiProcessing → askThomas
+                 ▼
+  ┌──────────────────────────────┐        ┌──────────────┐
+  │ brain/ — think()             │ ─────▶ │   OpenAI     │
+  │ prompt + send_response       │ ◀───── │              │
+  └──────────────┬───────────────┘        └──────────────┘
+                 │ résultat validé (normalizeResult)
+                 ▼
+  ┌──────────────────────────────┐
+  │ recordThomasResult           │ ──▶ data/crm.json (fiche + mémo)
+  │                              │ ──▶ leadcenter/ : leads, demandes,
+  │                              │     cas support, liste d'attente
+  └──────────────┬───────────────┘
+                 │ deliverMessage (frappe simulée)
+                 ▼
+          Réponse WhatsApp
+
+  Socket.io   ──▶ dashboard (vuepro.html) + console (index.html), en temps réel
+  telegram.js ──  notifications système + commandes (jamais de conversation)</pre>
+
+                <h3>Les fichiers</h3>
+                <table class="tbl">
+                    <tr><th>Fichier</th><th>Rôle</th></tr>
+                    <tr><td class="mono">server.js</td><td>Le moteur : WhatsApp (<code>startWhatsApp</code>), regroupement et traitement des messages (<code>performAiProcessing</code>, <code>askThomas</code>, <code>recordThomasResult</code>, <code>deliverMessage</code>), API REST, Socket.io, mode local, rapport journalier.</td></tr>
+                    <tr><td class="mono">telegram.js</td><td>Bot Telegram : notifications système, commandes de pilotage et envoi des tickets support.</td></tr>
+                    <tr><td class="mono">logger.js</td><td>Journalisation Winston (console + fichiers tournants).</td></tr>
+                    <tr><td class="mono">brain/index.js</td><td><code>createBrain</code> → <code>think()</code> : assemble le contexte, appelle le modèle, réessaie, valide le résultat.</td></tr>
+                    <tr><td class="mono">brain/prompt.js</td><td>Règles de raisonnement et de conduite ; construction du prompt (partie fixe puis variable).</td></tr>
+                    <tr><td class="mono">brain/tools.js</td><td>La fonction structurée <code>send_response</code> (schéma de sortie).</td></tr>
+                    <tr><td class="mono">brain/llm.js</td><td>Corps de requête selon le modèle (classique ou à raisonnement), lecture et normalisation de la réponse.</td></tr>
+                    <tr><td class="mono">brain/schema.js</td><td>Référentiels partagés : services, rôles, étapes, zones, catégories de cas…</td></tr>
+                    <tr><td class="mono">brain/contact.js</td><td>Mémoire d'un contact : fusion du profil, étape du lead, bloc [FICHE CONTACT].</td></tr>
+                    <tr><td class="mono">brain/entry.js</td><td>Références d'arrivée et liens wa.me.</td></tr>
+                    <tr><td class="mono">brain/simulate.js</td><td>Un tour de conversation « à blanc » (simulateur, scénarios).</td></tr>
+                    <tr><td class="mono">leadcenter/store.js</td><td>Leads, demandes entrantes, cas support, liste d'attente (JSON dans <code>data/</code>), statistiques.</td></tr>
+                    <tr><td class="mono">leadcenter/actions.js</td><td>Applique le résultat d'un tour aux données Mini Lead Center et produit les lignes du flux d'activité.</td></tr>
+                    <tr><td class="mono">leadcenter/accounts.js</td><td>P6 : accès aux comptes, modes <code>off</code> / <code>mock</code>, bloc [COMPTE CLIENT].</td></tr>
+                    <tr><td class="mono">data/knowledge/leadcenter.md</td><td>Base de connaissances.</td></tr>
+                    <tr><td class="mono">data/prompt.txt</td><td>Personnalité.</td></tr>
+                    <tr><td class="mono">public/index.html + chat.js + style.css</td><td>Console de conversations (en cours de réécriture).</td></tr>
+                    <tr><td class="mono">public/vuepro.html + .js + .css</td><td>Dashboard (en cours de réécriture).</td></tr>
+                </table>
+
+                <h3>Dépendances principales</h3>
+                <div class="grid g2">
+                    <div class="card"><h4>Serveur</h4><p><strong>Express</strong> (API + fichiers statiques), <strong>Socket.io</strong> (temps réel), <strong>dotenv</strong>, <strong>winston</strong> + rotation quotidienne.</p></div>
+                    <div class="card"><h4>WhatsApp</h4><p><strong>API Cloud de Meta</strong> (par défaut, webhook signé). En secours et éteint : <strong>@whiskeysockets/baileys</strong> avec <strong>qrcode</strong>.</p></div>
+                    <div class="card"><h4>IA</h4><p><strong>OpenAI</strong> via <strong>axios</strong> : chat completions avec appel de fonction forcé, Whisper (<code>whisper-1</code>) pour les vocaux, <code>gpt-4o-mini</code> pour le rapport IA.</p></div>
+                    <div class="card"><h4>Notifications</h4><p><strong>node-telegram-bot-api</strong> (polling).</p></div>
+                </div>
+            </section>
+
+            <!-- ====================== CERVEAU ====================== -->
+            <section id="cerveau">
+                <h2><span class="ico">⚙️</span>Le cerveau (brain/)</h2>
+                <span class="aud dev">Développeur</span>
+
+                <h3>Assemblage du prompt système</h3>
+                <p>Ordre volontaire : tout ce qui est <strong>fixe</strong> d'abord, puis ce qui <strong>change</strong> à chaque message. OpenAI réutilise ainsi automatiquement la partie fixe d'un appel à l'autre (moins cher, plus rapide). Un test vérifie que la partie fixe est identique pour tous les contacts.</p>
+                <table class="tbl">
+                    <tr><th>Partie</th><th>Bloc</th><th>Source</th></tr>
+                    <tr><td rowspan="5">Fixe</td><td class="mono"># [IDENTITÉ]</td><td>Personnalité (<code>data/prompt.txt</code>)</td></tr>
+                    <tr><td class="mono">MISSION … FORMAT DE SORTIE</td><td>Règles (<code>buildCoreRules</code>), dont « TON ET STYLE »</td></tr>
+                    <tr><td class="mono"># [EXEMPLES DE TON]</td><td>Conversations de référence (<code>data/examples.md</code>), variables <code>{{lien_beta_pro}}</code> (catalogue), <code>{{lien_express}}</code> (commande), <code>{{villes}}</code> (zones de livraison), <code>{{agent}}</code> remplacées depuis la configuration</td></tr>
+                    <tr><td class="mono"># [INFOS CLÉS]</td><td>Marque, zones de livraison, lien de commande et lien catalogue (configuration)</td></tr>
+                    <tr><td class="mono"># [CONNAISSANCES]</td><td>Base de connaissances</td></tr>
+                    <tr><td rowspan="4">Variable</td><td class="mono"># [CONTEXTE DU MOMENT]</td><td>Date et heure de Paris</td></tr>
+                    <tr><td class="mono"># [INCIDENT EN COURS]</td><td>Seulement si un incident est annoncé</td></tr>
+                    <tr><td class="mono"># [FICHE CONTACT]</td><td><code>formatContactSheet</code></td></tr>
+                    <tr><td class="mono"># [COMPTE Mini Lead Center …]</td><td>Seulement si P6 trouve un compte (mode local)</td></tr>
+                </table>
+                <p>Après le prompt système, l'historique est transmis comme un <strong>vrai échange tour par tour</strong> (<code>buildConversation</code>) : la personne = <code>user</code>, Thomas = <code>assistant</code>. Le modèle voit ainsi ses propres réponses passées (moins de répétitions, meilleure continuité).</p>
+                <pre>system     → prompt complet (ci-dessus)
+user       → bonjour, le bureau réglable existe en 140 cm ?
+assistant  → Bonjour ! Oui, le modèle 140 cm est disponible. Vous êtes dans quelle ville pour la livraison ?
+user       → à Lyon            <span class="cmt"># nouveau message (+ photos en image_url, détail high)</span>
+<span class="cmt"># Bulles consécutives regroupées dans un même tour. Réponse écrite par l'équipe : préfixe
+# « [Réponse écrite à la main par l'équipe Mini Lead Center] ». Relance : « [Note du superviseur…] » ajoutée au dernier message.</span></pre>
+                <p>Les messages regroupés d'un même tour sont passés ensemble dans le dernier message (et retirés de l'historique). Un message cité arrive précédé de <code>[En réponse au message « … »]</code> ; un document ou une vidéo est signalé à Thomas (qu'il ne peut pas ouvrir).</p>
+                <p>Exemple de bloc <code>[FICHE CONTACT]</code> :</p>
+                <pre>- Arrivée : lien de la publicité Instagram (indice, pas une certitude).
+- Premier contact : hier.
+- Rôle : futur_prestataire | Compte : non
+- Ville : Lyon | Produits : Bureau réglable électrique | Statut : particulier
+- Étape du lead : Lien envoyé | Objections déjà exprimées : "attend une promotion"
+- Mémo : Léa cherche un bureau réglable 140 cm à Lyon, intéressée, lien de commande envoyé hier.</pre>
+
+                <h3>La sortie structurée : <code>send_response</code></h3>
+                <p>Le modèle est <strong>obligé</strong> d'appeler cette fonction (<code>tool_choice</code> forcé). L'ordre des propriétés compte : <code>analyse</code> vient en premier pour que le modèle raisonne avant d'écrire.</p>
+                <table class="tbl">
+                    <tr><th>Champ</th><th>Requis</th><th>Contenu</th></tr>
+                    <tr><td class="mono">analyse</td><td>oui</td><td>Raisonnement (étapes 1 à 8), 3 à 8 lignes, jamais envoyé.</td></tr>
+                    <tr><td class="mono">profil</td><td>oui</td><td><code>role</code>, <code>a_un_compte</code> (requis) ; <code>prenom</code>, <code>ville</code>, <code>services[]</code>, <code>statut</code>, <code>telephone_type</code>, <code>langue</code>.</td></tr>
+                    <tr><td class="mono">memo</td><td>oui</td><td>Mémoire de la conversation (2 à 5 phrases), remplace la précédente.</td></tr>
+                    <tr><td class="mono">messages</td><td>oui</td><td>1 à 3 bulles WhatsApp, envoyées l'une après l'autre avec « en train d'écrire… » (liste vide si silence). Les formules creuses de fin de message sont retirées par le garde-fou de style (<code>brain/style.js</code>).</td></tr>
+                    <tr><td class="mono">silent</td><td>oui</td><td><code>true</code> seulement si aucune réponse n'apporte quoi que ce soit.</td></tr>
+                    <tr><td class="mono">lead</td><td>—</td><td><code>{ etape, objection }</code> — étapes autorisées pour Thomas : jusqu'à <code>dossier_envoye</code>, plus <code>pas_interesse</code>.</td></tr>
+                    <tr><td class="mono">demande_client</td><td>—</td><td><code>{ service, ville, zone, urgence, canal }</code> (<code>zone</code> et <code>canal</code> requis).</td></tr>
+                    <tr><td class="mono">cas_support</td><td>—</td><td><code>{ categorie, resume, gravite }</code> (<code>categorie</code> et <code>resume</code> requis).</td></tr>
+                    <tr><td class="mono">liste_attente</td><td>—</td><td><code>{ ville, role, service }</code> (<code>ville</code> et <code>role</code> requis).</td></tr>
+                </table>
+
+                <h3>Modèles (<code>llm.js</code>)</h3>
+                <table class="tbl">
+                    <tr><th>Famille</th><th>Reconnue par</th><th>Paramètres envoyés</th></tr>
+                    <tr><td>Classique (ex. <code>gpt-4o</code>)</td><td>Tout le reste, et les variantes contenant « chat »</td><td><code>max_tokens</code> = <code>aiMaxTokens</code>, <code>temperature</code> = <code>aiTemperature</code> (0.5 par défaut)</td></tr>
+                    <tr><td>À raisonnement</td><td>Nom commençant par <code>o</code> + chiffre ou par <code>gpt-5</code></td><td>Pas de temperature ; <code>max_completion_tokens</code> = max(<code>aiMaxTokens</code>, 4000) ; <code>reasoning_effort</code></td></tr>
+                </table>
+
+                <h3>Réessai et secours (<code>index.js</code>)</h3>
+                <table class="tbl">
+                    <tr><th>Situation</th><th>Réaction</th></tr>
+                    <tr><td>Réponse tronquée (<code>finish_reason = length</code>)</td><td>Nouvel essai avec une limite de jetons doublée.</td></tr>
+                    <tr><td>Erreur réseau, 429 ou 5xx</td><td>Nouvel essai après 1,5 s (une fois).</td></tr>
+                    <tr><td>Autre erreur HTTP (ex. 401)</td><td>Pas de réessai.</td></tr>
+                    <tr><td>Pas d'appel de fonction mais du texte</td><td>Texte utilisé tel quel (résultat marqué <code>degraded</code>).</td></tr>
+                    <tr><td>Échec final</td><td><code>{ ok: false, error }</code> (jamais d'exception) ; le serveur envoie alors le message de secours.</td></tr>
+                </table>
+
+                <h3>Validation (<code>normalizeResult</code>)</h3>
+                <ul>
+                    <li>Rien n'est conservé s'il n'appartient pas au référentiel (<code>schema.js</code>) : rôles, étapes, zones, catégories, gravités, services (comparés sans tenir compte de la casse ni des accents).</li>
+                    <li>Textes courts limités à 300 caractères, analyse à 2 000, mémo à 1 500, message à 3 000.</li>
+                    <li>Le message est nettoyé (préfixe « Thomas : », balises résiduelles <code>[SILENCE]</code>, <code>[ALERT]</code>, <code>[SYSTEM…]</code>) ; un message vide vaut silence.</li>
+                    <li>Gravité d'un cas par défaut : <code>normale</code>.</li>
+                </ul>
+
+                <h3>Mémoire du contact (<code>contact.js</code>)</h3>
+                <ul>
+                    <li><code>mergeProfile</code> : une valeur connue n'est jamais remplacée par « inconnu » ou vide ; les services s'additionnent.</li>
+                    <li><code>nextLeadStage</code> : l'étape n'avance que vers l'avant, sauf <code>pas_interesse</code> (toujours possible) et la reprise après <code>pas_interesse</code>.</li>
+                    <li><code>updateContact</code> : met à jour profil, mémo, source (première seulement), prénom, <code>lastSeenAt</code>.</li>
+                </ul>
+
+                <h3>Simulation (<code>simulate.js</code>)</h3>
+                <p><code>simulateTurn(brain, { message, history, contact, images, account, accountsMode, … })</code> joue un tour à blanc : rien n'est enregistré ni envoyé.
+                   Il renvoie <code>{ result, contact }</code>, où <code>contact</code> (fiche, mémo, source, <code>leadStage</code>, <code>objections</code>) sert à enchaîner le tour suivant.</p>
+
+                <h3>Référentiels (<code>schema.js</code>)</h3>
+                <table class="tbl">
+                    <tr><th>Liste</th><th>Valeurs</th></tr>
+                    <tr><td>Catalogue principal</td><td>Bureau réglable électrique, Bureau assis-debout, Chaise ergonomique, Écran PC, Lampe de bureau, Rangement, Autres produits</td></tr>
+                    <tr><td>Options et services associés</td><td>Livraison, Montage, Extension de garantie, Reprise ancien mobilier, Conseil</td></tr>
+                    <tr><td>Rôles · compte · statut · téléphone</td><td><code>ROLES</code> · <code>oui/non/inconnu</code> · <code>particulier/professionnel/inconnu</code> · <code>android/iphone/inconnu</code></td></tr>
+                    <tr><td>Étapes</td><td><code>LEAD_STAGES</code> (8), <code>LEAD_STAGES_TEAM</code> (<code>dossier_valide</code>, <code>en_ligne</code>), <code>LEAD_STAGE_LOST</code> (<code>pas_interesse</code>)</td></tr>
+                    <tr><td>Demandes · cas · attente</td><td><code>ZONES</code>, <code>URGENCES</code>, <code>CANAUX</code>, <code>CASE_CATEGORIES</code> (14), <code>CASE_SEVERITIES</code>, <code>WAITLIST_ROLES</code></td></tr>
+                </table>
+            </section>
+
+            <!-- ====================== API ====================== -->
+            <section id="api">
+                <h2><span class="ico">🔌</span>API REST</h2>
+                <span class="aud dev">Développeur</span>
+                <p class="lead">Toutes les routes sont servies par <code>server.js</code> sous <code>/api</code>, en JSON. Le paramètre <code>:jid</code> est l'identifiant WhatsApp du contact (ex. <code>33612345678@s.whatsapp.net</code>), à encoder dans l'URL.</p>
+                <div class="note danger"><b>🔐 Aucune authentification</b> Aucune route n'est protégée : quiconque atteint le port du serveur peut tout lire et tout modifier. Voir <a href="#securite">Sécurité</a>.</div>
+
+                <h3>Configuration &amp; cerveau</h3>
+                <table class="tbl">
+                    <tr><th>Méthode</th><th>Route</th><th>Description</th></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/config</td><td>Configuration Mini Lead Center + <code>entryLinks</code>.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/config</td><td>Met à jour <code>brandName</code>, <code>agentName</code>, <code>openCities</code>, <code>links.betaPro</code>, <code>links.express</code>, <code>whatsappNumber</code>, <code>incidentNote</code> (champs absents inchangés ; 400 si lien invalide).</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/entry-links</td><td>Liens wa.me PRO / EXPRESS / APP-CLIENT / APP-PRO (400 sans numéro WhatsApp).</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/incident</td><td><code>{ note }</code></td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/incident</td><td><code>{ note }</code> — vide = fin de l'incident. Notifie Telegram.</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/knowledge</td><td><code>{ content, chars, updatedAt }</code></td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/knowledge</td><td><code>{ content }</code> — 60 000 caractères max, rechargée immédiatement.</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/prompt</td><td><code>{ prompt }</code> (personnalité).</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/prompt</td><td><code>{ prompt }</code> — rechargée immédiatement.</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/appconfig</td><td>Réglages avancés (valeur enregistrée ; le mode P6 effectif est dans <code>/api/meta</code>).</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/appconfig</td><td>Met à jour les réglages (bornés). Réponse : <code>{ success, appConfig, accountsMode }</code> (mode effectif).</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/meta</td><td>Référentiels : services, services pros, rôles, étapes et libellés, étapes équipe, catégories de cas, zones, <code>localMode</code>, <code>accountsMode</code>.</td></tr>
+                </table>
+
+                <h3>Tester Thomas</h3>
+                <table class="tbl">
+                    <tr><th>Méthode</th><th>Route</th><th>Description</th></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/simulate</td><td>Corps : <code>{ message, history: [{ from: 'client'|'me', text }], contact: { profile, memo, source, leadStage, objections }, phone, images }</code>. Réponse : <code>{ result, contact, accountFound }</code>. Rien n'est enregistré ni envoyé. 400 sans message ou sans clé OpenAI, 502 si le modèle échoue.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/local/message</td><td><strong>Mode local uniquement</strong> (403 sinon). Corps : <code>{ phone, text }</code> (au moins 6 chiffres). Traite le message comme un message WhatsApp et <strong>enregistre</strong> tout, sans rien envoyer. Réponse : <code>{ jid, reply, result }</code>, ou <code>{ jid, reply: '', skipped }</code> si Thomas est coupé. 409 si Thomas répond déjà à ce contact.</td></tr>
+                </table>
+
+                <h3>Données Mini Lead Center</h3>
+                <table class="tbl">
+                    <tr><th>Méthode</th><th>Route</th><th>Description</th></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/leads</td><td>Leads (du plus récent au plus ancien).</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/leads/:jid/stage</td><td><code>{ stage }</code> — pose une étape (toutes autorisées pour l'équipe). 400 si lead ou étape invalide.</td></tr>
+                    <tr><td><span class="m del">DELETE</span></td><td class="mono">/api/leads/:jid</td><td>Supprime un lead.</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/requests</td><td>Demandes entrantes.</td></tr>
+                    <tr><td><span class="m del">DELETE</span></td><td class="mono">/api/requests/:id</td><td>Supprime une demande.</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/cases</td><td>Cas support.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/cases/:id/status</td><td><code>{ status: 'ouvert' | 'clos' }</code></td></tr>
+                    <tr><td><span class="m del">DELETE</span></td><td class="mono">/api/cases/:id</td><td>Supprime un cas.</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/waitlist</td><td><code>{ list, byCity }</code></td></tr>
+                    <tr><td><span class="m del">DELETE</span></td><td class="mono">/api/waitlist/:id</td><td>Supprime une entrée.</td></tr>
+                </table>
+
+                <h3>Contacts &amp; conversations</h3>
+                <table class="tbl">
+                    <tr><th>Méthode</th><th>Route</th><th>Description</th></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/crm</td><td>Toutes les fiches contacts.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/crm/update</td><td><code>{ jid, updates }</code> — fusionne <code>updates</code> dans la fiche (ex. <code>status</code>, <code>notes</code>, <code>aiEnabled</code>).</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/crm/clear</td><td>Supprime les fiches non closes (<code>status ≠ 'closed'</code>) et leurs conversations. Les données Mini Lead Center sont conservées.</td></tr>
+                    <tr><td><span class="m del">DELETE</span></td><td class="mono">/api/crm/:jid</td><td>Supprime <strong>tout</strong> ce qui concerne un contact : fiche, conversation, lead, demandes, cas, liste d'attente.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/feed/clear</td><td>Vide le flux d'activité.</td></tr>
+                </table>
+
+                <h3>Suivi &amp; analyses</h3>
+                <table class="tbl">
+                    <tr><th>Méthode</th><th>Route</th><th>Description</th></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/stats</td><td>Statistiques (voir <a href="#rapports">Rapports</a>).</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/analysis</td><td><code>{ suggestions: [{ type, severity, icon, title, detail, suggestion }], analyzedAt, conversationsAnalyzed }</code></td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/ai/recommendations</td><td><code>{ recommendations }</code> (HTML) — appelle <code>gpt-4o-mini</code>.</td></tr>
+                </table>
+
+                <h3>Système &amp; Telegram</h3>
+                <table class="tbl">
+                    <tr><th>Méthode</th><th>Route</th><th>Description</th></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/sleep</td><td><code>{ enabled, start, end }</code></td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/sleep</td><td><code>{ enabled, start, end }</code> (heures).</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/logout</td><td>Méthode QR seulement : déconnecte, efface la session, génère un nouveau QR.</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/whatsapp</td><td>Méthode, état, réglages masqués. En POST : <code>/config</code>, <code>/test</code>, <code>/subscribe</code>, <code>/register</code>.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/whatsapp/webhook</td><td>Public : appelé par Meta, signature obligatoire (GET pour la vérification).</td></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/telegram/status</td><td><code>{ isConnected, chatId, botInfo }</code></td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/telegram/test</td><td>Envoie un message de test.</td></tr>
+                </table>
+
+                <h3>Secrets &amp; remise à zéro</h3>
+                <table class="tbl">
+                    <tr><th>Méthode</th><th>Route</th><th>Description</th></tr>
+                    <tr><td><span class="m get">GET</span></td><td class="mono">/api/settings</td><td>Secrets <strong>masqués</strong> + présence + source (<code>dashboard</code>, <code>env</code> ou <code>none</code>).</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/settings</td><td><code>{ openaiApiKey, telegramBotToken, telegramChatId }</code> — champ vide = inchangé ; reconfigure Telegram si besoin.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/settings/reset</td><td><code>{ target: 'openai' | 'telegram' }</code> — retour au <code>.env</code>.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/settings/test-openai</td><td><code>{ valid, models }</code> ou <code>{ valid: false, error }</code>.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/reset-data</td><td>Efface leads, demandes, cas, liste d'attente, fiches, conversations et flux. Conserve configuration, base, personnalité et secrets.</td></tr>
+                    <tr><td><span class="m post">POST</span></td><td class="mono">/api/reset-api</td><td>Supprime les secrets saisis depuis le dashboard (retour au <code>.env</code>). Aucune donnée touchée.</td></tr>
+                </table>
+            </section>
+
+            <!-- ====================== SOCKET ====================== -->
+            <section id="socket">
+                <h2><span class="ico">⚡</span>Temps réel (Socket.io)</h2>
+                <span class="aud dev">Développeur</span>
+                <p class="lead">À la connexion, le serveur envoie l'état complet : <code>system_state</code>, <code>config_update</code>, <code>appconfig_update</code>, <code>init_crm</code>, <code>init_history</code>, <code>init_tv</code>, <code>status</code>, <code>qr_code</code> (s'il y en a un) et les quatre collections Mini Lead Center.</p>
+
+                <h3>Serveur → interfaces</h3>
+                <table class="tbl">
+                    <tr><th>Événement</th><th>Contenu</th><th>Quand</th></tr>
+                    <tr><td class="mono">status</td><td><code>INITIALIZING</code> · <code>SCAN_REQUIRED</code> · <code>CONNECTED</code> · <code>DISCONNECTED</code> · <code>LOCAL</code></td><td>Changement d'état de WhatsApp.</td></tr>
+                    <tr><td class="mono">qr_code</td><td>Image (data URL) ou <code>null</code></td><td>QR à scanner / effacé.</td></tr>
+                    <tr><td class="mono">system_state</td><td><code>{ isSleeping, sleepStart, sleepEnd, aiStopped, incidentNote, localMode, accountsMode, connectionStatus }</code></td><td>Tout changement d'état (sommeil, kill switch, incident, P6…).</td></tr>
+                    <tr><td class="mono">config_update</td><td>Configuration Mini Lead Center</td><td>Modification de la configuration ou de l'incident.</td></tr>
+                    <tr><td class="mono">appconfig_update</td><td>Réglages avancés</td><td>Modification des réglages.</td></tr>
+                    <tr><td class="mono">init_crm</td><td>Toutes les fiches</td><td>Suppression, fusion, remise à zéro.</td></tr>
+                    <tr><td class="mono">init_history</td><td>Toutes les conversations</td><td>Remise à zéro.</td></tr>
+                    <tr><td class="mono">init_tv</td><td>Flux d'activité</td><td>Vidage, remise à zéro.</td></tr>
+                    <tr><td class="mono">new_message</td><td><code>{ jid, from: 'client'|'me', by?: 'thomas'|'operateur', text, hasImage?, time, timestamp, id, analyse? }</code></td><td>Chaque message reçu ou envoyé.</td></tr>
+                    <tr><td class="mono">crm_update</td><td><code>{ jid, data }</code></td><td>Fiche modifiée.</td></tr>
+                    <tr><td class="mono">ai_status</td><td><code>{ jid, active }</code></td><td>Thomas coupé ou rallumé pour un contact.</td></tr>
+                    <tr><td class="mono">thomas_analysis</td><td><code>{ jid, analyse, profile, memo, at }</code></td><td>Après chaque réflexion de Thomas, même silencieuse.</td></tr>
+                    <tr><td class="mono">agent_feed</td><td><code>{ time, text }</code></td><td>Nouvelle ligne du flux d'activité.</td></tr>
+                    <tr><td class="mono">leads_update<br>requests_update<br>cases_update</td><td>Liste complète</td><td>Changement de la collection.</td></tr>
+                    <tr><td class="mono">waitlist_update</td><td><code>{ list, byCity }</code></td><td>Changement de la liste d'attente.</td></tr>
+                    <tr><td class="mono">conversation_deleted</td><td><code>jid</code></td><td>Conversation supprimée ou fusionnée avec une autre.</td></tr>
+                    <tr><td class="mono">manual_reply_error</td><td><code>{ jid, error }</code></td><td>Réponse manuelle impossible (mode local, WhatsApp déconnecté) — au seul émetteur.</td></tr>
+                </table>
+
+                <h3>Interfaces → serveur</h3>
+                <table class="tbl">
+                    <tr><th>Événement</th><th>Données</th><th>Effet</th></tr>
+                    <tr><td class="mono">toggle_setting</td><td><code>{ setting: 'aiStopped' | 'isSleeping' | 'escaladeEnabled' | 'relancesEnabled', value }</code></td><td>Kill switch ou mode sommeil ; notifie Telegram et diffuse <code>system_state</code>.</td></tr>
+                    <tr><td class="mono">manual_reply</td><td><code>{ jid, text }</code></td><td>Envoie le texte sur WhatsApp (<code>by: 'operateur'</code>) et coupe Thomas pour ce contact.</td></tr>
+                    <tr><td class="mono">toggle_ai</td><td><code>{ jid, active }</code></td><td>Coupe ou rallume Thomas pour ce contact.</td></tr>
+                    <tr><td class="mono">check_ai_status</td><td><code>jid</code></td><td>Renvoie <code>ai_status</code> au demandeur.</td></tr>
+                    <tr><td class="mono">delete_conversation</td><td><code>jid</code></td><td>Supprime l'historique seulement (ni la fiche, ni les données Mini Lead Center).</td></tr>
+                    <tr><td class="mono">relaunch_ai</td><td><code>jid</code></td><td>Rallume Thomas pour ce contact et le fait répondre au dernier message de la personne, avec une note du superviseur. Sans frappe simulée.</td></tr>
+                </table>
+            </section>
+
+            <!-- ====================== DONNÉES ====================== -->
+            <section id="stockage">
+                <h2><span class="ico">🗂️</span>Données &amp; fichiers</h2>
+                <span class="aud dev">Développeur</span>
+                <p class="lead">Tout est persisté en JSON dans <code>data/</code>, avec des écritures atomiques (fichier temporaire puis renommage) pour éviter la corruption.</p>
+                <table class="tbl">
+                    <tr><th>Fichier</th><th>Contenu</th></tr>
+                    <tr><td class="mono">business_config.json</td><td>Configuration Mini Lead Center (marque, agent, villes, liens, numéro, incident).</td></tr>
+                    <tr><td class="mono">app_config.json</td><td>Réglages avancés.</td></tr>
+                    <tr><td class="mono">settings.json</td><td>Secrets saisis depuis le dashboard (créé à la première sauvegarde). <strong>Sensible.</strong></td></tr>
+                    <tr><td class="mono">prompt.txt</td><td>Personnalité de Thomas.</td></tr>
+                    <tr><td class="mono">knowledge/leadcenter.md</td><td>Base de connaissances.</td></tr>
+                    <tr><td class="mono">mock_accounts.json</td><td>Comptes fictifs P6.</td></tr>
+                    <tr><td class="mono">crm.json</td><td>Fiches contacts (indexées par JID).</td></tr>
+                    <tr><td class="mono">history.json</td><td>Conversations (50 derniers messages par contact).</td></tr>
+                    <tr><td class="mono">tv_history.json</td><td>Flux d'activité (50 dernières entrées).</td></tr>
+                    <tr><td class="mono">leads_pro.json</td><td>Leads (objet indexé par JID).</td></tr>
+                    <tr><td class="mono">client_requests.json</td><td>Demandes entrantes.</td></tr>
+                    <tr><td class="mono">support_cases.json</td><td>Cas support.</td></tr>
+                    <tr><td class="mono">waitlist.json</td><td>Liste d'attente.</td></tr>
+                    <tr><td class="mono">kill_switch_config.json</td><td><code>{ aiStopped }</code></td></tr>
+                    <tr><td class="mono">sleep_config.json</td><td><code>{ enabled, start, end }</code></td></tr>
+                    <tr><td class="mono">jid_aliases.json</td><td>Correspondances entre identifiants WhatsApp d'un même contact.</td></tr>
+                    <tr><td class="mono">api_usage.json</td><td>Jetons consommés et dernier palier d'alerte budget.</td></tr>
+                    <tr><td class="mono">auth_info/</td><td>Session WhatsApp. <strong>Sensible, à ne jamais partager.</strong></td></tr>
+                </table>
+
+                <h3>Formats des enregistrements</h3>
+                <pre><span class="cmt">// crm.json — une fiche contact</span>
+<span class="str">"33612345678@s.whatsapp.net"</span>: {
+  <span class="key">"status"</span>: "open", <span class="key">"priority"</span>: "normal", <span class="key">"notes"</span>: "", <span class="key">"aiEnabled"</span>: true,
+  <span class="key">"firstSeenAt"</span>: 1764150000000, <span class="key">"lastSeenAt"</span>: 1764153600000, <span class="key">"lastRawJid"</span>: "…",
+  <span class="key">"source"</span>: "PRO", <span class="key">"name"</span>: "Léa",
+  <span class="key">"profile"</span>: { <span class="key">"role"</span>: "futur_prestataire", <span class="key">"a_un_compte"</span>: "non", <span class="key">"prenom"</span>: "Léa", <span class="key">"ville"</span>: "Lyon",
+               <span class="key">"services"</span>: ["Bureau réglable électrique"], <span class="key">"statut"</span>: "particulier", <span class="key">"langue"</span>: "fr" },
+  <span class="key">"memo"</span>: "Cherche un bureau réglable 140 cm à Lyon, intéressée, lien de commande envoyé."
+}
+
+<span class="cmt">// history.json — un message</span>
+{ <span class="key">"from"</span>: "me", <span class="key">"by"</span>: "thomas", <span class="key">"text"</span>: "…", <span class="key">"time"</span>: "14:02:11", <span class="key">"timestamp"</span>: 1764151331000, <span class="key">"id"</span>: "…", <span class="key">"analyse"</span>: "…" }
+
+<span class="cmt">// leads_pro.json — un lead</span>
+{ <span class="key">"jid"</span>: "…", <span class="key">"phone"</span>: "+33612345678", <span class="key">"source"</span>: "PRO", <span class="key">"role"</span>: "futur_prestataire",
+  <span class="key">"prenom"</span>: "Léa", <span class="key">"ville"</span>: "Lyon", <span class="key">"statut"</span>: "particulier", <span class="key">"services"</span>: ["Bureau réglable électrique"],
+  <span class="key">"stage"</span>: "lien_envoye",
+  <span class="key">"stageHistory"</span>: [{ <span class="key">"stage"</span>: "decouverte", <span class="key">"at"</span>: 1764150000000, <span class="key">"by"</span>: "thomas" }, …],
+  <span class="key">"objections"</span>: [{ <span class="key">"text"</span>: "attend une promotion", <span class="key">"at"</span>: 1764150100000 }],
+  <span class="key">"createdAt"</span>: 1764150000000, <span class="key">"updatedAt"</span>: 1764150200000 }
+
+<span class="cmt">// client_requests.json · support_cases.json · waitlist.json</span>
+{ <span class="key">"id"</span>: "D…", <span class="key">"jid"</span>: "…", <span class="key">"phone"</span>: "…", <span class="key">"service"</span>: "Bureau réglable électrique", <span class="key">"ville"</span>: "Lyon",
+  <span class="key">"zone"</span>: "ouverte", <span class="key">"urgence"</span>: "immediate", <span class="key">"canal"</span>: "express", <span class="key">"createdAt"</span>: …, <span class="key">"updatedAt"</span>: … }
+{ <span class="key">"id"</span>: "C…", <span class="key">"jid"</span>: "…", <span class="key">"phone"</span>: "…", <span class="key">"categorie"</span>: "reclamation", <span class="key">"resume"</span>: "Colis arrivé abîmé", <span class="key">"gravite"</span>: "normale",
+  <span class="key">"status"</span>: "ouvert", <span class="key">"createdAt"</span>: …, <span class="key">"updatedAt"</span>: … }
+{ <span class="key">"id"</span>: "W…", <span class="key">"jid"</span>: "…", <span class="key">"phone"</span>: "…", <span class="key">"ville"</span>: "Bordeaux", <span class="key">"role"</span>: "client", <span class="key">"service"</span>: "Bureau réglable électrique",
+  <span class="key">"createdAt"</span>: …, <span class="key">"updatedAt"</span>: … }</pre>
+                <p>L'auteur d'une étape (<code>by</code>) vaut <code>thomas</code>, <code>equipe (dashboard)</code> ou <code>equipe (Telegram)</code>.</p>
+            </section>
+
+            <!-- ====================== JOURNAUX ====================== -->
+            <section id="logs">
+                <h2><span class="ico">📜</span>Journaux</h2>
+                <span class="aud dev">Développeur</span>
+                <p class="lead">Journalisation par <strong>Winston</strong> (<code>logger.js</code>) : affichage en console et fichiers tournants dans <code>logs/</code>.</p>
+                <table class="tbl">
+                    <tr><th>Sortie</th><th>Contenu</th><th>Niveau</th><th>Rétention</th></tr>
+                    <tr><td><strong>Console</strong></td><td>Affichage en direct, colorisé (<code>HH:mm:ss</code>).</td><td class="mono">info</td><td>—</td></tr>
+                    <tr><td class="mono">logs/connection-AAAA-MM-JJ.log</td><td>Journal principal (JSON).</td><td class="mono">info</td><td>14 jours</td></tr>
+                    <tr><td class="mono">logs/error-AAAA-MM-JJ.log</td><td>Erreurs uniquement.</td><td class="mono">error</td><td>30 jours</td></tr>
+                    <tr><td class="mono">logs/combined-AAAA-MM-JJ.log</td><td>Tous les journaux.</td><td class="mono">info</td><td>7 jours</td></tr>
+                </table>
+                <p>Repères utiles dans les journaux : <code>[THOMAS]</code> (rôle compris, données enregistrées, silence), <code>[ENTRÉE]</code> (référence d'arrivée), <code>[SILENCE]</code> / <code>[ANTI-SILENCE]</code>, <code>[ENVOI]</code>, <code>[RELANCE]</code>, <code>[COMPTES]</code> (P6), <code>[LOCAL]</code>, <code>[TELEGRAM]</code>, <code>[LIFECYCLE]</code> (connexion WhatsApp).</p>
+                <pre><span class="cmt"># Exemple de ligne console</span>
+14:02:11 [info]: 🧠 [THOMAS] 33612345678@s.whatsapp.net → rôle futur_prestataire | compte non | enregistré : leads</pre>
+                <div class="note tip"><b>💡 Où regarder ?</b> D'abord <code>logs/error-*.log</code> pour les erreurs ; puis l'analyse de Thomas dans la console pour comprendre une réponse.</div>
+            </section>
+
+            <!-- ====================== SÉCURITÉ ====================== -->
+            <section id="securite">
+                <h2><span class="ico">🛡️</span>Sécurité &amp; remise à zéro</h2>
+                <span class="aud dev">Développeur</span><span class="aud team">Équipe</span>
+                <div class="note danger"><b>🔐 Accès protégé</b> La console, VuePro, la documentation, l'API et le temps réel exigent une <strong>session</strong>, ouverte sur la page <code>/connexion</code> avec le code d'accès et un captcha local.
+                    Le code se change avec <code>npm run code</code> (seule son empreinte est gardée dans <code>data/access.json</code>) ; le changer ferme les sessions ouvertes.
+                    La session se ferme avec le navigateur, avec le bouton « Quitter », après <strong>1 h sans action</strong>, au bout de 12 h ou au redémarrage du serveur.
+                    Après <strong>5 codes incorrects</strong>, la connexion est bloquée 15 min (puis 30, 60…) ; redémarrer le serveur lève le blocage.
+                    Les pages sont marquées « noindex », les outils de scan connus et les recherches de failles sont rejetés.
+                    Par défaut, le serveur n'écoute que sur la machine elle-même (<code>127.0.0.1</code>). Avant de l'ouvrir au réseau (<code>HOST=0.0.0.0</code>) ou à Internet, mettez-le derrière <strong>HTTPS</strong> (avec <code>TRUST_PROXY=1</code> si un serveur frontal fait le relais), sinon le code circule en clair.</div>
+                <ul>
+                    <li><strong>Secrets</strong> : <code>.env</code>, <code>data/settings.json</code> et <code>data/auth_info/</code> ne se partagent jamais. Le serveur ne renvoie les secrets que masqués. En cas de fuite, régénérez les clés.</li>
+                    <li><strong>Données personnelles</strong> : <code>crm.json</code>, <code>history.json</code> et les fichiers Mini Lead Center contiennent des numéros de téléphone et des conversations. Une demande d'effacement se traite avec <code>DELETE /api/crm/:jid</code> (tout ce qui concerne le contact).</li>
+                    <li><strong>Paiements</strong> : Thomas ne demande ni ne reçoit de coordonnées bancaires ; tout paiement passe par le lien de commande.</li>
+                    <li><strong>P6</strong> : uniquement des comptes fictifs, uniquement en local.</li>
+                </ul>
+
+                <h3>Les deux remises à zéro</h3>
+                <div class="grid g2">
+                    <div class="card"><div class="ic">🗑️</div><h4>RESET DATA</h4><p><code>POST /api/reset-data</code> — efface prospects, demandes, cas, liste d'attente, fiches, conversations et flux d'activité. <strong>Conserve</strong> configuration, base de connaissances, personnalité et clés.</p></div>
+                    <div class="card"><div class="ic">🔑</div><h4>RESET API</h4><p><code>POST /api/reset-api</code> — supprime la clé OpenAI et les identifiants Telegram saisis depuis le dashboard (retour au <code>.env</code>). <strong>Aucune donnée</strong> n'est touchée.</p></div>
+                </div>
+                <div class="note warn"><b>⚠️ Irréversible</b> Ces deux actions sont indépendantes et définitives.</div>
+            </section>
+
+            <!-- ====================== GLOSSAIRE ====================== -->
+            <section id="glossaire">
+                <h2><span class="ico">🔤</span>Glossaire</h2>
+                <table class="tbl">
+                    <tr><th>Terme</th><th>Définition</th></tr>
+                    <tr><td><strong>Thomas</strong></td><td>L'agent IA de vente de Mini Lead Center (prénom configurable : <code>agentName</code>).</td></tr>
+                    <tr><td><strong>Lien de commande</strong></td><td>La page où le lead finalise sa commande (configuration <code>links.express</code>).</td></tr>
+                    <tr><td><strong>Lien catalogue</strong></td><td>La page qui présente les produits (configuration <code>links.betaPro</code>).</td></tr>
+                    <tr><td><strong>Infos clés</strong></td><td>Marque, zones de livraison et liens, issus de la configuration et injectés dans le prompt.</td></tr>
+                    <tr><td><strong>Base de connaissances</strong></td><td><code>data/knowledge/leadcenter.md</code>, seule source de vérité de Thomas.</td></tr>
+                    <tr><td><strong>Personnalité</strong></td><td><code>data/prompt.txt</code> : ton et style de Thomas.</td></tr>
+                    <tr><td><strong>Analyse</strong></td><td>Raisonnement interne de Thomas, visible par l'équipe, jamais envoyé.</td></tr>
+                    <tr><td><strong>Fiche contact / mémo</strong></td><td>Ce que Thomas sait d'une personne, relu à chaque message.</td></tr>
+                    <tr><td><strong>Lead / entonnoir</strong></td><td>Un prospect de publicité et son étape, de « Nouveau lead » à « Client gagné ».</td></tr>
+                    <tr><td><strong>Cas support</strong></td><td>Problème rencontré par une personne, enregistré localement ; envoyé en ticket seulement si un humain doit agir.</td></tr>
+                    <tr><td><strong>Liste d'attente</strong></td><td>Personnes hors zone de livraison.</td></tr>
+                    <tr><td><strong>Référence d'arrivée</strong></td><td>« réf PRO / EXPRESS / APP-CLIENT / APP-PRO » des liens wa.me.</td></tr>
+                    <tr><td><strong>JID</strong></td><td>Identifiant WhatsApp d'un contact (ex. <code>33612345678@s.whatsapp.net</code>). Un « LID » est un identifiant alternatif, fusionné par le serveur.</td></tr>
+                    <tr><td><strong>send_response</strong></td><td>La fonction structurée que le modèle doit appeler à chaque tour.</td></tr>
+                    <tr><td><strong>Kill switch</strong></td><td>Coupure de Thomas pour tout le monde.</td></tr>
+                    <tr><td><strong>Mode sommeil</strong></td><td>Plage horaire de déconnexion de WhatsApp.</td></tr>
+                    <tr><td><strong>Mode local</strong></td><td>Serveur sans WhatsApp ni Telegram (<code>npm run local</code>).</td></tr>
+                    <tr><td><strong>P6 / mock</strong></td><td>Accès aux comptes clients, aujourd'hui limité à des comptes fictifs en local.</td></tr>
+                    <tr><td><strong>Simulateur</strong></td><td>Teste Thomas avec le vrai modèle sans rien enregistrer ni envoyer.</td></tr>
+                    <tr><td><strong>Collecteur</strong></td><td>Regroupement des messages rapprochés d'une personne avant de répondre.</td></tr>
+                    <tr><td><strong>Baileys</strong></td><td>Bibliothèque de connexion à WhatsApp (non officielle).</td></tr>
+                </table>
+            </section>
+
+            <!-- ====================== FAQ ====================== -->
+            <section id="faq">
+                <h2><span class="ico">❓</span>Dépannage / FAQ</h2>
+
+                <h3>Thomas ne répond pas</h3>
+                <ul>
+                    <li>Statut <code>LOCAL</code> : c'est normal, le mode local n'envoie rien. Utilisez le simulateur ou la conversation locale.</li>
+                    <li>Statut autre que <code>CONNECTED</code> en production : VuePro → Connexion WhatsApp → « Tester la connexion ».</li>
+                    <li>Kill switch activé, plage de sommeil en cours, ou Thomas coupé pour ce contact (bouton « STOP THOMAS » de la console) ?</li>
+                    <li>Clé OpenAI valide ? (<code>POST /api/settings/test-openai</code>) — puis <code>logs/error-*.log</code>.</li>
+                    <li>Thomas a peut-être choisi le silence (simple « ok ») : voir son analyse dans la console.</li>
+                </ul>
+
+                <h3>Thomas a répondu quelque chose d'inexact</h3>
+                <ol>
+                    <li>Lire son analyse : sur quoi s'est-il appuyé ?</li>
+                    <li>Corriger ou compléter la base de connaissances (fait confirmé par l'équipe).</li>
+                    <li>Rejouer la situation dans le simulateur, puis l'ajouter aux scénarios.</li>
+                </ol>
+
+                <h3>J'ai modifié <code>leadcenter.md</code> mais Thomas l'ignore</h3>
+                <p>Une modification directe du fichier n'est lue qu'au démarrage : redémarrez le serveur ou enregistrez la base depuis le dashboard.</p>
+
+                <h3>Le simulateur renvoie une erreur</h3>
+                <p>400 : message vide ou aucune clé OpenAI configurée. 502 : le modèle n'a pas pu répondre (détail dans le message d'erreur et les journaux).</p>
+
+                <h3>Les liens wa.me ne s'affichent pas</h3>
+                <p>Renseignez le numéro WhatsApp de Thomas (<code>whatsappNumber</code>) dans la configuration.</p>
+
+                <h3>Le mode « mock » ne s'active pas</h3>
+                <p>Le serveur n'est pas en mode local : le mode effectif reste <code>off</code> (vérifiez <code>GET /api/meta</code> et les journaux <code>[COMPTES]</code>). Relancez avec <code>npm run local</code>.</p>
+
+                <h3>Les notifications Telegram n'arrivent pas</h3>
+                <ul>
+                    <li>Telegram est désactivé en mode local.</li>
+                    <li>Vérifiez le token et le Chat ID ; envoyez d'abord un message au bot depuis Telegram ; puis <code>POST /api/telegram/test</code>.</li>
+                    <li>Les commandes ne répondent que dans la conversation dont le Chat ID est configuré.</li>
+                </ul>
+
+                <h3>Une personne veut parler à quelqu'un de l'équipe</h3>
+                <p>Thomas ne peut ni transférer ni promettre un rappel (décision produit). L'équipe voit la conversation dans la console et peut la reprendre à la main à tout moment.</p>
+
+                <footer>
+                    🧲 <strong>Mini Lead Center · Thomas</strong> — documentation d'équipe, rédigée à partir du code · décembre 2026
+                </footer>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ============================== SCRIPTS ==============================
+         JS minimal et autonome :
+          1) Scrollspy : surligne dans le sommaire la section visible.
+          2) Fermeture du sommaire mobile au clic d'un lien.
+          3) Boutons « Copier » sur les blocs de code.
+          4) Bouton d'ouverture du sommaire sur mobile.
+    -->
+    <script src="session.js"></script>
+    <script>
+        // --- 1. Scrollspy ---
+        const links = [...document.querySelectorAll('.sb-link')];
+        const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+        const spy = () => {
+            const y = window.scrollY + 120;
+            let current = sections[0];
+            for (const s of sections) { if (s.getBoundingClientRect().top + window.scrollY <= y) current = s; }
+            if (!current) return;
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+        };
+        window.addEventListener('scroll', spy, { passive: true });
+        window.addEventListener('load', spy);
+
+
+
+        // --- 3. Boutons copier sur les <pre> ---
+        document.querySelectorAll('pre').forEach(pre => {
+            const btn = document.createElement('button');
+            btn.className = 'copy'; btn.textContent = 'Copier';
+            btn.addEventListener('click', () => {
+                const text = pre.innerText.replace(/Copier\s*$/, '').replace(/Copié ✓\s*$/, '');
+                if (!navigator.clipboard) return;
+                navigator.clipboard.writeText(text).then(() => {
+                    btn.textContent = 'Copié ✓';
+                    setTimeout(() => btn.textContent = 'Copier', 1500);
+                }).catch(() => {});
+            });
+            pre.appendChild(btn);
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const toggle = document.getElementById('burger');
+        const scrim = document.getElementById('guide-scrim');
+        const narrow = window.matchMedia('(max-width: 980px)');
+        function showContents(open) {
+            sidebar.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? '✕ Fermer' : '☰ Sommaire';
+            scrim.hidden = !open;
+            document.getElementById('guide-main').inert = open;
+        }
+        toggle.addEventListener('click', () => showContents(!sidebar.classList.contains('open')));
+        scrim.addEventListener('click', () => { showContents(false); toggle.focus(); });
+        narrow.addEventListener('change', () => showContents(false));
+        links.forEach(link => link.addEventListener('click', () => {
+            if (!sidebar.classList.contains('open')) return;
+            showContents(false);
+            const section = document.querySelector(link.hash);
+            section.tabIndex = -1;
+            section.focus({ preventScroll: true });
+        }));
+        window.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+                showContents(false);
+                toggle.focus();
+            }
+        });
+    </script>
+</body>
+
+</html>

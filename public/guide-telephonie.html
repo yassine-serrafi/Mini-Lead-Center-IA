@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Guide de mise en route — Téléphonie IA · Mini Lead Center</title>
+<style>
+    :root {
+        --brand: #ff6b35; --brand-soft: #fff0e9; --brand-dark: #d94e1f;
+        --ink: #1c1f26; --text: #2b3038; --text-soft: #5b6570; --text-faint: #8b95a1;
+        --bg: #f6f7f9; --surface: #ffffff; --border: #e4e8ee; --border-strong: #cfd6df;
+        --green: #16a34a; --green-soft: #e9f9ef; --red: #dc2626; --red-soft: #fdecec;
+        --amber: #d97706; --amber-soft: #fdf3e3; --blue: #2563eb; --blue-soft: #e8effd;
+        --radius: 14px; --shadow: 0 2px 10px rgba(20, 25, 35, .07);
+        --shadow-lg: 0 12px 40px rgba(20, 25, 35, .14);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg); color: var(--text); line-height: 1.6; font-size: 15px;
+    }
+    /* ---------- En-tête ---------- */
+    header {
+        background: linear-gradient(135deg, #1c1f26 0%, #2b3038 55%, #3d2c22 100%);
+        color: #fff; padding: 56px 24px 48px; text-align: center; position: relative; overflow: hidden;
+    }
+    header::after {
+        content: ""; position: absolute; inset: auto -10% -55% -10%; height: 220px;
+        background: radial-gradient(ellipse at center, rgba(255, 107, 53, .35), transparent 65%);
+    }
+    header .kicker {
+        display: inline-block; background: rgba(255, 107, 53, .18); border: 1px solid rgba(255, 107, 53, .45);
+        color: #93c5fd; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+        padding: 6px 14px; border-radius: 99px; margin-bottom: 18px;
+    }
+    header h1 { font-size: clamp(26px, 4.5vw, 40px); font-weight: 800; letter-spacing: -1px; }
+    header h1 em { color: var(--brand); font-style: normal; }
+    header p { color: #b9c2cd; max-width: 640px; margin: 14px auto 0; font-size: 16px; }
+    header .meta { margin-top: 22px; font-size: 13px; color: #8b95a1; position: relative; z-index: 1; }
+    /* ---------- Mise en page ---------- */
+    .layout { max-width: 1160px; margin: 0 auto; padding: 36px 24px 80px; display: grid; grid-template-columns: 250px 1fr; gap: 36px; align-items: start; }
+    nav.toc {
+        position: sticky; top: 24px; background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    nav.toc .toc-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text-faint); margin-bottom: 10px; }
+    nav.toc a {
+        display: block; padding: 7px 10px; border-radius: 8px; color: var(--text-soft);
+        text-decoration: none; font-size: 13.5px; border-left: 2px solid transparent;
+    }
+    nav.toc a:hover { background: var(--brand-soft); color: var(--brand-dark); }
+    nav.toc a b { color: var(--brand); margin-right: 6px; font-variant-numeric: tabular-nums; }
+    /* ---------- Étapes ---------- */
+    .step {
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        box-shadow: var(--shadow); margin-bottom: 28px; overflow: hidden;
+    }
+    .step-head { display: flex; gap: 16px; align-items: center; padding: 22px 26px 0; }
+    .step-num {
+        flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+        background: var(--brand-soft); color: var(--brand-dark); font-weight: 800; font-size: 19px;
+        border: 1.5px solid #ffd4bd;
+    }
+    .step-head h2 { font-size: 20px; font-weight: 750; letter-spacing: -.4px; color: var(--ink); }
+    .step-head .goal { font-size: 13px; color: var(--text-soft); margin-top: 2px; }
+    .step-body { padding: 16px 26px 24px; }
+    .step-body h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+    .step-body p, .step-body li { color: var(--text); }
+    .step-body ul, .step-body ol { padding-left: 22px; margin: 8px 0; }
+    .step-body li { margin: 5px 0; }
+    .step-body a { color: var(--blue); }
+    kbd {
+        background: var(--bg); border: 1px solid var(--border-strong); border-bottom-width: 2px;
+        border-radius: 6px; padding: 1px 7px; font-size: 12.5px; font-family: inherit; font-weight: 600;
+    }
+    code, .code {
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px;
+        background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px;
+    }
+    .code-block {
+        display: block; padding: 13px 16px; margin: 10px 0; border-radius: 10px; overflow-x: auto;
+        background: #1c1f26; color: #ffd9c7; border: none; white-space: pre; line-height: 1.55;
+    }
+    .code-block .cmt { color: #6b7684; }
+    /* ---------- Encadrés ---------- */
+    .note { border-radius: 10px; padding: 13px 16px; margin: 14px 0; font-size: 14px; border: 1px solid; }
+    .note.info { background: var(--blue-soft); border-color: #c2d6f8; }
+    .note.warn { background: var(--amber-soft); border-color: #f0dcb4; }
+    .note.ok { background: var(--green-soft); border-color: #bfe8cd; }
+    .note.danger { background: var(--red-soft); border-color: #f3c1c1; }
+    .note b { color: var(--ink); }
+    /* ---------- Tableaux ---------- */
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-faint); padding: 9px 12px; border-bottom: 2px solid var(--border); }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    /* ---------- Checklist ---------- */
+    .check { list-style: none; padding: 0; }
+    .check li { padding: 7px 0 7px 32px; position: relative; }
+    .check li::before {
+        content: "✓"; position: absolute; left: 0; top: 7px; width: 22px; height: 22px;
+        background: var(--green-soft); color: var(--green); border-radius: 7px;
+        display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    }
+    /* ---------- Pipeline ---------- */
+    .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+    .pipe-node {
+        background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px;
+        padding: 9px 14px; font-size: 13px; font-weight: 650; text-align: center;
+    }
+    .pipe-node.hot { background: var(--brand-soft); border-color: #ffd4bd; color: var(--brand-dark); }
+    .pipe-arrow { color: var(--text-faint); font-weight: 700; }
+    /* ---------- Divers ---------- */
+    .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mini-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .mini-card h4 { font-size: 14.5px; margin-bottom: 6px; color: var(--ink); }
+    .mini-card p, .mini-card li { font-size: 13.5px; }
+    footer { text-align: center; color: var(--text-faint); font-size: 12.5px; padding: 30px 20px 46px; }
+    @media (max-width: 940px) {
+        .layout { grid-template-columns: 1fr; }
+        nav.toc { position: static; }
+        .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+        nav.toc, header .meta { display: none; }
+        .layout { grid-template-columns: 1fr; }
+        .step { box-shadow: none; break-inside: avoid; }
+    }
+</style>
+<link rel="icon" href="workspace-mark.svg">
+<link rel="stylesheet" href="workspace-guides.css">
+</head>
+<body class="phone-guide">
+
+<div class="guide-topbar">
+    <a href="vuepro.html#tel-dashboard" class="guide-brand"><img src="workspace-mark.svg" width="34" height="34" alt=""> Mini Lead Center</a>
+    <a href="documentation.html" class="guide-button secondary">Documentation</a>
+</div>
+
+<header>
+    <span class="kicker">Mini Lead Center · Téléphonie IA</span>
+    <h1>Configurer la téléphonie IA</h1>
+    <p>De la création des clés API jusqu'au premier vrai appel et à la première campagne — sans Docker, sans ligne de commande, tout se règle depuis VuePro.</p>
+    <div class="meta">Durée totale estimée : 30 à 45 minutes · Prérequis : un navigateur et votre accès VuePro</div>
+</header>
+
+<div class="layout">
+
+    <details class="toc" open>
+        <summary class="toc-title">Sommaire</summary>
+        <nav aria-label="Sommaire du guide">
+            <a href="#vue"><b>0</b> Vue d'ensemble</a>
+            <a href="#deepgram"><b>1</b> Clé Inworld (voix + écoute)</a>
+            <a href="#inworld"><b>2</b> Choisir la voix de Thomas</a>
+            <a href="#test"><b>3</b> Test vocal navigateur</a>
+            <a href="#fournisseur"><b>4</b> Choisir Twilio ou Telnyx</a>
+            <a href="#twilio"><b>5A</b> Configurer Twilio</a>
+            <a href="#telnyx"><b>5B</b> Configurer Telnyx</a>
+            <a href="#url"><b>6</b> URL publique (webhooks)</a>
+            <a href="#premier"><b>7</b> Premier vrai appel</a>
+            <a href="#campagne"><b>8</b> Première campagne</a>
+            <a href="#couts"><b>9</b> Coûts & budgets</a>
+            <a href="#diagnostic"><b>9A</b> Diagnostic & tests</a>
+            <a href="#depannage"><b>10</b> Dépannage</a>
+        </nav>
+    </details>
+
+    <main>
+
+        <!-- ============ 0. VUE D'ENSEMBLE ============ -->
+        <section class="step" id="vue">
+            <div class="step-head"><div class="step-num">0</div>
+                <div><h2>Vue d'ensemble</h2><div class="goal">Comprendre la chaîne avant de brancher quoi que ce soit.</div></div>
+            </div>
+            <div class="step-body">
+                <p>Quand quelqu'un appelle votre numéro (ou quand Thomas appelle), voici le trajet de la voix :</p>
+                <div class="pipeline">
+                    <span class="pipe-node">📞 Téléphone</span><span class="pipe-arrow">⇄</span>
+                    <span class="pipe-node">Twilio / Telnyx</span><span class="pipe-arrow">⇄</span>
+                    <span class="pipe-node hot">Inworld<br><small>écoute (STT-1)</small></span><span class="pipe-arrow">→</span>
+                    <span class="pipe-node hot">Thomas<br><small>cerveau + mémoire</small></span><span class="pipe-arrow">→</span>
+                    <span class="pipe-node hot">Inworld<br><small>voix (TTS-2 Flash)</small></span>
+                </div>
+                <ul>
+                    <li><b>Thomas reste l'unique cerveau</b> : il connaît vos services Mini Lead Center, reconnaît les contacts qu'il a déjà sur WhatsApp, et note tout ce qu'on lui dit.</li>
+                    <li><b>2 clés à obtenir</b> : Inworld (une seule clé pour écouter <i>et</i> parler), Twilio <i>ou</i> Telnyx (la ligne téléphonique).</li>
+                    <li><b>Ordre conseillé</b> : la clé Inworld d'abord → vous pouvez tester Thomas au micro <i>sans</i> ligne téléphonique, puis brancher le téléphone.</li>
+                </ul>
+                <div class="note info">💡 <b>Tout se configure dans VuePro</b>, rubrique <b>Téléphonie IA</b> de la barre latérale. Aucun fichier à éditer, aucune clé dans le code : les secrets sont stockés sur le disque du serveur et affichés masqués.</div>
+            </div>
+        </section>
+
+        <!-- ============ 1. INWORLD (VOIX + ÉCOUTE) ============ -->
+        <section class="step" id="deepgram">
+            <div class="step-head"><div class="step-num">1</div>
+                <div><h2>Clé Inworld — la voix ET les oreilles de Thomas</h2><div class="goal">≈ 5 minutes · une seule clé pour la synthèse (TTS-2 Flash) et la reconnaissance (STT-1)</div></div>
+            </div>
+            <div class="step-body">
+                <ol>
+                    <li>Connectez-vous à <a href="https://platform.inworld.ai" target="_blank" rel="noopener">Inworld Portal</a>.</li>
+                    <li>Ouvrez <kbd>Manage</kbd> → <kbd>API Keys</kbd> → <kbd>Create API Key</kbd>, type <b>Standard</b>.</li>
+                    <li><b>Copiez la clé immédiatement</b> (la clé encodée base64 complète) : elle n'est affichée qu'une seule fois.</li>
+                    <li>Dans VuePro : <b>Téléphonie IA → Voix & écoute</b>, bloc <b>🎙️ Voix de Thomas</b> → collez la clé → <kbd>Enregistrer</kbd> → <kbd>Tester la connexion</kbd>.</li>
+                    <li>Dans le bloc <b>👂 Reconnaissance vocale</b> juste en dessous : le fournisseur <b>Inworld STT-1</b> est déjà sélectionné par défaut. <b>Laissez le champ « clé dédiée » vide</b> — la même clé sert à l'écoute et à la voix. Cliquez <kbd>Enregistrer</kbd> puis <kbd>Tester la connexion</kbd> : vous devez obtenir <span class="pill green">✅ Connecté</span>.</li>
+                </ol>
+                <div class="note info">ℹ️ <b>Pourquoi Inworld pour l'écoute ?</b> Le modèle STT-1 reconnaît le français en temps réel, est très rapide (~66 ms) et coûte 0,15 $ / heure (~0,0025 $ / minute, 400 minutes offertes par mois). Une seule clé, une seule console, une seule facture.</div>
+                <div class="note info">🔄 <b>Deepgram reste disponible en alternative.</b> Son intégration (Nova-3) est conservée mais <b>désactivée</b> : aucun appel n'est fait vers Deepgram tant qu'il n'est pas sélectionné. Pour l'utiliser, ouvrez le bloc 👂 Reconnaissance vocale, choisissez « Deepgram Nova-3 (alternatif) », collez une clé créée sur <a href="https://console.deepgram.com" target="_blank" rel="noopener">console.deepgram.com</a> (permission <i>Member</i>) et enregistrez. Vous pouvez revenir à Inworld STT-1 à tout moment.</div>
+            </div>
+        </section>
+
+        <!-- ============ 2. VOIX DE THOMAS ============ -->
+        <section class="step" id="inworld">
+            <div class="step-head"><div class="step-num">2</div>
+                <div><h2>Choisir la voix de Thomas</h2><div class="goal">≈ 5 minutes · voix naturelle et rapide (TTS-2 Flash)</div></div>
+            </div>
+            <div class="step-body">
+                <ol>
+                    <li>Toujours dans <b>Téléphonie IA → Voix & écoute</b>, cliquez <kbd>Charger les voix</kbd> : la liste des voix disponibles s'affiche.</li>
+                    <li>Écoutez-en plusieurs avec ▶️ puis <b>sélectionnez la voix de Thomas</b> (une voix française masculine chaleureuse fonctionne bien pour Mini Lead Center).</li>
+                    <li>Testez avec le champ <i>Échantillon</i> : tapez une phrase, écoutez, ajustez la <b>vitesse</b> si besoin.</li>
+                </ol>
+                <div class="note warn">⚠️ <b>Tarifs Inworld</b> : la voix (TTS-2 Flash) coûte ~15 $ par million de caractères (≈ 0,01 € par minute de parole) et l'écoute (STT-1) 0,15 $ / heure. Vous pouvez suivre la dépense en temps réel dans <b>Téléphonie IA → Coûts</b>.</div>
+            </div>
+        </section>
+
+        <!-- ============ 3. TEST NAVIGATEUR ============ -->
+        <section class="step" id="test">
+            <div class="step-head"><div class="step-num">3</div>
+                <div><h2>Test vocal dans le navigateur</h2><div class="goal">≈ 2 minutes · parlez à Thomas sans aucune ligne téléphonique</div></div>
+            </div>
+            <div class="step-body">
+                <p>Avant de dépenser un centime en téléphonie, vérifiez que la boucle <b>écoute → cerveau → voix</b> fonctionne :</p>
+                <ol>
+                    <li>Ouvrez <b>Téléphonie IA → Test vocal</b>.</li>
+                    <li>Autorisez le micro quand le navigateur le demande.</li>
+                    <li>Choisissez éventuellement un <b>profil simulé</b> (ex. « Prospect ») et un objectif — c'est le même réglage que pour une campagne.</li>
+                    <li><kbd>🎙️ Démarrer le test</kbd> → parlez naturellement. Thomas répond à voix haute, la transcription s'affiche en direct, et vous pouvez <b>le couper en parlant par-dessus lui</b>.</li>
+                </ol>
+                <ul class="check">
+                    <li>Thomas entend ce que vous dites (transcription correcte) ?</li>
+                    <li>Sa voix est celle choisie, à la bonne vitesse ?</li>
+                    <li>La latence affichée est raisonnable (souvent 1 à 2 s) ?</li>
+                </ul>
+                <div class="note ok">✅ Si ce test fonctionne, le plus important est en place. Il ne manque que la ligne téléphonique.</div>
+            </div>
+        </section>
+
+        <!-- ============ 4. CHOIX DU FOURNISSEUR ============ -->
+        <section class="step" id="fournisseur">
+            <div class="step-head"><div class="step-num">4</div>
+                <div><h2>Choisir Twilio ou Telnyx</h2><div class="goal">Un seul fournisseur suffit — les deux sont supportés nativement.</div></div>
+            </div>
+            <div class="step-body">
+                <table>
+                    <thead><tr><th></th><th>Twilio</th><th>Telnyx</th></tr></thead>
+                    <tbody>
+                        <tr><td><b>Prise en main</b></td><td>La plus simple, console très guidée</td><td>Un peu plus technique</td></tr>
+                        <tr><td><b>Numéro français</b></td><td>≈ 1 €/mois</td><td>≈ 1 €/mois</td></tr>
+                        <tr><td><b>Appel sortant FR</b></td><td>≈ 0,015–0,02 €/min</td><td>≈ 0,01–0,015 €/min</td></tr>
+                        <tr><td><b>Idéal si…</b></td><td>vous voulez le chemin le plus court</td><td>vous visez le coût le plus bas à volume</td></tr>
+                    </tbody>
+                </table>
+                <div class="note info">💡 Dans les deux cas, demandez un numéro avec les capacités <b>Voice</b> (voix). Le SMS n'est pas nécessaire pour la téléphonie IA.</div>
+                <p>Suivez ensuite <a href="#twilio">l'étape 5A (Twilio)</a> <b>ou</b> <a href="#telnyx">l'étape 5B (Telnyx)</a>, pas les deux.</p>
+            </div>
+        </section>
+
+        <!-- ============ 5A. TWILIO ============ -->
+        <section class="step" id="twilio">
+            <div class="step-head"><div class="step-num">5A</div>
+                <div><h2>Configurer Twilio</h2><div class="goal">≈ 10 minutes · numéro + identifiants + webhooks</div></div>
+            </div>
+            <div class="step-body">
+                <h3>1 · Acheter le numéro</h3>
+                <ol>
+                    <li>Sur <a href="https://console.twilio.com" target="_blank" rel="noopener">console.twilio.com</a> : <kbd>Phone Numbers</kbd> → <kbd>Buy a number</kbd> → pays <b>France</b>, capacité <b>Voice</b> → <kbd>Buy</kbd>.</li>
+                </ol>
+                <h3>2 · Récupérer les identifiants</h3>
+                <ol>
+                    <li>Sur la page d'accueil de la console : notez l'<b>Account SID</b> (commence par <code>AC…</code>) et l'<b>Auth Token</b>.</li>
+                </ol>
+                <h3>3 · Renseigner VuePro</h3>
+                <ol>
+                    <li><b>Téléphonie IA → Configuration</b> → fournisseur actif : <b>Twilio</b>.</li>
+                    <li>Collez <b>Account SID</b>, <b>Auth Token</b> et le <b>numéro</b> au format international (<code>+33…</code>) → <kbd>Enregistrer</kbd> → <kbd>Tester la connexion</kbd>.</li>
+                </ol>
+                <h3>4 · Brancher les webhooks (après l'étape 6)</h3>
+                <ol>
+                    <li>Dans VuePro, page <b>Tableau de bord</b> ou <b>Configuration</b> : copiez l'<b>URL de webhook voix</b> et l'<b>URL de statut</b> affichées.</li>
+                    <li>Console Twilio → <kbd>Phone Numbers</kbd> → votre numéro → section <b>Voice &amp; Fax</b> :
+                        <ul>
+                            <li><i>A call comes in</i> → <b>Webhook</b>, collez l'URL de webhook voix, méthode <kbd>HTTP POST</kbd>.</li>
+                            <li><i>Call status changes</i> → collez l'URL de statut.</li>
+                        </ul>
+                    </li>
+                    <li><kbd>Save</kbd>. C'est branché.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ 5B. TELNYX ============ -->
+        <section class="step" id="telnyx">
+            <div class="step-head"><div class="step-num">5B</div>
+                <div><h2>Configurer Telnyx</h2><div class="goal">≈ 12 minutes · numéro + application Call Control</div></div>
+            </div>
+            <div class="step-body">
+                <h3>1 · Acheter le numéro</h3>
+                <ol>
+                    <li>Sur <a href="https://portal.telnyx.com" target="_blank" rel="noopener">portal.telnyx.com</a> : <kbd>Numbers</kbd> → <kbd>Search & Buy</kbd> → France, capacité <b>Voice</b>.</li>
+                </ol>
+                <h3>2 · Créer la clé API</h3>
+                <ol>
+                    <li><kbd>API Keys</kbd> → <kbd>Create API Key</kbd> → copiez la <b>clé API v2</b> (commence par <code>KEY…</code>).</li>
+                </ol>
+                <h3>3 · Créer l'application Call Control</h3>
+                <ol>
+                    <li><kbd>Voice</kbd> → <kbd>Call Control Apps</kbd> → <kbd>Add New App</kbd>.</li>
+                    <li>Webhook URL : collez l'<b>URL de webhook voix</b> de VuePro (étape 6 requise d'abord) → <kbd>Save</kbd>.</li>
+                    <li>Associez votre numéro à cette application (<kbd>Numbers</kbd> → votre numéro → <i>Connection / App</i>).</li>
+                </ol>
+                <h3>4 · Renseigner VuePro</h3>
+                <ol>
+                    <li><b>Téléphonie IA → Configuration</b> → fournisseur actif : <b>Telnyx</b>.</li>
+                    <li>Collez la <b>clé API v2</b>, l'<b>ID de l'application Call Control</b> et le <b>numéro</b> (<code>+33…</code>) → <kbd>Enregistrer</kbd> → <kbd>Tester la connexion</kbd>.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ 6. URL PUBLIQUE ============ -->
+        <section class="step" id="url">
+            <div class="step-head"><div class="step-num">6</div>
+                <div><h2>L'URL publique pour les webhooks</h2><div class="goal">Le fournisseur doit pouvoir joindre votre serveur en HTTPS.</div></div>
+            </div>
+            <div class="step-body">
+                <p>Twilio/Telnyx appellent votre serveur quand le téléphone sonne. Si VuePro tourne sur une machine sans domaine public, deux options simples :</p>
+                <div class="two-col">
+                    <div class="mini-card">
+                        <h4>Option A — Tunnel de test (ngrok)</h4>
+                        <p>Pour essayer rapidement :</p>
+                        <span class="code code-block">ngrok http 3000</span>
+                        <p>Copiez l'URL <code>https://xxxx.ngrok-free.app</code> obtenue dans <b>Téléphonie IA → Configuration → URL publique</b>.</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>Option B — Domaine permanent</h4>
+                        <p>Pour la production : un nom de domaine pointant sur votre serveur avec HTTPS (reverse proxy ou Cloudflare Tunnel) :</p>
+                        <span class="code code-block">cloudflared tunnel --url http://localhost:3000</span>
+                    </div>
+                </div>
+                <div class="note warn">⚠️ L'URL publique doit être renseignée dans <b>Configuration → URL publique</b> <b>avant</b> de copier les URLs de webhooks chez le fournisseur : elles sont construites à partir d'elle et contiennent un secret de sécurité. Si vous changez d'URL publique, recopiez les webhooks chez le fournisseur.</div>
+                <div class="note info">🔒 <b>Sécurité</b>. Les URL de webhook contiennent un secret. VuePro vérifie la signature des webhooks Twilio et celle des webhooks Telnyx lorsqu’une clé publique Telnyx est configurée. Conservez ces URL avec les identifiants de votre installation.</div>
+            </div>
+        </section>
+
+        <!-- ============ 7. PREMIER APPEL ============ -->
+        <section class="step" id="premier">
+            <div class="step-head"><div class="step-num">7</div>
+                <div><h2>Premier vrai appel</h2><div class="goal">≈ 3 minutes · appelez votre propre mobile</div></div>
+            </div>
+            <div class="step-body">
+                <ol>
+                    <li><b>Téléphonie IA → Tableau de bord</b> : vérifiez que le moteur est <span class="pill green">activé</span> et que les trois voyants (fournisseur, voix, écoute) sont au vert.</li>
+                    <li><b>Téléphonie IA → Composer</b> : entrez <b>votre propre numéro de mobile</b>, confirmez → votre téléphone sonne.</li>
+                    <li>Décrochez et parlez à Thomas. Posez-lui une question sur Mini Lead Center : il répond avec ses connaissances habituelles.</li>
+                    <li>Raccrochez → ouvrez <b>Téléphonie IA → Historique</b> : transcription complète, résumé intelligent, durée et coût de l'appel.</li>
+                    <li>Testez aussi l'<b>appel entrant</b> : appelez votre numéro Twilio/Telnyx depuis un autre téléphone.</li>
+                </ol>
+                <ul class="check">
+                    <li>L'appel sortant sonne et Thomas parle dès le décroché ?</li>
+                    <li>L'appel entrant est pris en charge et transcrit ?</li>
+                    <li>Le résumé et le coût apparaissent dans l'historique ?</li>
+                    <li>Si Telegram est configuré : vous avez reçu la notification d'appel ?</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ 8. PREMIÈRE CAMPAGNE ============ -->
+        <section class="step" id="campagne">
+            <div class="step-head"><div class="step-num">8</div>
+                <div><h2>Première campagne d'appels</h2><div class="goal">≈ 10 minutes · en règle, avec consentement</div></div>
+            </div>
+            <div class="step-body">
+                <div class="note danger">🛑 <b>Règle d'or (légale et intégrée au logiciel)</b> : aucune campagne ne démarre sans consentement explicite des contacts. Les contacts importés avec « consentement = non » ou sans consentement sont automatiquement exclus, et toute personne qui dit « ne m'appelez plus » est ajoutée à la liste d'exclusion globale.</div>
+                <h3>1 · Préparer la liste</h3>
+                <ol>
+                    <li><b>Téléphonie IA → Listes de contacts</b> → <kbd>Nouvelle liste</kbd> (ex. « Leads Instagram bureau réglable »).</li>
+                    <li>Importez votre CSV/TXT : l'assistant détecte les colonnes, normalise les numéros, signale doublons et numéros invalides.</li>
+                    <li>Vérifiez la colonne <b>consentement</b> : seuls les « oui » seront appelés.</li>
+                </ol>
+                <h3>2 · Créer la campagne</h3>
+                <ol>
+                    <li><b>Campagnes</b> → <kbd>Nouvelle campagne</b> : nom, liste(s), <b>objectif</b> (ce que Thomas doit accomplir), instructions particulières.</li>
+                    <li>Réglez les <b>fenêtres horaires</b> (ex. 9 h–19 h, lun–ven), le rythme (appels/jour, simultanés) et le <b>budget maximum</b>.</li>
+                </ol>
+                <h3>3 · Vérifier avant lancement</h3>
+                <ol>
+                    <li>Ouvrez la campagne → <b>Préflight</b> : la check-list doit être entièrement verte (fournisseur OK, budget OK, contacts éligibles &gt; 0…).</li>
+                    <li><b>Appel test</b> : Thomas appelle <i>votre</i> numéro avec le script de la campagne. Ajustez l'objectif si le ton ne convient pas.</li>
+                    <li><kbd>Démarrer</kbd> (ou <kbd>Programmer</kbd> pour une date/heure).</li>
+                </ol>
+                <div class="note info">📱 <b>Pilotage depuis Telegram</b> : <code>/telstats</code> (activité), <code>/telcouts</code> (dépenses), <code>/telcampagnes</code> (état), <code>/telpause</code> (pause d'urgence d'une campagne), <code>/telstop</code> (arrêt). Les actions sensibles demandent une confirmation par bouton.</div>
+            </div>
+        </section>
+
+        <!-- ============ 9. COÛTS ============ -->
+        <section class="step" id="couts">
+            <div class="step-head"><div class="step-num">9</div>
+                <div><h2>Coûts & budgets</h2><div class="goal">Garder la maîtrise des dépenses, dès le premier jour.</div></div>
+            </div>
+            <div class="step-body">
+                <ul>
+                    <li><b>Téléphonie IA → Coûts</b> : dépenses jour / semaine / mois, graphique 30 jours, journal détaillé par appel.</li>
+                    <li>Les montants sont des <b>estimations</b> calculées avec les tarifs affichés : mettez-les à jour depuis vos consoles Twilio/Telnyx, Deepgram et Inworld pour coller au réel.</li>
+                    <li>Fixez des <b>plafonds journalier et mensuel</b> dans <b>Configuration → Limites &amp; budgets</b> : atteints, les appels sortants se bloquent automatiquement (les entrants continuent).</li>
+                    <li>Avant chaque campagne, utilisez le <b>simulateur</b> (page Coûts) : nombre de contacts × durée moyenne × taux de réponse → coût prévisionnel détaillé.</li>
+                </ul>
+                <div class="note warn">⚠️ Ordre de grandeur d'un appel de 2 minutes : ~0,05 € à 0,10 € au total (ligne + écoute + voix + cerveau). Le journal distingue les montants <b>estimés</b> des montants <b>remontés par les fournisseurs</b>.</div>
+            </div>
+        </section>
+
+        <!-- ============ 9A. DIAGNOSTIC & TESTS ============ -->
+        <section class="step" id="diagnostic">
+            <div class="step-head"><div class="step-num">9A</div>
+                <div><h2>Vérifier tout le système avec « Diagnostic & tests »</h2><div class="goal">≈ 2 minutes · le centre de contrôle de votre installation, sans dépenser sans votre accord.</div></div>
+            </div>
+            <div class="step-body">
+                <p>Après avoir renseigné vos clés — et à tout moment ensuite — ouvrez <b>Téléphonie IA → Diagnostic</b>. La page vérifie <b>pour de vrai</b> chaque composant : aucun « réussi » n'est affiché sans test réel.</p>
+
+                <h3>Lancer la vérification globale</h3>
+                <ol>
+                    <li>Cliquez <kbd>▶️ Lancer tous les diagnostics</kbd>.</li>
+                    <li>Une confirmation vous propose deux options :
+                        <ul>
+                            <li><b>OK</b> : inclut aussi les tests « quasi gratuits » (moins de 0,01 € au total — 30 caractères de voix, 1 tour de raisonnement, 5 s d'écoute) ;</li>
+                            <li><b>Annuler</b> : uniquement les tests 100 % gratuits.</li>
+                        </ul>
+                    </li>
+                    <li>Les résultats s'affichent en quelques secondes, test par test, avec leur <b>temps de réponse</b>.</li>
+                </ol>
+                <div class="note warn">⚠️ Les tests qui <b>déclenchent un vrai appel</b> ou engagent des frais ne font <b>jamais</b> partie du lancement global : ils sont marqués en rouge et demandent toujours votre confirmation explicite.</div>
+
+                <h3>Lire les statuts</h3>
+                <table>
+                    <thead><tr><th>Statut</th><th>Signification</th><th>Que faire</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="pill green">✅ Réussi</span></td><td>Le composant a réellement répondu</td><td>Rien — tout va bien</td></tr>
+                        <tr><td><span class="pill amber">⏭️ Non configuré</span></td><td>Clé ou réglage manquant (normal tant que vous n'avez pas tout branché)</td><td>Suivre l'étape du guide correspondante</td></tr>
+                        <tr><td><span class="pill" style="background:var(--red-soft);color:var(--red)">❌ Échoué</span></td><td>Le test a réellement échoué</td><td>Lire le rapport d'erreur (ci-dessous)</td></tr>
+                        <tr><td>○ Jamais testé</td><td>Aucun test exécuté encore</td><td>Cliquer <kbd>▶️ Tester</kbd></td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Comprendre un rapport d'erreur</h3>
+                <p>Chaque échec affiche un encadré avec trois informations :</p>
+                <ul>
+                    <li><b>L'erreur technique</b> brute (ex. <code>401 Unauthorized</code>) ;</li>
+                    <li><b>L'origine</b> identifiée : <code>auth</code> (clé invalide), <code>config</code> (réglage manquant), <code>network</code> (joignabilité), <code>model</code> (nom de modèle refusé), <code>provider</code> (service externe), <code>disque</code>, <code>internal</code> ;</li>
+                    <li><b>La solution recommandée</b> — dans la plupart des cas, le problème se règle en suivant cette indication sans autre aide.</li>
+                </ul>
+                <div class="note info">💡 <b>Exemple typique</b> : « Disponibilité du modèle TTS-2 Flash » en échec avec origine <code>model</code> → le nom du modèle dans Voix &amp; écoute ne correspond pas à celui de votre compte Inworld : vérifiez-le dans la console Inworld et corrigez le champ.</div>
+
+                <h3>Les tests qui se lancent depuis le navigateur</h3>
+                <ul>
+                    <li><b>Canal temps réel</b> et <b>WebSocket des flux audio</b> : un clic mesure la latence et prouve que les points d'entrée sont vivants (et protégés).</li>
+                    <li><b>Reconnaissance micro</b> : parlez 5 secondes — votre phrase doit revenir transcrite.</li>
+                    <li><b>Pipeline vocal complet</b> et <b>interruptions &amp; silences</b> : renvoient vers le <a href="#test">test vocal de l'étape 3</a> ; leur statut reflète votre dernière session réelle.</li>
+                    <li><b>Appel sortant réel</b> : entrez <i>votre</i> numéro, confirmez deux fois — Thomas vous appelle (frais réels, ~0,05–0,10 €/min).</li>
+                </ul>
+
+                <h3>Historique et rapport technique</h3>
+                <ul>
+                    <li>Chaque lancement est conservé : la page affiche l'<b>historique des diagnostics</b> (date, déclencheur, score).</li>
+                    <li><kbd>⬇️ Exporter le rapport technique (JSON)</kbd> télécharge l'état complet : définitions, derniers résultats, latences, historique — à joindre à toute demande d'aide.</li>
+                </ul>
+
+                <ul class="check">
+                    <li>Après la clé Inworld : les tests « voix », « écoute » et « cerveau » passent au vert ?</li>
+                    <li>Après le fournisseur : « connexion », « numéro connecté » et « webhooks publics » passent au vert ?</li>
+                    <li>L'appel sortant réel de diagnostic vous a bien appelé ?</li>
+                </ul>
+                <div class="note ok">✅ Quand toute la page Diagnostic est au vert, votre installation est complète et vérifiée de bout en bout.</div>
+            </div>
+        </section>
+
+        <!-- ============ 10. DÉPANNAGE ============ -->
+        <section class="step" id="depannage">
+            <div class="step-head"><div class="step-num">10</div>
+                <div><h2>Dépannage</h2><div class="goal">Les problèmes les plus fréquents et leur remède.</div></div>
+            </div>
+            <div class="step-body">
+                <div class="note info">🩺 <b>Reflexe n°1 : la page Diagnostic &amp; tests</b> (menu Téléphonie IA). Le bouton « Lancer tous les diagnostics » vérifie chaque composant <i>pour de vrai</i> — connexion Inworld, modèle TTS-2 Flash, écoute Inworld STT-1, cerveau, fournisseur, webhooks — et affiche pour chaque échec la cause probable et la solution. (Tant que Deepgram n'est pas sélectionné comme fournisseur d'écoute, ses tests sont simplement marqués « désactivé » et aucun appel ne part vers Deepgram.) Les tests payants ou déclenchant un appel demandent toujours votre confirmation.</div>
+                <table>
+                    <thead><tr><th>Symptôme</th><th>Cause probable</th><th>Solution</th></tr></thead>
+                    <tbody>
+                        <tr><td>« Tester la connexion » (écoute) échoue</td><td>Clé Inworld invalide ou réseau WSS bloqué</td><td>Recréez la clé dans Inworld Portal → Manage → API Keys (type <i>Standard</i>), recollez-la sans espace ; vérifiez que le serveur atteint api.inworld.ai</td></tr>
+                        <tr><td>Pas de voix au test navigateur</td><td>Clé Inworld ou voix non choisie</td><td>Voix &amp; écoute → <kbd>Charger les voix</kbd> → en sélectionner une</td></tr>
+                        <tr><td>Le test vocal coupe / micro muet</td><td>Micro refusé par le navigateur</td><td>Cadenas dans la barre d'adresse → autoriser le micro → recharger</td></tr>
+                        <tr><td>L'appel sortant ne sonne jamais</td><td>Webhook non configuré ou URL publique erronée</td><td>Étape 6 : vérifier l'URL publique, recopier les webhooks chez le fournisseur</td></tr>
+                        <tr><td>L'appel sonne mais silence total</td><td>Flux audio bloqué (HTTPS manquant)</td><td>Les flux audio exigent du <b>HTTPS</b> — vérifiez le tunnel / certificat</td></tr>
+                        <tr><td>« Budget atteint » sur les appels sortants</td><td>Plafond journalier/mensuel atteint</td><td>Coûts → vérifier → ajuster les plafonds dans Configuration</td></tr>
+                        <tr><td>La campagne refuse de démarrer</td><td>Préflight en échec (souvent consentement)</td><td>Ouvrir le préflight : chaque ligne rouge indique quoi corriger</td></tr>
+                        <tr><td>Urgence : tout stopper</td><td>—</td><td>Tableau de bord → <kbd>🛑 ARRÊT D'URGENCE</kbd> (coupe les appels, met les campagnes en pause)</td></tr>
+                    </tbody>
+                </table>
+                <div class="note info">🔍 Chaque appel terminé possède une fiche détaillée dans <b>Historique</b> (transcription, erreurs éventuelles, coût). C'est le premier endroit où regarder quand quelque chose semble anormal.</div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    Mini Lead Center · Téléphonie IA — Thomas · Guide de mise en route · Aucune donnée fictive : chaque étape affiche l'état réel (non configuré / connecté / erreur).
+</footer>
+
+</body>
+</html>

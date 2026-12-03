@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Lead Center — Console Thomas</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EU%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- OVERLAY QR (connexion WhatsApp) -->
+    <div id="login-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+        <div class="qr-box">
+            <h2 id="qr-title">Connexion WhatsApp</h2>
+            <p>Téléphone de Thomas : WhatsApp → Appareils connectés → Associer un appareil</p>
+            <img id="qr-image" src="" alt="QR code WhatsApp">
+            <div id="status-badge" class="badge">Authentification requise</div>
+            <button type="button" id="qr-later" class="qr-later">Consulter les conversations sans connecter</button>
+        </div>
+    </div>
+
+    <!-- MENU CONTEXTUEL (clic droit sur un message) -->
+    <div id="ctx-menu" class="ctx-menu hidden">
+        <button type="button" class="ctx-item" id="ctx-copy"><i class="fas fa-copy"></i> Copier</button>
+    </div>
+
+    <div class="app-layout no-chat" id="app-layout">
+
+        <!-- BARRE LATÉRALE -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sh-id">
+                    <div class="sh-logo">ML</div>
+                    <div>
+                        <div class="sh-title">Console <span id="brand-agent">Thomas</span></div>
+                        <button type="button" id="sidebar-status" class="sh-status">● Connexion…</button>
+                    </div>
+                </div>
+                <div class="sh-actions">
+                    <a class="sh-link" href="vuepro.html" target="_blank" title="Ouvrir le tableau de bord" aria-label="Ouvrir le tableau de bord"><i class="fas fa-cog"></i></a>
+                    <button type="button" class="sh-link" data-logout title="Fermer la session" aria-label="Fermer la session"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+
+            <!-- Mode local : simuler un message WhatsApp entrant -->
+            <div id="local-panel" class="local-panel hidden">
+                <button type="button" class="lp-title" id="lp-toggle" aria-expanded="true">
+                    <span><i class="fas fa-flask"></i> Mode local — simuler un message entrant</span>
+                    <i class="fas fa-chevron-up lp-chevron"></i>
+                </button>
+                <div class="lp-body">
+                    <div class="lp-hint">Traité comme un vrai message WhatsApp (fiche, prospects, cas enregistrés), mais rien n'est envoyé. Chaque envoi consomme des jetons OpenAI.</div>
+                    <input type="tel" id="lp-phone" class="lp-input" placeholder="Numéro, ex. 06 12 34 56 78" aria-label="Numéro simulé">
+                    <textarea id="lp-text" class="lp-input" rows="2" placeholder="Message de la personne…" aria-label="Message simulé"></textarea>
+                    <button type="button" id="lp-send" class="lp-btn"><i class="fas fa-paper-plane"></i> Envoyer à Thomas</button>
+                    <div id="lp-error" class="lp-error hidden" role="alert"></div>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="search" id="search-input" class="search-input" placeholder="Rechercher : nom, numéro, ville…" aria-label="Rechercher une conversation">
+                <div class="filter-bar">
+                    <button type="button" class="filter-chip active" data-filter="all">Tous</button>
+                    <button type="button" class="filter-chip" data-filter="unread">Non lus</button>
+                    <button type="button" class="filter-chip" data-filter="pros">Professionnels</button>
+                    <button type="button" class="filter-chip" data-filter="clients">Clients</button>
+                    <button type="button" class="filter-chip" data-filter="manual" title="Conversations où Thomas est coupé">Manuel</button>
+                </div>
+            </div>
+
+            <div id="contact-list" class="contact-list"></div>
+        </aside>
+
+        <!-- CONVERSATION -->
+        <main class="main-chat">
+
+            <!-- Bandeaux d'état (mode local, incident, Thomas coupé) -->
+            <div id="console-banners" role="status"></div>
+
+            <header class="chat-header">
+                <div class="chat-id">
+                    <button type="button" id="btn-back" class="btn-back" title="Retour aux conversations" aria-label="Retour aux conversations"><i class="fas fa-arrow-left"></i></button>
+                    <div id="active-chat-info" role="button" tabindex="0" title="Voir la fiche du contact">
+                        <div class="contact-avatar" id="header-avatar"><i class="fas fa-user"></i></div>
+                        <div class="chat-id-text">
+                            <div class="chat-id-line">
+                                <span id="header-name">—</span>
+                                <span id="header-badges" class="role-badges"></span>
+                            </div>
+                            <div id="header-status">
+                                <span id="typing-indicator" class="hidden">
+                                    <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+                                    <span style="margin-left:4px;"><span id="typing-agent">Thomas</span> réfléchit…</span>
+                                </span>
+                                <span id="header-status-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-actions">
+                    <label class="auto-toggle" title="Thomas répond automatiquement à cette personne">
+                        <span class="auto-label"><span class="auto-who"><span id="toggle-agent">Thomas</span> </span>auto</span>
+                        <span class="switch">
+                            <input type="checkbox" id="ai-toggle" checked>
+                            <span class="slider round"></span>
+                        </span>
+                    </label>
+                    <button type="button" class="cmd-btn btn-stop-ia" id="btn-stop-ia" title="Couper Thomas durablement pour cette conversation (il ne reprendra pas tout seul)">
+                        <i class="fas fa-hand-paper"></i> <span class="lbl">STOP THOMAS</span>
+                    </button>
+                    <button type="button" class="cmd-btn btn-relaunch-ia" id="btn-relaunch-ia" title="Thomas reprend la conversation à partir du dernier message" aria-label="Relancer Thomas">
+                        <i class="fas fa-magic"></i> <span class="lbl">Relancer Thomas</span>
+                    </button>
+                    <button type="button" class="cmd-btn btn-resolve" id="btn-resolve" title="Marquer la conversation comme close" aria-label="Clore la conversation">
+                        <i class="fas fa-check-circle"></i> <span class="lbl">Clore</span>
+                    </button>
+                    <button type="button" class="cmd-btn btn-delete" id="btn-delete" title="Supprimer l'historique de la conversation" aria-label="Supprimer l'historique de la conversation">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button type="button" class="cmd-btn btn-info-panel" id="btn-info-panel" title="Fiche du contact" aria-label="Fiche du contact">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="messages-wrapper">
+                <div id="messages-area" class="messages-area">
+                    <div id="empty-chat-placeholder">
+                        <div class="ph-icon">💬</div>
+                        <h2>Mini Lead Center · <span id="placeholder-agent">Thomas</span></h2>
+                        <p id="placeholder-text">Thomas répond aux leads de vos publicités Facebook et Instagram, les aide à commander et vous alerte.<br>Sélectionnez une conversation pour la suivre ou la reprendre à la main.</p>
+                        <p id="placeholder-note" class="ph-note hidden"></p>
+                    </div>
+                </div>
+
+                <button type="button" id="scroll-bottom-btn" class="scroll-bottom-btn hidden" title="Aller en bas" aria-label="Aller en bas">
+                    <i class="fas fa-chevron-down"></i>
+                    <span id="scroll-badge" class="scroll-badge hidden">0</span>
+                </button>
+            </div>
+
+            <footer class="input-area">
+                <div class="input-row">
+                    <textarea id="chat-input" class="input-field" placeholder="Écrire un message à la main…" rows="1" aria-label="Message à envoyer à la main"></textarea>
+                    <button type="button" id="send-btn" class="btn-send" title="Envoyer" aria-label="Envoyer"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div id="input-hint" class="input-hint"></div>
+            </footer>
+        </main>
+
+        <!-- FICHE CONTACT (panneau droit) -->
+        <aside id="contact-panel" class="contact-panel hidden">
+            <div class="cp-header">
+                <span class="cp-title">Fiche du contact</span>
+                <button type="button" id="cp-close" aria-label="Fermer la fiche" title="Fermer"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cp-avatar-zone">
+                <div class="cp-avatar" id="cp-avatar">??</div>
+                <div class="cp-name" id="cp-name">—</div>
+                <div class="cp-phone" id="cp-phone">—</div>
+            </div>
+            <div class="cp-body">
+                <div class="cp-section">
+                    <div class="cp-label">Rôle · compte Mini Lead Center</div>
+                    <div class="cp-value" id="cp-role">—</div>
+                </div>
+                <div class="cp-section">
+                    <div class="cp-label">Ville · services</div>
+                    <div class="cp-value" id="cp-place">—</div>
+                </div>
+                <div class="cp-section">
+                    <div class="cp-label">Statut · téléphone · langue</div>
+                    <div class="cp-value" id="cp-details">—</div>
+                </div>
+                <div class="cp-section">
+                    <div class="cp-label">Arrivée</div>
+                    <div class="cp-value" id="cp-source">—</div>
+                </div>
+                <div class="cp-section">
+                    <div class="cp-label">Mémo de Thomas</div>
+                    <div class="cp-value cp-pre" id="cp-memo">—</div>
+                </div>
+                <div class="cp-section">
+                    <div class="cp-label">Thomas actif · conversation</div>
+                    <div class="cp-value" id="cp-ai">—</div>
+                </div>
+                <div class="cp-section">
+                    <div class="cp-label">Notes de l'équipe</div>
+                    <div class="cp-value cp-pre" id="cp-notes">—</div>
+                </div>
+                <div class="cp-section">
+                    <div class="cp-label">Messages · premier contact</div>
+                    <div class="cp-value" id="cp-msgcount">—</div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="session.js"></script>
+    <script src="vendor/socket.io.min.js"></script>
+    <script src="chat.js"></script>
+</body>
+
+</html>

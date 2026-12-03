@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="color-scheme" content="light">
+    <title>Connexion · Mini Lead Center</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%236439d9'/%3E%3Cpath d='m9 28 6-15 5 9 5-9 6 15M13 28h14m-7-18v2' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="connexion/style.css">
+</head>
+
+<body>
+    <div class="login-layout">
+        <aside class="login-visual" aria-label="Mini Lead Center">
+            <div class="visual-copy">
+                <strong>Mini Lead Center</strong>
+                <p>Vos prospects et vos conversations, dans un même espace.</p>
+            </div>
+        </aside>
+
+        <main class="card" id="card">
+            <header>
+                <div class="login-brand">
+                    <span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m9 28 6-15 5 9 5-9 6 15M13 28h14m-7-18v2"/></svg></span>
+                    <span>Mini Lead Center</span>
+                </div>
+                <h1>Connexion</h1>
+                <p>Saisissez votre code d’accès et recopiez les caractères du captcha pour ouvrir l’espace équipe.</p>
+            </header>
+
+            <noscript>
+                <p class="message error">JavaScript doit être activé pour se connecter.</p>
+            </noscript>
+
+            <form id="form" novalidate autocomplete="off">
+                <label for="code">Code d'accès</label>
+                <div class="field">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="10" width="16" height="11" rx="2.5" />
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                    </svg>
+                    <input type="password" id="code" name="code" maxlength="128" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+                    <button type="button" class="eye" id="eye" aria-label="Afficher le code" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                            <circle cx="12" cy="12" r="3" />
+                            <path class="slash" d="M4 4l16 16" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="caps" id="caps" hidden>⇪ Verrouillage majuscules activé</div>
+
+                <label for="captcha">Captcha</label>
+                <div class="captcha">
+                    <img id="captcha-img" width="280" height="90" alt="Captcha : 5 caractères à recopier">
+                    <button type="button" class="refresh" id="refresh" aria-label="Nouveau captcha" title="Nouveau captcha">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+                            <path d="M20 3v4.5h-4.5" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="field">
+                    <input type="text" id="captcha" name="captcha" class="answer" maxlength="8" placeholder="Les 5 caractères" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
+                </div>
+
+                <div class="message" id="message" role="alert" aria-live="assertive" hidden></div>
+
+                <button type="submit" class="submit" id="submit">
+                    <span id="submit-label">Se connecter</span>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <footer>La session se ferme avec le navigateur, ou après 1 h sans activité.</footer>
+        </main>
+    </div>
+
+    <script src="connexion/page.js"></script>
+</body>
+
+</html>
